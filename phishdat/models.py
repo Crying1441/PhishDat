@@ -19,7 +19,7 @@ class AuthResults(BaseModel):
 class Url(BaseModel):
     url: str
     domain: str
-    source: str  # link, form, image, text or hidden text
+    source: str  # link, form, image, text, link text or hidden text
 
 
 class Link(BaseModel):
@@ -63,3 +63,43 @@ class ParsedEmail(BaseModel):
     urls: list[Url]
     links: list[Link]
     attachments: list[Attachment]
+
+
+class Indicator(BaseModel):
+    type: str  # domain, ip, url or file
+    value: str
+
+
+class Enrichment(BaseModel):
+    """What a threat intel source says about one indicator."""
+
+    indicator: Indicator
+    verdict: str  # malicious, suspicious, clean or unknown
+    detail: str
+    source: str
+
+
+class KqlQuery(BaseModel):
+    title: str
+    kql: str
+    test_kql: str  # same query, with fake rows to run in Azure Data Explorer
+    expected_test_rows: int
+
+
+class BlockSuggestion(BaseModel):
+    """A draft Tenant Allow/Block List entry. PhishDat never submits it."""
+
+    entry_type: str  # Spoofed sender, Email address, URL, File or IP address
+    value: str
+    expires: str
+    reason: str
+    caution: str
+    status: str = "pending analyst approval"
+
+
+class TriageResult(BaseModel):
+    email: ParsedEmail
+    enrichment: list[Enrichment]
+    queries: list[KqlQuery]
+    suggestions: list[BlockSuggestion]
+    notes: list[str]  # anything left out, and why

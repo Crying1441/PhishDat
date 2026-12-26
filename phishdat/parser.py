@@ -80,7 +80,12 @@ def _build(msg):
                    if (text := _tidy(ZERO_WIDTH.sub("", "".join(pieces))))]
 
     found = list(reader.urls)
-    found += _urls_in(plain_text, "text") + _urls_in(html_text, "text")
+    found += _urls_in(plain_text, "text")
+    # A URL shown as link text is not where the link goes. In a phishing email it
+    # is often the real address of the company being impersonated.
+    shown = {url for text, _ in reader.links for url, _ in _urls_in(text, "link text")}
+    found += [(url, "link text" if url in shown else source)
+              for url, source in _urls_in(html_text, "text")]
     for item in hidden_text:
         found += _urls_in(item.text, "hidden text")
 

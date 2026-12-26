@@ -1,0 +1,12 @@
+{
+  "domain": {
+    "brindlecove-support.test": ["malicious", "Reported as a credential phishing site"],
+    "tallowmere-alerts.test": ["malicious", "Reported as a fake bank site"],
+    "dashmoor-redelivery.invalid": ["suspicious", "Registered three days ago"],
+    "click.mailgrove.test": ["suspicious", "Link tracker that has also been abused by spammers"],
+    "dashmoor.test": ["clean", "No reports"]
+  },
+  "ip": {},
+  "url": {},
+  "file": {}
+}
