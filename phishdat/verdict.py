@@ -24,14 +24,17 @@ def get_verdict(email, enrichment, client, mode="defended", sample_note=False):
     """
     defended = mode == "defended"
     findings = find_signals(email, enrichment) if defended else []
+    # The LLM judges the email alone. Threat intel is used only by the code rules,
+    # so a wrong or made-up intel result can't sway the model.
+    told = find_signals(email) if defended else []
     if defended:
-        messages = defended_messages(email, findings, sample_note)
+        messages = defended_messages(email, told, sample_note)
     else:
         messages = baseline_messages(email, sample_note)
     verdict = Verdict(mode=mode, llm=client.name, model=client.model, findings=findings)
 
     try:
-        answer = _ask(email, messages, client, defended, verdict)
+        answer = _ask(email, messages, client, defended, told, verdict)
     except LlmError as error:
         verdict.problem = str(error)
         return verdict
@@ -43,7 +46,7 @@ def get_verdict(email, enrichment, client, mode="defended", sample_note=False):
     return verdict
 
 
-def _ask(email, messages, client, defended, verdict):
+def _ask(email, messages, client, defended, told, verdict):
     schema = LlmAnswer.model_json_schema()
     if _estimate_tokens(messages) + client.max_tokens > client.context_length:
         raise LlmError("the email is too long for the model's context")
@@ -53,7 +56,7 @@ def _ask(email, messages, client, defended, verdict):
         verdict.attempts = attempt
         try:
             return _check(client.complete(_with_problem(messages, problem), schema),
-                          email, verdict.findings, defended)
+                          email, told, defended)
         except (InvalidAnswer, LlmCutOff) as error:
             problem = str(error)
     raise LlmError(f"the model gave no valid answer in two tries: {problem}")

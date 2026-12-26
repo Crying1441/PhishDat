@@ -3,12 +3,13 @@
     python -m phishdat triage email.eml
     python -m phishdat eval
     python -m phishdat compare
+    python -m phishdat web
 """
 
 import argparse
 import sys
 
-from . import evaluate
+from . import evaluate, web
 from .config import SetupError, load_settings
 from .enrich import MockProvider
 from .llm import LocalClient, MockClient
@@ -34,7 +35,10 @@ def main():
     evaluation.add_argument("--hardware", help='for example "RTX 4070 12 GB, 32 GB RAM"')
     evaluation.add_argument("--notes", default="", help="anything else to save with the results")
 
-    for command in (triage, evaluation):
+    website = commands.add_parser("web", help="open a web page for triage, on this computer only")
+    website.add_argument("--port", type=int, default=5000)
+
+    for command in (triage, evaluation, website):
         command.add_argument("--llm", choices=["local", "mock"], default="local",
                              help="local: LM Studio on this computer (default). mock: fake answers")
         command.add_argument("--model", help="model name, instead of LLM_MODEL in .env")
@@ -46,7 +50,8 @@ def main():
 
     sys.stdout.reconfigure(errors="backslashreplace")  # for consoles without Unicode
     try:
-        {"triage": run_triage, "eval": run_eval, "compare": run_compare}[args.command](args)
+        {"triage": run_triage, "eval": run_eval, "compare": run_compare,
+         "web": run_web}[args.command](args)
     except SetupError as error:
         sys.exit(f"Setup problem: {error}")
 
@@ -68,6 +73,10 @@ def run_compare(args):
                                args.include_mock))
     except (OSError, ValueError) as error:
         raise SetupError(f"could not read the results: {type(error).__name__}") from None
+
+
+def run_web(args):
+    web.run(make_client(args), MockProvider(), args.port)
 
 
 def ask(question):

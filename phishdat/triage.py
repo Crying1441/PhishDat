@@ -1,15 +1,21 @@
 """Run every triage step in order."""
 
+from pathlib import Path
+
 from .enrich import enrich
 from .kql import build_queries
 from .models import TriageResult
-from .parser import parse_file
+from .parser import parse_bytes
 from .report import suggest_blocks, ticket_note
 from .verdict import get_verdict
 
 
 def triage_file(path, provider, client, mode="defended"):
-    email = parse_file(path)
+    return triage_bytes(Path(path).read_bytes(), provider, client, mode)
+
+
+def triage_bytes(data, provider, client, mode="defended"):
+    email = parse_bytes(data)
     enrichment = enrich(email, provider)
     verdict = get_verdict(email, enrichment, client, mode)
     queries, query_notes = build_queries(email)

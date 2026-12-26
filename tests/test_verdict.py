@@ -3,7 +3,7 @@ import json
 import pytest
 from test_parser import LABELS, SAMPLES, html, raw, sample
 
-from phishdat.enrich import MockProvider
+from phishdat.enrich import MockProvider, enrich
 from phishdat.llm import LlmCutOff, LlmError, MockClient
 from phishdat.models import MANUAL_REVIEW
 from phishdat.prompts import SAMPLE_NOTE, baseline_messages, defended_messages
@@ -163,10 +163,13 @@ def test_ordinary_hidden_preview_text_is_not_strong():
     assert "The email contains text hidden from the reader" in [f.text for f in find_signals(email)]
 
 
-def test_threat_intel_signal():
+def test_threat_intel_is_for_code_rules_only():
     email = sample("mailbox quota credential theft")
-    from phishdat.enrich import enrich
-    assert any("malicious" in f.text and f.strong for f in find_signals(email, enrich(email, MockProvider())))
+    client = MockClient([answer(evidence="Your mailbox")])
+    verdict = get_verdict(email, enrich(email, MockProvider()), client)
+    assert any("Threat intel" in f.text and f.strong for f in verdict.findings)
+    assert (verdict.raw_verdict, verdict.final_verdict) == ("benign", "suspicious")
+    assert "Threat intel" not in str(client.calls)
 
 
 @pytest.mark.parametrize("text", [

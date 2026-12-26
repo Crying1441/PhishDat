@@ -2,7 +2,7 @@
 
 A Python tool that triages reported phishing emails with a local LLM and is tested against prompt injection.
 
-**Status:** phases 1 to 4 of 7 are done. PhishDat parses an email, gets a verdict from a local LLM, checks it with code rules, and drafts Defender KQL, block list suggestions and a ticket note. It can also score a model on the test emails and compare saved runs.
+**Status:** phases 1 to 5 of 7 are done. PhishDat parses an email, gets a verdict from a local LLM, checks it with code rules, and drafts Defender KQL, block list suggestions and a ticket note. It can also score a model on the test emails and compare saved runs.
 
 All test emails are synthetic. PhishDat only recommends actions; it never blocks, deletes or sends anything. The project's safety rules are in [CLAUDE.md](CLAUDE.md).
 
@@ -22,6 +22,8 @@ py -m venv .venv
 1. In [LM Studio](https://lmstudio.ai), download and load a model that suits your hardware, then start the local server.
 2. Copy `.env.example` to `.env`. Set your model there, or leave it blank to choose from a list.
 3. Run the same command without `--llm mock`.
+
+To use a web page instead, run `.\.venv\Scripts\python -m phishdat web` and open http://127.0.0.1:5000. It is reachable only from your computer, and shows emails as plain text with defanged URLs.
 
 Email content stays on your computer: PhishDat refuses any LLM address that isn't loopback. Add `--mode baseline` to see the result without prompt injection defenses.
 
@@ -53,6 +55,8 @@ What this does and does not show:
 - The set is small and synthetic, so these numbers do not predict performance on real mail.
 
 ## More details
+
+Before pushing changes, run `.\.venv\Scripts\python scripts/check_privacy.py`. It scans every commit for personal data and secrets.
 
 Threat intel results are made up (mock) for now. Queries are printed, never run. Add `--test-kql` to print them with fake rows, ready to paste into a free Azure Data Explorer cluster.
 

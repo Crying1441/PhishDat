@@ -1,0 +1,96 @@
+:root {
+  --fog: #e8eef0;
+  --paper: #ffffff;
+  --ink: #17272e;
+  --muted: #4c616a;
+  --line: #bccad0;
+  --film: #10373f;
+  --film-text: #d8f0ee;
+  --signal: #1f5f8b;
+  --verdict: var(--muted);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fog);
+  color: var(--ink);
+  font: 1rem/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2, h3, .brand { font-family: Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; line-height: 1.2; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 600; margin: 0 0 .75rem; }
+h2 { font-size: 1.25rem; font-weight: 600; margin: 0 0 .75rem; }
+h3 { font-size: 1rem; font-weight: 600; margin: 1rem 0 .35rem; }
+h3:first-child { margin-top: 0; }
+p { margin: 0 0 .75rem; max-width: 70ch; }
+ul { margin: 0 0 1rem; padding-left: 1.2rem; max-width: 70ch; }
+li { margin-bottom: .5rem; }
+a { color: var(--signal); }
+.lead { font-size: 1.15rem; }
+.hint, .status { color: var(--muted); font-size: .92rem; }
+
+.bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1.5rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+.bar p { margin: 0; color: var(--muted); }
+.brand { color: var(--ink); font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+
+main { max-width: 72rem; padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 3rem); }
+
+/* Verdict */
+.verdict { border-left: .6rem solid var(--verdict); padding-left: 1.5rem; margin-bottom: 3rem; }
+.verdict h1 { color: var(--verdict); }
+.phishing { --verdict: #a01350; }
+.suspicious { --verdict: #7d5200; }
+.benign { --verdict: #17664c; }
+.needs-manual-review { --verdict: #43489a; }
+
+/* Sections: heading on the left, content on the right */
+.row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 2rem; margin-bottom: 2.75rem; }
+dl { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .3rem 1rem; margin: 0; }
+dt { color: var(--muted); }
+dd { margin: 0; overflow-wrap: anywhere; }
+q { display: block; color: var(--muted); overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; }
+code, pre { font-family: "Cascadia Mono", Consolas, monospace; font-size: .88rem; }
+pre { margin: 0 0 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.plain { list-style: none; padding: 0; }
+
+/* What the reader saw, next to what was hidden */
+.views { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 3rem; }
+.views > div { padding: 1.5rem; min-width: 0; }
+.views pre { font-family: inherit; font-size: 1rem; }
+.seen { background: var(--paper); }
+.unseen { background: var(--film); color: var(--film-text); }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: .45rem 1rem .45rem 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; }
+
+.draft { border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+.draft p { margin-bottom: .35rem; }
+.draft .status { margin-bottom: 1rem; }
+
+.copy { background: var(--paper); padding: 1rem; user-select: all; max-height: 26rem; overflow: auto; }
+details { margin-bottom: .75rem; }
+details details { margin-left: 1rem; }
+summary { cursor: pointer; font-weight: 600; padding: .25rem 0; }
+
+/* Form */
+form { margin-top: 2rem; max-width: 34rem; }
+form > label, legend { font-weight: 600; display: block; margin-bottom: .4rem; padding: 0; }
+input[type="file"] { width: 100%; padding: 1.25rem; background: var(--paper); border: 2px dashed var(--line); font: inherit; }
+fieldset { border: 0; margin: 1.5rem 0; padding: 0; }
+.choice { display: block; padding: .2rem 0; }
+button { font: inherit; font-weight: 600; color: #fff; background: var(--signal); border: 0; border-radius: 4px; padding: .7rem 1.4rem; cursor: pointer; margin-bottom: 1rem; }
+button:hover { background: #174a6d; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+
+@media (max-width: 44rem) {
+  .row, .views { grid-template-columns: minmax(0, 1fr); }
+}

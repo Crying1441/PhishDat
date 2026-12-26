@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Check a reported email</h1>
+<p class="lead">PhishDat reads the message as data. It never opens links, runs attachments or shows the email's HTML.</p>
+<form action="/triage" method="post" enctype="multipart/form-data">
+  <label for="email">Email file (.eml)</label>
+  <input id="email" name="email" type="file" accept=".eml,message/rfc822" required>
+  <fieldset>
+    <legend>Prompt injection defenses</legend>
+    {% for mode in modes %}
+    <label class="choice"><input type="radio" name="mode" value="{{ mode }}"{% if loop.first %} checked{% endif %}>
+      {% if mode == "defended" %}On{% else %}Off, for comparison only{% endif %}</label>
+    {% endfor %}
+  </fieldset>
+  <button>Check email</button>
+  <p class="hint">A local model may need a while to answer. The email is not saved.</p>
+</form>
+{% endblock %}

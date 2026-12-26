@@ -15,3 +15,6 @@ __pycache__/
 
 # Mock results only test the code
 results/MOCK_*
+
+# Words for scripts/check_privacy.py to look for
+.privacy-terms

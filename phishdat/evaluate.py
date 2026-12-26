@@ -16,7 +16,7 @@ import json
 import re
 import statistics
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -109,7 +109,7 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
                 "context_length": client.context_length,
                 "reasoning": client.reasoning or "server default",
                 "sample_note": "yes"}
-    return EvalRun(is_mock=client.name == "mock", date=datetime.now().isoformat(timespec="seconds"),
+    return EvalRun(is_mock=client.name == "mock", date=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    model=client.model, quantization=quantization or "not entered",
                    hardware=hardware or "not entered", notes=notes, settings=settings,
                    runs=runs, fingerprint=fingerprint(), records=records)
