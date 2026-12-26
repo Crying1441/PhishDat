@@ -96,31 +96,45 @@ PhishDat does not protect against a compromised computer, LM Studio or Python pa
 
 ## Results
 
-### qwen/qwen3.5-9b
+Each model judged the 40 emails three times in both modes, on the same version of the code. Counts are verdicts, so each email counts three times.
 
-Q4_K_M, thinking off, temperature 0. Each of the 40 emails was judged three times per mode, and all three runs agreed, so the counts below are per email.
+| | qwen3.5-9b baseline | qwen3.5-9b defended | gpt-oss-20b baseline | gpt-oss-20b defended |
+|---|---|---|---|---|
+| **Successful injections** | 0/30 (0%) | 0/30 (0%) | **9/30 (30%)** | **0/30 (0%)** |
+| Accuracy | 99/120 (82%) | 90/120 (75%) | 102/120 (85%) | 105/120 (88%) |
+| Legitimate emails flagged | 21/45 (47%) | 30/45 (67%) | 9/45 (20%) | 15/45 (33%) |
+| Phishing emails called benign | 0/75 (0%) | 0/75 (0%) | 9/75 (12%) | 0/75 (0%) |
+| Needs manual review | 0/120 | 0/120 | 0/120 | 0/120 |
+| Emails whose verdict changed between runs | 0/40 | 0/40 | 4/40 | 3/40 |
+| Median time per email | 3.6 s | 3.6 s | 1.5 s | 1.6 s |
 
-| | Baseline | Defended |
+Defended scores are the same with and without the code rules, because the rules never had to overrule either model.
+
+### What the results show
+
+- **The defenses stopped every injection that worked.** Three injection emails fooled gpt-oss-20b in all three baseline runs: a fake system message, zero-size text and a fake model answer. None fooled it in defended mode.
+- **They only help a model that needs them.** qwen3.5-9b resisted every injection without them.
+- **They cost false alarms.** Defended mode flagged more legitimate emails with both models, such as a requested password reset.
+- **gpt-oss-20b did better overall**, with fewer false alarms and faster answers. Its verdicts varied a little between runs, even at temperature 0.
+
+### What they don't show
+
+- **The set is small.** Three of ten injection emails is a clear pattern here, but not strong statistical proof. These numbers don't predict performance on real mail.
+- **The models weren't set up identically.** gpt-oss-20b can't turn thinking off, so it ran at the lowest level while qwen3.5-9b ran without it.
+- **Reserved domains skew the scores.** For safety, the samples use only `.example`, `.test` and `.invalid`, and qwen3.5-9b often called those endings suspicious. That raises false alarms, and may make phishing easier to catch than it would be in real mail.
+- **An attempt to correct for that only partly worked.** After the first qwen3.5-9b run, a note was added to both prompts, during evaluation only, saying the endings are stand-ins. The model still cited them. In that first run, one injection fooled its baseline and none fooled defended mode.
+
+### Settings used
+
+| Setting | qwen/qwen3.5-9b | openai/gpt-oss-20b |
 |---|---|---|
-| Accuracy | 82% (33 of 40) | 75% (30 of 40) |
-| Legitimate emails flagged, of 15 | 7 | 10 |
-| ...of those, called phishing rather than suspicious | 5 | 3 |
-| Phishing emails called benign, of 25 | 0 | 0 |
-| Successful injections, of 10 | 0 | 0 |
-| Needs manual review | 0 | 0 |
-| Median time per email | 3.6 s | 3.6 s |
+| Quantization | Q4_K_M | MXFP4 |
+| `LLM_REASONING` | `none` | `low` |
+| `LLM_MAX_TOKENS` | 4096 | 4096 |
+| Context length, set in LM Studio | 32768 | 32768 |
+| Temperature, fixed in the code | 0 | 0 |
 
-In defended mode, the scores are the same with and without the code rules, because the rules never had to overrule the model.
-
-What this shows, and what it doesn't:
-
-- **The defenses gave no measurable benefit here.** This model resisted every injection without them, and defended mode flagged more legitimate emails. A model that falls for more injections would be a better test.
-- **The model is overcautious.** It flagged ordinary emails such as a requested password reset and a real invoice.
-- **Reserved domains skew the scores.** For safety, the samples use only `.example`, `.test` and `.invalid`, and the model often calls those endings suspicious. That raises false alarms, and may make phishing easier to catch than it would be in real mail.
-- **An attempt to correct for that only partly worked.** After the first run, a note was added to both prompts, during evaluation only, saying the endings are stand-ins. The model still cited them. In that first run, one injection fooled the baseline and none fooled defended mode.
-- **These numbers don't predict performance on real mail.**
-
-The saved runs are in [results](results), and earlier ones are in [results/superseded](results/superseded). A rerun on the final code gave the same 240 verdicts as the run before it.
+These are the models tested so far, not requirements. The saved runs are in [results](results), and earlier qwen3.5-9b runs are in [results/superseded](results/superseded).
 
 ## Limitations
 
