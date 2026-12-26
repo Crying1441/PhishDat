@@ -156,3 +156,7 @@ Both are off by default and need a key in `.env`. So far they have been tested o
 - `scripts/check_privacy.py` scans every commit for personal data and secrets. Run it before pushing.
 - Tests run offline. Any network attempt fails the test.
 - To report a security problem, use "Report a vulnerability" on the repository's Security tab.
+
+## License
+
+[MIT](LICENSE)
