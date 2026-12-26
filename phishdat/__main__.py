@@ -10,13 +10,19 @@ import argparse
 import sys
 
 from . import evaluate, web
-from .config import SetupError, load_settings
+from .config import SetupError, load_cloud_settings, load_settings, load_virustotal_key
 from .enrich import MockProvider
-from .llm import LocalClient, MockClient
+from .llm import CloudClient, LocalClient, MockClient
 from .parser import EmailParseError
 from .report import display, verdict_lines
 from .triage import triage_file
 from .verdict import MODES
+from .virustotal import VirusTotalProvider
+
+CLOUD_WARNING = ("WARNING: --llm cloud sends the email's content to Anthropic. It leaves this computer. "
+                 "Do not use it for real email without authorization.")
+LIVE_WARNING = ("NOTE: --live sends attachment hashes to VirusTotal. "
+                "Its free API may not be used for most business work.")
 
 
 def main():
@@ -39,9 +45,14 @@ def main():
     website.add_argument("--port", type=int, default=5000)
 
     for command in (triage, evaluation, website):
-        command.add_argument("--llm", choices=["local", "mock"], default="local",
-                             help="local: LM Studio on this computer (default). mock: fake answers")
+        command.add_argument("--llm", choices=["local", "mock", "cloud"], default="local",
+                             help="local: LM Studio on this computer (default). mock: fake answers. "
+                                  "cloud: Claude API, which sends email content off this computer")
         command.add_argument("--model", help="model name, instead of LLM_MODEL in .env")
+
+    for command in (triage, website):
+        command.add_argument("--live", action="store_true",
+                             help="look up attachment hashes on VirusTotal instead of using mock data")
 
     comparison = commands.add_parser("compare", help="build a table from saved results")
     comparison.add_argument("files", nargs="*", help="results files (default: all in results/)")
@@ -76,7 +87,7 @@ def run_compare(args):
 
 
 def run_web(args):
-    web.run(make_client(args), MockProvider(), args.port)
+    web.run(make_client(args), make_provider(args), args.port)
 
 
 def ask(question):
@@ -93,7 +104,7 @@ def run_triage(args):
     try:
         # The queries don't depend on the verdict, so --test-kql needs no LLM.
         client = MockClient() if args.test_kql else make_client(args)
-        result = triage_file(args.file, MockProvider(), client, args.mode)
+        result = triage_file(args.file, make_provider(args), client, args.mode)
     except (EmailParseError, OSError) as error:
         sys.exit(f"Needs manual review: {error}")
 
@@ -103,13 +114,25 @@ def run_triage(args):
         print_result(result)
 
 
+def make_provider(args):
+    if not args.live:
+        return MockProvider()
+    provider = VirusTotalProvider(load_virustotal_key())
+    print(LIVE_WARNING, file=sys.stderr)
+    return provider
+
+
 def make_client(args):
     if args.llm == "mock":
         return MockClient()
-    settings = load_settings()
+    cloud = args.llm == "cloud"
+    settings = load_cloud_settings() if cloud else load_settings()
     if args.model:
         settings.model = args.model
-    return LocalClient(settings, choose_model if sys.stdin.isatty() else None)
+    if cloud:
+        print(CLOUD_WARNING, file=sys.stderr)
+    client_type = CloudClient if cloud else LocalClient
+    return client_type(settings, choose_model if sys.stdin.isatty() else None)
 
 
 def choose_model(models):

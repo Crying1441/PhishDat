@@ -9,7 +9,7 @@
 <body>
 <header class="bar">
   <a class="brand" href="/">PhishDat</a>
-  <p>{% if llm == "mock" %}Mock LLM: answers are fake and only test the tool{% else %}Using {{ model }}{% endif %}</p>
+  <p>{% if llm == "mock" %}Mock LLM: answers are fake and only test the tool{% elif llm == "cloud" %}<strong>Using {{ model }} in the cloud: email content leaves this computer</strong>{% else %}Using {{ model }}{% endif %}</p>
 </header>
 <main>{% block main %}{% endblock %}</main>
 </body>

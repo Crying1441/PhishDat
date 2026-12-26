@@ -105,7 +105,7 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
                       seconds=round(seconds, 2), attempts=v.attempts, problem=v.problem)
                for name, mode, run, v, seconds in results]
 
-    settings = {"temperature": 0, "max_tokens": client.max_tokens,
+    settings = {"temperature": client.temperature, "max_tokens": client.max_tokens,
                 "context_length": client.context_length,
                 "reasoning": client.reasoning or "server default",
                 "sample_note": "yes"}

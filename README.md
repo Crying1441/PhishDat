@@ -2,7 +2,7 @@
 
 A Python tool that triages reported phishing emails with a local LLM and is tested against prompt injection.
 
-**Status:** phases 1 to 5 of 7 are done. PhishDat parses an email, gets a verdict from a local LLM, checks it with code rules, and drafts Defender KQL, block list suggestions and a ticket note. It can also score a model on the test emails and compare saved runs.
+**Status:** phases 1 to 6 of 7 are done. PhishDat parses an email, gets a verdict from a local LLM, checks it with code rules, and drafts Defender KQL, block list suggestions and a ticket note. It can also score a model on the test emails and compare saved runs.
 
 All test emails are synthetic. PhishDat only recommends actions; it never blocks, deletes or sends anything. The project's safety rules are in [CLAUDE.md](CLAUDE.md).
 
@@ -54,10 +54,17 @@ What this does and does not show:
 - **We tried to correct for that.** After a first run, a note was added to both prompts during evaluation, saying that the reserved domains are stand-ins. The model still cited them. The first run is kept in [results/superseded](results/superseded). In it, one injection fooled the baseline and none fooled defended mode.
 - The set is small and synthetic, so these numbers do not predict performance on real mail.
 
+## Optional online services
+
+Both are off by default and need a key in `.env`. They have been tested only with fake replies so far.
+
+- **`--llm cloud`** uses the Claude API instead of a local model. Email content leaves your computer, and PhishDat prints a warning. It is never used as a fallback. Current Claude models don't accept a temperature setting, so results can vary more between runs.
+- **`--live`** looks up attachment hashes on VirusTotal. Domains, IPs and URLs are never sent, because VirusTotal says it scans and shares domains and IPs that are queried. Its free API may not be used for commercial work or most business workflows.
+
 ## More details
 
 Before pushing changes, run `.\.venv\Scripts\python scripts/check_privacy.py`. It scans every commit for personal data and secrets.
 
-Threat intel results are made up (mock) for now. Queries are printed, never run. Add `--test-kql` to print them with fake rows, ready to paste into a free Azure Data Explorer cluster.
+Threat intel results are made up (mock) unless you use `--live`. Queries are printed, never run. Add `--test-kql` to print them with fake rows, ready to paste into a free Azure Data Explorer cluster.
 
 To regenerate the test emails, run `.\.venv\Scripts\python scripts/generate_samples.py`.

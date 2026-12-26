@@ -1,4 +1,4 @@
-"""Read LLM settings from .env and the environment."""
+"""Read settings and API keys from .env and the environment."""
 
 import ipaddress
 import os
@@ -24,22 +24,56 @@ class Settings:
     api_key: str = field(repr=False)  # never shown when settings are printed
 
 
+@dataclass
+class CloudSettings:
+    model: str
+    effort: str
+    max_tokens: int
+    api_key: str = field(repr=False)
+
+
+def read_values():
+    """Environment variables win over the .env file."""
+    return {**dotenv_values(".env"), **os.environ}
+
+
+def _text(values, name, default=""):
+    return (values.get(name) or default).strip()
+
+
+def _number(values, name, default):
+    try:
+        result = int(_text(values, name, str(default)))
+    except ValueError:
+        result = -1
+    if result < 0:
+        raise SetupError(f"{name} must be a whole number.")
+    return result
+
+
+def load_cloud_settings(values=None):
+    """Settings for --llm cloud. Nothing else reads the Anthropic key."""
+    values = read_values() if values is None else values
+    api_key = _text(values, "ANTHROPIC_API_KEY")
+    if not api_key:
+        raise SetupError("--llm cloud needs an API key. Set ANTHROPIC_API_KEY in .env.")
+    return CloudSettings(model=_text(values, "CLOUD_MODEL"), effort=_text(values, "CLOUD_EFFORT"),
+                         max_tokens=_number(values, "CLOUD_MAX_TOKENS", 16_000), api_key=api_key)
+
+
+def load_virustotal_key(values=None):
+    return _text(read_values() if values is None else values, "VT_API_KEY")
+
+
 def load_settings(values=None):
-    """Read settings. Environment variables win over the .env file."""
-    if values is None:
-        values = {**dotenv_values(".env"), **os.environ}
+    """Settings for --llm local."""
+    values = read_values() if values is None else values
 
     def text(name, default=""):
-        return (values.get(name) or default).strip()
+        return _text(values, name, default)
 
     def number(name, default):
-        try:
-            result = int(text(name, str(default)))
-        except ValueError:
-            result = -1
-        if result < 0:
-            raise SetupError(f"{name} must be a whole number.")
-        return result
+        return _number(values, name, default)
 
     return Settings(
         base_url=loopback_url(text("LLM_BASE_URL", DEFAULT_BASE_URL)),

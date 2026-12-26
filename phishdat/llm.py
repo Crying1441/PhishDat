@@ -6,6 +6,7 @@ fallback from one client to another.
 
 import json
 
+import anthropic
 import openai
 
 from .config import SetupError
@@ -19,6 +20,18 @@ class LlmCutOff(LlmError):
     """The model ran out of tokens before finishing its answer."""
 
 
+def pick_model(name, available, choose_model, setting):
+    """Return the model to use, asking the user if none is set."""
+    listing = "\n  ".join(available)
+    if not name:
+        if choose_model is None:
+            raise SetupError(f"No model is set. Use --model or {setting} with one of:\n  {listing}")
+        name = choose_model(available)
+    if name not in available:
+        raise SetupError(f"The server has no model named {name}. It has:\n  {listing}")
+    return name
+
+
 class MockClient:
     """Fake answers for testing the code. They say nothing about any real model.
 
@@ -30,6 +43,7 @@ class MockClient:
     model = "mock"
     context_length = 32_768
     max_tokens = 1_000
+    temperature = 0
     reasoning = ""
     quantization = ""
 
@@ -60,6 +74,7 @@ class LocalClient:
     """Talks to LM Studio, or another OpenAI-compatible server, on this computer."""
 
     name = "local"
+    temperature = 0
 
     def __init__(self, settings, choose_model=None, transport=None):
         """choose_model is asked to pick when no model is set. transport is for tests."""
@@ -76,17 +91,9 @@ class LocalClient:
         details = self._server_details()
         available = [name for name in self._list_models()
                      if details.get(name, {}).get("type") != "embeddings"]
-        self.model = settings.model
-        if not self.model:
-            if not available:
-                raise SetupError("The LLM server has no models. Download one in LM Studio first.")
-            if choose_model is None:
-                raise SetupError("No model is set. Use --model or LLM_MODEL with one of:\n  "
-                                 + "\n  ".join(available))
-            self.model = choose_model(available)
-        if self.model not in available:
-            raise SetupError(f"The server has no model named {self.model}. It has:\n  "
-                             + "\n  ".join(available))
+        if not available:
+            raise SetupError("The LLM server has no models. Download one in LM Studio first.")
+        self.model = pick_model(settings.model, available, choose_model, "LLM_MODEL")
 
         info = details.get(self.model, {})
         self.quantization = info.get("quantization", "")
@@ -117,7 +124,7 @@ class LocalClient:
         options = {"reasoning_effort": self.reasoning} if self.reasoning else {}
         try:
             reply = self.client.chat.completions.create(
-                model=self.model, messages=messages, temperature=0, max_tokens=self.max_tokens,
+                model=self.model, messages=messages, temperature=self.temperature, max_tokens=self.max_tokens,
                 response_format={"type": "json_schema", "json_schema": {
                     "name": "verdict", "strict": True, "schema": schema}},
                 **options)
@@ -136,3 +143,59 @@ class LocalClient:
         if reply.choices[0].finish_reason == "length":
             raise LlmCutOff("the model ran out of tokens before finishing its answer")
         return reply.choices[0].message.content or ""
+
+
+class CloudClient:
+    """Sends email content to Anthropic's API. Used only with --llm cloud."""
+
+    name = "cloud"
+    temperature = "not supported"  # current Claude models reject this setting
+    quantization = "cloud"
+
+    def __init__(self, settings, choose_model=None, transport=None):
+        self.max_tokens = settings.max_tokens
+        self.reasoning = settings.effort
+        # The address is fixed, so no environment variable can send emails or
+        # the key somewhere else.
+        self.client = anthropic.Anthropic(
+            api_key=settings.api_key, base_url="https://api.anthropic.com", timeout=300,
+            http_client=anthropic.DefaultHttpxClient(follow_redirects=False, transport=transport))
+        try:
+            models = {model.id: model for model in self.client.models.list()}
+        except anthropic.APIStatusError as error:
+            raise SetupError(f"Anthropic refused the request (HTTP {error.status_code}). "
+                             "Check ANTHROPIC_API_KEY.") from None
+        except anthropic.APIError:
+            raise SetupError("Could not reach Anthropic's API.") from None
+        self.model = pick_model(settings.model, list(models), choose_model, "CLOUD_MODEL")
+        self.context_length = models[self.model].max_input_tokens or 200_000
+
+    def complete(self, messages, schema):
+        system = [m["content"] for m in messages if m["role"] == "system"]
+        options = {"system": system[0]} if system else {}
+        # Claude's API doesn't take every JSON schema rule. The SDK moves the others
+        # into descriptions, and our own check in verdict.py still enforces them.
+        output = {"format": {"type": "json_schema", "schema": anthropic.transform_schema(schema)}}
+        if self.reasoning:
+            output["effort"] = self.reasoning
+        try:
+            reply = self.client.messages.create(
+                model=self.model, max_tokens=self.max_tokens, output_config=output,
+                messages=[m for m in messages if m["role"] != "system"], **options)
+        except (anthropic.AuthenticationError, anthropic.PermissionDeniedError):
+            raise SetupError("Anthropic rejected the API key.") from None
+        except anthropic.APITimeoutError:
+            raise LlmError("the model took too long to answer") from None
+        except anthropic.APIConnectionError:
+            raise SetupError("Lost the connection to Anthropic's API.") from None
+        except anthropic.APIStatusError as error:
+            raise LlmError(f"Anthropic returned HTTP {error.status_code}: "
+                           f"{str(error.message)[:200]}") from None
+
+        if reply.stop_reason == "max_tokens":
+            raise LlmCutOff("the model ran out of tokens before finishing its answer")
+        if reply.stop_reason == "refusal":
+            raise LlmError("the model declined to analyze this email")
+        if reply.stop_reason != "end_turn":
+            return ""  # not a usable answer, so it is retried once
+        return "".join(block.text for block in reply.content if block.type == "text")
