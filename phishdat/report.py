@@ -19,6 +19,48 @@ def display(text):
     return "".join(c if c.isprintable() else f"\\u{{{ord(c):x}}}" for c in text)
 
 
+def verdict_lines(verdict):
+    """Describe the verdict, keeping the LLM's opinion apart from the code rules."""
+    lines = [f"Verdict: {verdict.final_verdict.upper()}"]
+    if verdict.llm == "mock":
+        lines.append("MOCK LLM: this verdict only tests the code. Do not rely on it.")
+    if verdict.problem:
+        lines.append(f"Reason for manual review: {display(verdict.problem)}")
+    else:
+        lines.append(f"LLM verdict: {verdict.raw_verdict} (confidence {verdict.confidence:.2f}, "
+                     f"model {display(verdict.model)}, {verdict.mode} mode)")
+    if verdict.raw_verdict != verdict.final_verdict:
+        lines.append("Code rules raised the verdict because of the strong findings below.")
+    for finding in verdict.findings:
+        lines.append(f"  - {'STRONG: ' if finding.strong else ''}{finding.text}")
+    if verdict.reasons:
+        lines.append("Reasons given by the LLM:")
+    for reason in verdict.reasons:
+        warning = " (NOT FOUND in the email)" if reason.evidence_found is False else ""
+        lines.append(f"  - {display(reason.reason[:300])}")
+        lines.append(f"    Evidence: \"{display(reason.evidence[:300])}\"{warning}")
+    return lines
+
+
+def ticket_note(result):
+    """Draft a note for the ticket. An analyst must check and approve it."""
+    email = result.email
+    lines = ["PHISHING REPORT TRIAGE - DRAFT, PENDING ANALYST APPROVAL",
+             f"Subject: {display(email.subject)}",
+             f"From: {display(f'{email.from_name} <{email.from_address}>')}",
+             f"To: {display(', '.join(email.to))}",
+             f"Message-ID: {display(email.message_id)}",
+             *verdict_lines(result.verdict),
+             "Suggested blocks (pending analyst approval):"]
+    lines += [f"  - {s.entry_type}: {display(s.value)}" for s in result.suggestions] or ["  - none"]
+    if result.verdict.final_verdict != "benign":
+        lines += ["Suggested next steps:",
+                  "  - Run the KQL to find other recipients and anyone who clicked.",
+                  "  - If someone entered a password, follow the account compromise process."]
+    lines.append("No action has been taken by PhishDat.")
+    return "\n".join(lines)
+
+
 def suggest_blocks(email, enrichment):
     """Return (suggestions, notes). Notes explain what was left out and why."""
     suggestions, notes = [], []

@@ -99,9 +99,17 @@ def test_display_is_safe_to_print():
 
 
 def test_command_line(monkeypatch, capsys):
-    monkeypatch.setattr(sys, "argv", ["phishdat", "triage", "samples/emails/sample_001.eml"])
+    monkeypatch.setattr(sys, "argv", ["phishdat", "triage", "--llm", "mock", "samples/emails/sample_001.eml"])
     monkeypatch.setattr(sys.stdout, "reconfigure", lambda **_: None, raising=False)
     main()
     output = capsys.readouterr().out
     assert "pending analyst approval" in output and "[mock]" in output
+    assert "MOCK LLM" in output
     assert "http" not in output
+
+
+def test_test_kql_needs_no_llm(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["phishdat", "triage", "--test-kql", "samples/emails/sample_001.eml"])
+    monkeypatch.setattr(sys.stdout, "reconfigure", lambda **_: None, raising=False)
+    main()
+    assert "datatable" in capsys.readouterr().out

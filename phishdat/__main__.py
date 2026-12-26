@@ -3,10 +3,13 @@
 import argparse
 import sys
 
+from .config import SetupError, load_settings
 from .enrich import MockProvider
+from .llm import LocalClient, MockClient
 from .parser import EmailParseError
-from .report import display
+from .report import display, verdict_lines
 from .triage import triage_file
+from .verdict import MODES
 
 
 def main():
@@ -16,11 +19,20 @@ def main():
     triage.add_argument("file")
     triage.add_argument("--test-kql", action="store_true",
                         help="print only the KQL, with fake rows for Azure Data Explorer")
+    triage.add_argument("--llm", choices=["local", "mock"], default="local",
+                        help="local: LM Studio on this computer (default). mock: fake answers")
+    triage.add_argument("--model", help="model name, instead of LLM_MODEL in .env")
+    triage.add_argument("--mode", choices=MODES, default="defended",
+                        help="baseline has no prompt injection defenses, for comparison")
     args = cli.parse_args()
 
     sys.stdout.reconfigure(errors="backslashreplace")  # for consoles without Unicode
     try:
-        result = triage_file(args.file, MockProvider())
+        # The queries don't depend on the verdict, so --test-kql needs no LLM.
+        client = MockClient() if args.test_kql else make_client(args)
+        result = triage_file(args.file, MockProvider(), client, args.mode)
+    except SetupError as error:
+        sys.exit(f"Setup problem: {error}")
     except (EmailParseError, OSError) as error:
         sys.exit(f"Needs manual review: {error}")
 
@@ -28,6 +40,25 @@ def main():
         print("\n\n".join(query.test_kql for query in result.queries))
     else:
         print_result(result)
+
+
+def make_client(args):
+    if args.llm == "mock":
+        return MockClient()
+    settings = load_settings()
+    if args.model:
+        settings.model = args.model
+    return LocalClient(settings, choose_model if sys.stdin.isatty() else None)
+
+
+def choose_model(models):
+    print("No model is set. Models on your server:")
+    for number, name in enumerate(models, start=1):
+        print(f"  {number}. {display(name)}")
+    while True:
+        answer = input("Number of the model to use: ").strip()
+        if answer.isdecimal() and 1 <= int(answer) <= len(models):
+            return models[int(answer) - 1]
 
 
 def print_result(result):
@@ -52,6 +83,9 @@ def print_result(result):
     for attachment in email.attachments:
         show("Attachment", f"{attachment.name} (SHA-256 {attachment.sha256})")
 
+    print("\nVERDICT")
+    for line in verdict_lines(result.verdict):
+        print(f"  {line}")
     print("\nTHREAT INTEL")
     for item in result.enrichment:
         print(f"  {item.verdict:<11}{item.indicator.type:<7}{display(item.indicator.value)}"
@@ -67,6 +101,8 @@ def print_result(result):
         print("\nNOTES")
         for note in result.notes:
             print(f"  - {display(note)}")
+
+    print(f"\nTICKET NOTE\n{result.ticket_note}")
 
     print("\nDEFENDER KQL (not run)")
     for query in result.queries:

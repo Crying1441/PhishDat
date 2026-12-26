@@ -4,13 +4,20 @@ from .enrich import enrich
 from .kql import build_queries
 from .models import TriageResult
 from .parser import parse_file
-from .report import suggest_blocks
+from .report import suggest_blocks, ticket_note
+from .verdict import get_verdict
 
 
-def triage_file(path, provider):
+def triage_file(path, provider, client, mode="defended"):
     email = parse_file(path)
     enrichment = enrich(email, provider)
+    verdict = get_verdict(email, enrichment, client, mode)
     queries, query_notes = build_queries(email)
-    suggestions, block_notes = suggest_blocks(email, enrichment)
-    return TriageResult(email=email, enrichment=enrichment, queries=queries,
-                        suggestions=suggestions, notes=query_notes + block_notes)
+    if verdict.final_verdict == "benign":
+        suggestions, block_notes = [], ["No block suggestions: the verdict is benign."]
+    else:
+        suggestions, block_notes = suggest_blocks(email, enrichment)
+    result = TriageResult(email=email, verdict=verdict, enrichment=enrichment, queries=queries,
+                          suggestions=suggestions, notes=query_notes + block_notes)
+    result.ticket_note = ticket_note(result)
+    return result

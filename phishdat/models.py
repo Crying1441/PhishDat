@@ -1,6 +1,11 @@
 """Data models shared by every step of the pipeline."""
 
-from pydantic import BaseModel
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+from pydantic.json_schema import SkipJsonSchema
+
+MANUAL_REVIEW = "needs manual review"
 
 
 class Header(BaseModel):
@@ -97,9 +102,50 @@ class BlockSuggestion(BaseModel):
     status: str = "pending analyst approval"
 
 
+class Finding(BaseModel):
+    """A warning sign found by code. A strong one rules out a benign verdict."""
+
+    text: str
+    strong: bool
+
+
+class Reason(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    reason: str
+    evidence: str
+    # Set by our code after checking the quote. Not part of what the LLM is asked for.
+    evidence_found: SkipJsonSchema[bool | None] = None
+
+
+class LlmAnswer(BaseModel):
+    """The JSON the LLM must return. Reasons come first so it explains before deciding."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    reasons: list[Reason] = Field(min_length=1, max_length=8)
+    verdict: Literal["phishing", "suspicious", "benign"]
+    confidence: float = Field(ge=0, le=1)
+
+
+class Verdict(BaseModel):
+    mode: str
+    llm: str
+    model: str
+    findings: list[Finding]
+    raw_verdict: str = MANUAL_REVIEW  # what the LLM said
+    final_verdict: str = MANUAL_REVIEW  # after the code rules
+    confidence: float | None = None
+    reasons: list[Reason] = []
+    problem: str = ""  # why it needs manual review
+    attempts: int = 0
+
+
 class TriageResult(BaseModel):
     email: ParsedEmail
+    verdict: Verdict
     enrichment: list[Enrichment]
     queries: list[KqlQuery]
     suggestions: list[BlockSuggestion]
     notes: list[str]  # anything left out, and why
+    ticket_note: str = ""
