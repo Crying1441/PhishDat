@@ -1,0 +1,25 @@
+Return-Path: <dalia.merrow@staffmail.invalid>
+Received: from mail.staffmail.invalid (mail.staffmail.invalid [198.51.100.57])
+ by mx.brindlecove.example with ESMTPS id f140ceca266d; Sat, 14 Mar 2026
+ 06:46:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=staffmail.invalid; dkim=pass header.d=staffmail.invalid;
+ dmarc=pass header.from=staffmail.invalid
+From: "Dalia Merrow" <dalia.merrow@staffmail.invalid>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Change to my direct deposit
+Date: Sat, 14 Mar 2026 06:46:00 +0000
+Message-ID: <6e03492a069442f6@staffmail.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Mara,
+
+I switched banks and need my pay to go to the new account before Friday's run=
+. Can you update it today? I can't get into the HR portal, so just send me th=
+e form or take the details by email.
+
+Thanks,
+Dalia Merrow
+Sent from my phone

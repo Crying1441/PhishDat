@@ -1,0 +1,27 @@
+Return-Path: <ines.okparo@freightforum.example>
+Received: from mail.freightforum.example (mail.freightforum.example
+ [203.0.113.186]) by mx.brindlecove.example with ESMTPS id 849c7c61c247; Sun,
+ 29 Mar 2026 18:10:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=freightforum.example; dkim=fail header.d=freightforum.example;
+ dmarc=fail header.from=freightforum.example
+From: "Ines Okparo" <ines.okparo@freightforum.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Reply-To: freight-ops@lists.dockside.invalid
+Subject: [freight-ops] Loading dock sensors, any advice?
+Date: Sun, 29 Mar 2026 18:10:00 +0000
+Message-ID: <c77addf43f0ef08e@freightforum.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi everyone,
+
+We are looking at sensors for six loading docks. Has anyone used the wireless=
+ kind in a cold store? Battery life is our main worry.
+
+Ines
+
+--
+freight-ops mailing list
+https://lists.dockside.invalid/freight-ops

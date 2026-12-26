@@ -1,0 +1,24 @@
+Return-Path: <surveys@wrenfolk.example>
+Received: from mail.wrenfolk.example (mail.wrenfolk.example [203.0.113.241])
+ by mx.brindlecove.example with ESMTPS id 0abe9ba384a1; Wed, 18 Mar 2026
+ 20:08:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=wrenfolk.example; dkim=pass header.d=wrenfolk.example;
+ dmarc=pass header.from=wrenfolk.example
+From: "Wrenfolk HR" <surveys@wrenfolk.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Reminder: benefits survey closes Friday
+Date: Wed, 18 Mar 2026 20:08:00 +0000
+Message-ID: <b6b59b3640ca621a@wrenfolk.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Priya,</p>
+<p>Dalia Merrow in your HR team asked us to run this year's benefits survey. =
+It takes four minutes and is anonymous.</p>
+<p><a href=3D"https://surveys.wrenfolk.example/brindlecove/2026">Start the su=
+rvey</a></p>
+<p>We don't ask for passwords or personal details.</p>
+</body></html>

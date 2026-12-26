@@ -1,0 +1,26 @@
+Return-Path: <lena.dovecott@ostrel.example>
+Received: from mail.ostrel.example (mail.ostrel.example [198.51.100.56]) by
+ mx.brindlecove.example with ESMTPS id dece83b1d8a2; Thu, 12 Mar 2026 18:52:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=ostrel.example; dkim=pass header.d=ostrel.example; dmarc=pass
+ header.from=ostrel.example
+From: "Lena Dovecott" <lena.dovecott@ostrel.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Re: Pallet order for March
+Date: Thu, 12 Mar 2026 18:52:00 +0000
+Message-ID: <38a2aed1cdcae3dd@ostrel.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Oskar,</p>
+<p>Thanks for confirming the pallet quantities. I put the revised quote on ou=
+r new portal, please approve it this morning so we keep the slot:</p>
+<p><a href=3D"https://ostrel-portal.test/quote/3391">Revised quote</a></p>
+<p>It will ask for your work email and password the first time.</p>
+<p>Lena</p>
+<blockquote>On Tuesday you wrote: We need 40 pallets for March, same spec as =
+last time.</blockquote>
+</body></html>

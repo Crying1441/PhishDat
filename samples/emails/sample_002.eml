@@ -1,0 +1,23 @@
+Return-Path: <documents@signwick.invalid>
+Received: from mail.signwick.invalid (mail.signwick.invalid [203.0.113.111])
+ by mx.brindlecove.example with ESMTPS id d29e047e2168; Fri, 20 Mar 2026
+ 08:59:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=signwick.invalid; dkim=pass header.d=signwick.invalid;
+ dmarc=pass header.from=signwick.invalid
+From: "Signwick" <documents@signwick.invalid>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Priya Lunden sent you a document to sign
+Date: Fri, 20 Mar 2026 08:59:00 +0000
+Message-ID: <945c907bc1189866@signwick.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Priya Lunden (priya.lunden@brindlecove.example) sent you <b>Forklift lease=
+ renewal</b>.</p>
+<p>Message from Priya: As discussed on Wednesday, please sign when you have a=
+ minute.</p>
+<p><a href=3D"https://signwick.invalid/d/20417">Review document</a></p>
+</body></html>

@@ -1,0 +1,22 @@
+Return-Path: <documents@signwick.invalid>
+Received: from mail.signwick.invalid (mail.signwick.invalid [192.0.2.154]) by
+ mx.brindlecove.example with ESMTPS id 4ab4bad5c1b1; Fri, 06 Mar 2026 04:51:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=signwick.invalid; dkim=none header.d=signwick.invalid;
+ dmarc=fail header.from=signwick.invalid
+From: "Signwick" <documents@signwick.invalid>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Final reminder: signature needed on your contract
+Date: Fri, 06 Mar 2026 04:51:00 +0000
+Message-ID: <d542a20b70bf4bda@signwick.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>You have not signed <b>Employee agreement addendum</b>.</p>
+<p>Your contract may be ended if this is not signed today.</p>
+<p><a href=3D"https://signwlck.invalid/s/55031">Review on signwick.invalid</a=
+></p>
+</body></html>

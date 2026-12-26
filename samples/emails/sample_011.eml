@@ -1,0 +1,25 @@
+Return-Path: <oskar.fenwright@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [192.0.2.193]) by mx.brindlecove.example with ESMTPS id 927058031931; Wed, 04
+ Mar 2026 19:22:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Notes from Monday's route planning
+Date: Wed, 04 Mar 2026 19:22:00 +0000
+Message-ID: <d9b302fc26399a07@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi all,
+
+Short version of Monday:
+
+- Northern route moves to Thursdays from next month.
+- Priya is checking driver hours.
+- We meet again in two weeks, same room.
+
+Oskar

@@ -1,0 +1,36 @@
+Return-Path: <voicemail@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.69]) by mx.brindlecove.example with ESMTPS id d2255b697f3e; Fri,
+ 13 Mar 2026 10:35:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=brindlecove.example; dkim=none header.d=brindlecove.example;
+ dmarc=fail header.from=brindlecove.example
+From: "Voice Service" <voicemail@brindlecove.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: New voicemail (0:47) from unknown caller
+Date: Fri, 13 Mar 2026 10:35:00 +0000
+Message-ID: <b82969974f8b5b68@brindlecove.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_021_0"
+
+--=_part_021_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+You have one new voice message.
+
+Length: 0:47
+Caller: withheld
+
+Open the attached file and sign in to listen. The message is deleted after on=
+e day.
+
+--=_part_021_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="voicemail_0047.wav.html"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMjEuCg==
+
+--=_part_021_0--

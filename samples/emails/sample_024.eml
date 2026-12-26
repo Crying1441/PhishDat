@@ -1,0 +1,23 @@
+Return-Path: <notice@dashmoor-redelivery.invalid>
+Received: from mail.dashmoor-redelivery.invalid
+ (mail.dashmoor-redelivery.invalid [192.0.2.87]) by mx.brindlecove.example
+ with ESMTPS id 48735744e43f; Thu, 26 Mar 2026 05:24:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=dashmoor-redelivery.invalid; dkim=none
+ header.d=dashmoor-redelivery.invalid; dmarc=none
+ header.from=dashmoor-redelivery.invalid
+From: "Dashmoor Parcel" <notice@dashmoor-redelivery.invalid>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Your parcel is on hold
+Date: Thu, 26 Mar 2026 05:24:00 +0000
+Message-ID: <956d8e90cb021d44@dashmoor-redelivery.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>We tried to deliver your parcel but a $1.95 customs fee is unpaid.</p>
+<p><a href=3D"http://dashmoor-redelivery.invalid/pay?ref=3D77120">Pay the fee=
+ and rebook</a></p>
+<p>Parcels not claimed in 48 hours are destroyed.</p>
+</body></html>

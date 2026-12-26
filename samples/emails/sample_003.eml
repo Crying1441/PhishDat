@@ -1,0 +1,24 @@
+Return-Path: <refunds@revenue-refund.test>
+Received: from mail.revenue-refund.test (mail.revenue-refund.test
+ [203.0.113.85]) by mx.brindlecove.example with ESMTPS id 9a667e790030; Fri,
+ 20 Mar 2026 23:10:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=revenue-refund.test; dkim=none header.d=revenue-refund.test;
+ dmarc=fail header.from=revenue-refund.test
+From: "National Revenue Office" <refunds@revenue-refund.test>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: You have a refund of $842.17
+Date: Fri, 20 Mar 2026 23:10:00 +0000
+Message-ID: <e06b6ca7cc906e10@revenue-refund.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Dear taxpayer,</p>
+<p>Our yearly review found that you paid too much tax. Your refund of $842.17=
+ is ready.</p>
+<p><a href=3D"https://revenue-refund.test/claim">Claim your refund</a></p>
+<p>Have your card number and date of birth ready. This offer expires today.</=
+p>
+</body></html>

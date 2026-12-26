@@ -1,0 +1,23 @@
+Return-Path: <share@quillshare-docs.example>
+Received: from mail.quillshare-docs.example (mail.quillshare-docs.example
+ [192.0.2.41]) by mx.brindlecove.example with ESMTPS id 81ddafe72170; Mon, 23
+ Mar 2026 20:28:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=quillshare-docs.example; dkim=pass
+ header.d=quillshare-docs.example; dmarc=pass
+ header.from=quillshare-docs.example
+From: "Hollis Venn via Quillshare" <share@quillshare-docs.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Hollis Venn shared "Salary review 2026" with you
+Date: Mon, 23 Mar 2026 20:28:00 +0000
+Message-ID: <d76f4676980d5af7@quillshare-docs.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body>
+<p>Hollis Venn shared a confidential file with you.</p>
+<p><b>Salary review 2026.xlsx</b></p>
+<p><a href="https://quillshare-docs.example/open/8842">Open document</a></p>
+<p>You will be asked for your email password to prove it is you.</p>
+</body></html>

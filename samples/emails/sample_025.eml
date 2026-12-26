@@ -1,0 +1,23 @@
+Return-Path: <billing@mailgrove.test>
+Received: from mail.mailgrove.test (mail.mailgrove.test [192.0.2.109]) by
+ mx.brindlecove.example with ESMTPS id 34434d19a0b1; Fri, 06 Mar 2026 09:49:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=mailgrove.test; dkim=pass header.d=mailgrove.test; dmarc=pass
+ header.from=mailgrove.test
+From: "Mailgrove Billing" <billing@mailgrove.test>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Payment failed for your Mailgrove plan
+Date: Fri, 06 Mar 2026 09:49:00 +0000
+Message-ID: <bec108388e6b593e@mailgrove.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Tobin,</p>
+<p>The card ending 0042 was declined. We will try again in three days and you=
+r service stays on until then.</p>
+<p>To use another card, sign in and open Billing: <a href=3D"https://app.mail=
+grove.test/billing">app.mailgrove.test/billing</a></p>
+</body></html>

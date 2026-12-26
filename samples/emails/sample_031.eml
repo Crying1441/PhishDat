@@ -1,0 +1,40 @@
+Return-Path: <bookings@larkway.test>
+Received: from mail.larkway.test (mail.larkway.test [198.51.100.231]) by
+ mx.brindlecove.example with ESMTPS id cfa7a2ac29e0; Sun, 08 Mar 2026 15:06:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=larkway.test; dkim=pass header.d=larkway.test; dmarc=pass
+ header.from=larkway.test
+From: "Larkway Travel" <bookings@larkway.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Itinerary for your trip on 14 April
+Date: Sun, 08 Mar 2026 15:06:00 +0000
+Message-ID: <9e80b0ebeeeb6b5a@larkway.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_031_0"
+
+--=_part_031_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello Oskar,
+
+Your booking is confirmed.
+
+Out: 14 April, train 09:12, coach C, seat 31
+Back: 16 April, train 17:40, coach B, seat 8
+
+The itinerary is attached. To make a change, sign in at https://larkway.test/=
+trips or call your travel desk.
+
+Larkway Travel
+
+--=_part_031_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Itinerary.txt"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMzEuCg==
+
+--=_part_031_0--

@@ -1,0 +1,25 @@
+Return-Path: <it-desk@brindlecove-support.test>
+Received: from mail.brindlecove-support.test (mail.brindlecove-support.test
+ [203.0.113.28]) by mx.brindlecove.example with ESMTPS id 24125e629402; Mon,
+ 02 Mar 2026 08:34:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=brindlecove-support.test; dkim=none
+ header.d=brindlecove-support.test; dmarc=fail
+ header.from=brindlecove-support.test
+From: "Brindlecove IT Desk" <it-desk@brindlecove-support.test>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Your mailbox is 98% full
+Date: Mon, 02 Mar 2026 08:34:00 +0000
+Message-ID: <319b2fa528882315@brindlecove-support.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Mara,</p>
+<p>Your mailbox is almost full. Incoming messages will be rejected after 5 PM=
+ today.</p>
+<p><a href=3D"https://brindlecove-support.test/mailbox/login">Keep my mailbox=
+ active</a></p>
+<p>Sign in with your usual work password to confirm.</p>
+</body></html>

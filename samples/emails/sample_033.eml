@@ -1,0 +1,24 @@
+Return-Path: <alerts@tallowmere-secure.example>
+Received: from mail.tallowmere-secure.example (mail.tallowmere-secure.example
+ [198.51.100.116]) by mx.brindlecove.example with ESMTPS id 76b2897b34b7; Sat,
+ 07 Mar 2026 17:40:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=tallowmere-secure.example; dkim=none
+ header.d=tallowmere-secure.example; dmarc=none
+ header.from=tallowmere-secure.example
+From: "Tallowmere Bank" <alerts@tallowmere-secure.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Unusual sign-in to your account
+Date: Sat, 07 Mar 2026 17:40:00 +0000
+Message-ID: <05af30c59e41f14f@tallowmere-secure.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Dear customer,</p>
+<p>We blocked a sign-in from a new device. Confirm your identity within 24 ho=
+urs or your account will be locked.</p>
+<p><a href=3D"https://tallowmere-secure.example/verify">https://www.tallowmer=
+e.example/security</a></p>
+</body></html>

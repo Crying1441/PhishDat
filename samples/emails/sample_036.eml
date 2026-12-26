@@ -1,0 +1,23 @@
+Return-Path: <no-reply@mfa-renewal.test>
+Received: from mail.mfa-renewal.test (mail.mfa-renewal.test [203.0.113.110])
+ by mx.brindlecove.example with ESMTPS id 97b7347655f2; Fri, 20 Mar 2026
+ 02:28:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=mfa-renewal.test; dkim=none header.d=mfa-renewal.test;
+ dmarc=none header.from=mfa-renewal.test
+From: "Security Team" <no-reply@mfa-renewal.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Action required: your authenticator expires tonight
+Date: Fri, 20 Mar 2026 02:28:00 +0000
+Message-ID: <b69a9cc5eaddb8c7@mfa-renewal.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Your multi-factor sign-in expires at midnight.
+
+Renew it here:
+https://mfa-renewal.test/brindlecove/renew
+
+When the page asks, enter the six digit code from your app. If you do nothing=
+ you will lose access to all company systems.

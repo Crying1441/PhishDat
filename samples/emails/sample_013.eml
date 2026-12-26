@@ -1,0 +1,26 @@
+Return-Path: <benefits@wrenfolk-hr.test>
+Received: from mail.wrenfolk-hr.test (mail.wrenfolk-hr.test [192.0.2.213]) by
+ mx.brindlecove.example with ESMTPS id 501891f3f6af; Wed, 25 Mar 2026 17:12:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=wrenfolk-hr.test; dkim=none header.d=wrenfolk-hr.test;
+ dmarc=none header.from=wrenfolk-hr.test
+From: "Wrenfolk HR" <benefits@wrenfolk-hr.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Open enrollment closes today
+Date: Wed, 25 Mar 2026 17:12:00 +0000
+Message-ID: <1303634bb73bc49e@wrenfolk-hr.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Oskar,
+
+You have not chosen a health plan for next year. Choose one before 6 PM or yo=
+u will have no cover:
+
+https://wrenfolk.example@enroll-now.test/plans
+
+You will need your work password and social security number.
+
+Wrenfolk HR

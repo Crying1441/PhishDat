@@ -1,0 +1,22 @@
+Return-Path: <updates@dashmoor.test>
+Received: from mail.dashmoor.test (mail.dashmoor.test [198.51.100.120]) by
+ mx.brindlecove.example with ESMTPS id 5508bc684bdd; Sat, 21 Mar 2026 18:46:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=dashmoor.test; dkim=pass header.d=dashmoor.test; dmarc=pass
+ header.from=dashmoor.test
+From: "Dashmoor Parcel" <updates@dashmoor.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Delivered: parcel 5520-118
+Date: Sat, 21 Mar 2026 18:46:00 +0000
+Message-ID: <78ad8549325ed4c6@dashmoor.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Your parcel 5520-118 was delivered to the front desk at 10:42.</p>
+<p><a href=3D"https://www.dashmoor.test/track/5520-118">See delivery details<=
+/a></p>
+<p>No action is needed.</p>
+</body></html>

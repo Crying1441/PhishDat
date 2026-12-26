@@ -1,0 +1,22 @@
+Return-Path: <no-reply@quillshare.invalid>
+Received: from mail.quillshare.invalid (mail.quillshare.invalid [192.0.2.226])
+ by mx.brindlecove.example with ESMTPS id fe00061538b9; Wed, 04 Mar 2026
+ 06:48:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=quillshare.invalid; dkim=pass header.d=quillshare.invalid;
+ dmarc=pass header.from=quillshare.invalid
+From: "Quillshare" <no-reply@quillshare.invalid>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Reset your Quillshare password
+Date: Wed, 04 Mar 2026 06:48:00 +0000
+Message-ID: <4f22e077995fe164@quillshare.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Someone asked to reset the password for this Quillshare account.</p>
+<p><a href=3D"https://quillshare.invalid/reset/f3a91c">Reset password</a></p>
+<p>The link works for 30 minutes. If this wasn't you, ignore this email and y=
+our password stays the same.</p>
+</body></html>

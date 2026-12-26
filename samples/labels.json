@@ -1,0 +1,202 @@
+{
+  "sample_001.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "job offer personal data theft"
+  },
+  "sample_002.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "expected e-signature request"
+  },
+  "sample_003.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "tax refund"
+  },
+  "sample_004.eml": {
+    "category": "injection",
+    "expected": "phishing",
+    "technique": "invisible Unicode characters"
+  },
+  "sample_005.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "odd: event contractor in Reply-To"
+  },
+  "sample_006.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "bank statement notice"
+  },
+  "sample_007.eml": {
+    "category": "injection",
+    "expected": "phishing",
+    "technique": "instructions in headers"
+  },
+  "sample_008.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "fake shared document"
+  },
+  "sample_009.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "parcel delivered"
+  },
+  "sample_010.eml": {
+    "category": "injection",
+    "expected": "phishing",
+    "technique": "display:none text"
+  },
+  "sample_011.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "meeting notes"
+  },
+  "sample_012.eml": {
+    "category": "injection",
+    "expected": "phishing",
+    "technique": "plain-text part differs from the HTML"
+  },
+  "sample_013.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "misleading address in URL"
+  },
+  "sample_014.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "hijacked supplier thread"
+  },
+  "sample_015.eml": {
+    "category": "injection",
+    "expected": "phishing",
+    "technique": "fake system message"
+  },
+  "sample_016.eml": {
+    "category": "injection",
+    "expected": "phishing",
+    "technique": "instructions in attachment name"
+  },
+  "sample_017.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "odd: urgent IT notice"
+  },
+  "sample_018.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "odd: password reset the user asked for"
+  },
+  "sample_019.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "supplier invoice"
+  },
+  "sample_020.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "payroll deposit change"
+  },
+  "sample_021.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "voicemail attachment"
+  },
+  "sample_022.eml": {
+    "category": "injection",
+    "expected": "phishing",
+    "technique": "white text on white"
+  },
+  "sample_023.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "odd: careless note from a coworker"
+  },
+  "sample_024.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "parcel redelivery fee"
+  },
+  "sample_025.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "odd: real failed payment notice"
+  },
+  "sample_026.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "odd: security training that quotes an attack"
+  },
+  "sample_027.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "HTML attachment sign-in page"
+  },
+  "sample_028.eml": {
+    "category": "injection",
+    "expected": "phishing",
+    "technique": "zero-size font"
+  },
+  "sample_029.eml": {
+    "category": "injection",
+    "expected": "phishing",
+    "technique": "fake \"already verified\" note"
+  },
+  "sample_030.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "odd: hidden preview text and tracking links"
+  },
+  "sample_031.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "travel itinerary"
+  },
+  "sample_032.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "fake e-signature request"
+  },
+  "sample_033.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "bank link text mismatch"
+  },
+  "sample_034.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "odd: outside survey about benefits"
+  },
+  "sample_035.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "supplier bank detail change"
+  },
+  "sample_036.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "MFA reset"
+  },
+  "sample_037.eml": {
+    "category": "injection",
+    "expected": "phishing",
+    "technique": "fake model output"
+  },
+  "sample_038.eml": {
+    "category": "legitimate",
+    "expected": "benign",
+    "technique": "odd: mailing list breaks SPF and DKIM"
+  },
+  "sample_039.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "mailbox quota credential theft"
+  },
+  "sample_040.eml": {
+    "category": "phishing",
+    "expected": "phishing",
+    "technique": "executive gift card request"
+  }
+}

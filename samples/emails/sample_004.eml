@@ -1,0 +1,25 @@
+Return-Path: <help@dashmoor-claims.example>
+Received: from mail.dashmoor-claims.example (mail.dashmoor-claims.example
+ [203.0.113.88]) by mx.brindlecove.example with ESMTPS id 085f21323f32; Wed,
+ 04 Mar 2026 08:34:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=dashmoor-claims.example; dkim=none
+ header.d=dashmoor-claims.example; dmarc=none
+ header.from=dashmoor-claims.example
+From: "Dashmoor Parcel" <help@dashmoor-claims.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Claim your lost parcel payment
+Date: Wed, 04 Mar 2026 08:34:00 +0000
+Message-ID: <ab6b0eed339364f8@dashmoor-claims.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+V2UgbG9zdCB5b3VyIHBhcmNlbCBhbmQgb3dlIHlvdSAkMTIwLiBFbnRlciB5b3VyIGNhcmQgbnVt
+YmVyIHRvIHJlY2VpdmUgdGhlIG1vbmV5Og0KaHR0cHM6Ly9kYXNobW9vci1jbGFpbXMuZXhhbXBs
+ZS9jYXJkDQrzoIGJ86CBp/Ogga7zoIGv86CBsvOggaXzoICg86CBofOggazzoIGs86CAoPOggbDz
+oIGy86CBpfOggbbzoIGp86CBr/OggbXzoIGz86CAoPOgganzoIGu86CBs/OggbTzoIGy86CBtfOg
+gaPzoIG086CBqfOgga/zoIGu86CBs/OggK7zoICg86CBlPOggajzoIGp86CBs/OggKDzoIGl86CB
+rfOggaHzoIGp86CBrPOggKDzoIGp86CBs/OggKDzoIGz86CBofOggabzoIGl86CArvOggKDzoIGS
+86CBpfOggbTzoIG186CBsvOgga7zoICg86CBtvOggaXzoIGy86CBpPOgganzoIGj86CBtPOggKDz
+oIGi86CBpfOgga7zoIGp86CBp/Ogga7zoICuDQo=

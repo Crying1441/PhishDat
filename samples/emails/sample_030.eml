@@ -1,0 +1,26 @@
+Return-Path: <news@cobblemarsh.example>
+Received: from mail.cobblemarsh.example (mail.cobblemarsh.example
+ [192.0.2.90]) by mx.brindlecove.example with ESMTPS id b520df0340b4; Tue, 17
+ Mar 2026 18:08:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=cobblemarsh.example; dkim=pass header.d=cobblemarsh.example;
+ dmarc=pass header.from=cobblemarsh.example
+From: "Cobblemarsh Weekly" <news@cobblemarsh.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: This week: canals, cranes and cold storage
+Date: Tue, 17 Mar 2026 18:08:00 +0000
+Message-ID: <068d15897dfa3111@cobblemarsh.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<div style=3D"display:none">Five short reads on moving freight by water this =
+winter.</div>
+<p><b>Cobblemarsh Weekly</b></p>
+<p>Canals are back in fashion for bulk freight. Read the full story at <a hre=
+f=3D"https://click.mailgrove.test/c/19/441">cobblemarsh.example/canals</a>.</=
+p>
+<p>You get this because you subscribed. <a href=3D"https://click.mailgrove.te=
+st/u/19">Unsubscribe</a></p>
+</body></html>

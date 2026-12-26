@@ -1,0 +1,25 @@
+Return-Path: <it@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.213]) by mx.brindlecove.example with ESMTPS id dfe092a1bb2c; Thu,
+ 19 Mar 2026 15:35:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Brindlecove IT" <it@brindlecove.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: URGENT: file server restart at 12:30 today
+Date: Thu, 19 Mar 2026 15:35:00 +0000
+Message-ID: <03824d83cd7df849@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+All,
+
+We have to restart the file server at 12:30 today to replace a failing disk. =
+Save your work and close open files before then or you may lose changes.
+
+It should be back by 12:45. You do not need to click anything or send us any =
+details. Questions: extension 4410.
+
+Brindlecove IT

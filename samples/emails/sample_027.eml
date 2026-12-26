@@ -1,0 +1,33 @@
+Return-Path: <billing@remit-notice.example>
+Received: from mail.remit-notice.example (mail.remit-notice.example
+ [203.0.113.237]) by mx.brindlecove.example with ESMTPS id d83333cc6892; Wed,
+ 18 Mar 2026 00:23:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=remit-notice.example; dkim=none header.d=remit-notice.example;
+ dmarc=none header.from=remit-notice.example
+From: "Accounts Receivable" <billing@remit-notice.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Remittance advice for Dalia
+Date: Wed, 18 Mar 2026 00:23:00 +0000
+Message-ID: <ff474de21bb099f7@remit-notice.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_027_0"
+
+--=_part_027_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Please find your remittance advice attached.
+
+Open the attachment in your browser and sign in with your email account to vi=
+ew the payment.
+
+--=_part_027_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Remittance_Advice.html"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMjcuCg==
+
+--=_part_027_0--

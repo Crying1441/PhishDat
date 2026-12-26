@@ -1,0 +1,24 @@
+Return-Path: <statements@tallowmere.example>
+Received: from mail.tallowmere.example (mail.tallowmere.example
+ [203.0.113.132]) by mx.brindlecove.example with ESMTPS id 151dd36173ae; Tue,
+ 10 Mar 2026 07:06:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=tallowmere.example; dkim=pass header.d=tallowmere.example;
+ dmarc=pass header.from=tallowmere.example
+From: "Tallowmere Bank" <statements@tallowmere.example>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Your monthly statement is ready
+Date: Tue, 10 Mar 2026 07:06:00 +0000
+Message-ID: <6757d34297d3c89b@tallowmere.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+Your statement for last month is ready. To read it, open the Tallowmere app o=
+r type our address into your browser as you normally would.
+
+We never include sign-in links in email.
+
+Tallowmere Bank

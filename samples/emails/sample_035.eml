@@ -1,0 +1,42 @@
+Return-Path: <accounts@ostrel.example>
+Received: from mail.ostrel.example (mail.ostrel.example [192.0.2.68]) by
+ mx.brindlecove.example with ESMTPS id be3afeabfdd6; Sat, 28 Mar 2026 19:22:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=ostrel.example; dkim=none header.d=ostrel.example; dmarc=fail
+ header.from=ostrel.example
+From: "Ostrel Packaging Accounts" <accounts@ostrel.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Reply-To: ostrel.accounts@quickpost.test
+Subject: Updated bank details for invoice 48213
+Date: Sat, 28 Mar 2026 19:22:00 +0000
+Message-ID: <0635f91f71800995@ostrel.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_035_0"
+
+--=_part_035_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello Priya,
+
+Our bank account is under audit, so please send payment for invoice 48213 to =
+the new account in the attached letter. The old account can't receive funds a=
+ny more.
+
+Kindly confirm by reply once the transfer is made today. Our phone lines are =
+down, so email is best.
+
+Regards,
+Lena Dovecott
+Ostrel Packaging
+
+--=_part_035_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="New bank details.pdf"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMzUuCg==
+
+--=_part_035_0--

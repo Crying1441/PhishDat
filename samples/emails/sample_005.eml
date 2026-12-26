@@ -1,0 +1,23 @@
+Return-Path: <events@freightforum.example>
+Received: from mail.freightforum.example (mail.freightforum.example
+ [192.0.2.55]) by mx.brindlecove.example with ESMTPS id 4079b39b14e9; Tue, 17
+ Mar 2026 10:23:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=freightforum.example; dkim=pass header.d=freightforum.example;
+ dmarc=pass header.from=freightforum.example
+From: "Freight Forum" <events@freightforum.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Reply-To: registration@harbourlight.test
+Subject: Your place at the spring conference is confirmed
+Date: Tue, 17 Mar 2026 10:23:00 +0000
+Message-ID: <dd02ae8d63f96bd0@freightforum.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Tobin,</p>
+<p>Your place is confirmed. Badges are at the front desk from 8:30.</p>
+<p>Harbourlight Events runs registration for us, so replies go to them.</p>
+<p><a href="https://freightforum.example/spring/agenda">See the agenda</a></p>
+</body></html>
