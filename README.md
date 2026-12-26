@@ -171,6 +171,8 @@ Both are off by default and need a key in `.env`. So far they have been tested o
 - Tests run offline. Any network attempt fails the test.
 - To report a security problem, use "Report a vulnerability" on the repository's Security tab.
 
+Planned improvements are in the [roadmap](ROADMAP.md).
+
 ## License
 
 [MIT](LICENSE)
