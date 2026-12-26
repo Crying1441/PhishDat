@@ -1,8 +1,14 @@
-"""Command line entry point: python -m phishdat triage email.eml"""
+"""Command line entry point.
+
+    python -m phishdat triage email.eml
+    python -m phishdat eval
+    python -m phishdat compare
+"""
 
 import argparse
 import sys
 
+from . import evaluate
 from .config import SetupError, load_settings
 from .enrich import MockProvider
 from .llm import LocalClient, MockClient
@@ -19,20 +25,66 @@ def main():
     triage.add_argument("file")
     triage.add_argument("--test-kql", action="store_true",
                         help="print only the KQL, with fake rows for Azure Data Explorer")
-    triage.add_argument("--llm", choices=["local", "mock"], default="local",
-                        help="local: LM Studio on this computer (default). mock: fake answers")
-    triage.add_argument("--model", help="model name, instead of LLM_MODEL in .env")
     triage.add_argument("--mode", choices=MODES, default="defended",
                         help="baseline has no prompt injection defenses, for comparison")
+
+    evaluation = commands.add_parser("eval", help="score a model on the synthetic samples")
+    evaluation.add_argument("--runs", type=int, default=3, help="times to judge each email")
+    evaluation.add_argument("--quantization", help="if the server doesn't report it")
+    evaluation.add_argument("--hardware", help='for example "RTX 4070 12 GB, 32 GB RAM"')
+    evaluation.add_argument("--notes", default="", help="anything else to save with the results")
+
+    for command in (triage, evaluation):
+        command.add_argument("--llm", choices=["local", "mock"], default="local",
+                             help="local: LM Studio on this computer (default). mock: fake answers")
+        command.add_argument("--model", help="model name, instead of LLM_MODEL in .env")
+
+    comparison = commands.add_parser("compare", help="build a table from saved results")
+    comparison.add_argument("files", nargs="*", help="results files (default: all in results/)")
+    comparison.add_argument("--include-mock", action="store_true")
     args = cli.parse_args()
 
     sys.stdout.reconfigure(errors="backslashreplace")  # for consoles without Unicode
     try:
+        {"triage": run_triage, "eval": run_eval, "compare": run_compare}[args.command](args)
+    except SetupError as error:
+        sys.exit(f"Setup problem: {error}")
+
+
+def run_eval(args):
+    if args.runs < 1:
+        raise SetupError("--runs must be at least 1.")
+    client = make_client(args)
+    quantization = args.quantization or client.quantization or ask("Quantization")
+    hardware = args.hardware or ask("Hardware (this is saved in the results file)")
+    result = evaluate.run_evaluation(client, args.runs, quantization, hardware, args.notes)
+    path = evaluate.save(result)
+    print(f"\n{evaluate.summary(result)}\n\nSaved to {path}")
+
+
+def run_compare(args):
+    try:
+        print(evaluate.compare(args.files or sorted(evaluate.RESULTS.glob("*.json")),
+                               args.include_mock))
+    except (OSError, ValueError) as error:
+        raise SetupError(f"could not read the results: {type(error).__name__}") from None
+
+
+def ask(question):
+    """Ask for something the server didn't report. Blank means "not entered"."""
+    if not sys.stdin.isatty():
+        return ""
+    try:
+        return input(f"{question}, or Enter to skip: ").strip()
+    except EOFError:  # Windows can report a keyboard when there is none
+        return ""
+
+
+def run_triage(args):
+    try:
         # The queries don't depend on the verdict, so --test-kql needs no LLM.
         client = MockClient() if args.test_kql else make_client(args)
         result = triage_file(args.file, MockProvider(), client, args.mode)
-    except SetupError as error:
-        sys.exit(f"Setup problem: {error}")
     except (EmailParseError, OSError) as error:
         sys.exit(f"Needs manual review: {error}")
 
@@ -56,7 +108,10 @@ def choose_model(models):
     for number, name in enumerate(models, start=1):
         print(f"  {number}. {display(name)}")
     while True:
-        answer = input("Number of the model to use: ").strip()
+        try:
+            answer = input("Number of the model to use: ").strip()
+        except EOFError:
+            raise SetupError("No model was chosen. Use --model or LLM_MODEL.") from None
         if answer.isdecimal() and 1 <= int(answer) <= len(models):
             return models[int(answer) - 1]
 

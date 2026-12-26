@@ -30,6 +30,8 @@ class MockClient:
     model = "mock"
     context_length = 32_768
     max_tokens = 1_000
+    reasoning = ""
+    quantization = ""
 
     def __init__(self, replies=None):
         self.replies = list(replies) if replies is not None else None
@@ -63,6 +65,7 @@ class LocalClient:
         """choose_model is asked to pick when no model is set. transport is for tests."""
         self.settings = settings
         self.max_tokens = settings.max_tokens
+        self.reasoning = settings.reasoning
         # Ignore proxy settings and redirects: both could send email content
         # off this computer even though the address is a loopback address.
         self.http = openai.DefaultHttpxClient(
@@ -111,7 +114,7 @@ class LocalClient:
             return {}
 
     def complete(self, messages, schema):
-        options = {"reasoning_effort": self.settings.reasoning} if self.settings.reasoning else {}
+        options = {"reasoning_effort": self.reasoning} if self.reasoning else {}
         try:
             reply = self.client.chat.completions.create(
                 model=self.model, messages=messages, temperature=0, max_tokens=self.max_tokens,
@@ -120,6 +123,8 @@ class LocalClient:
                 **options)
         except openai.APITimeoutError:
             raise LlmError("the model took too long to answer") from None
+        except openai.APIConnectionError:  # stop, rather than fail every email in turn
+            raise SetupError("Lost the connection to the LLM server.") from None
         except openai.APIStatusError as error:
             raise LlmError(f"the LLM server returned HTTP {error.status_code}: "
                            f"{str(error.message)[:200]}") from None
