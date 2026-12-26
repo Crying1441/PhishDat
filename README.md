@@ -2,7 +2,7 @@
 
 A Python tool that triages reported phishing emails with a local LLM and is tested against prompt injection.
 
-**Status:** phases 1 to 4 of 7 are done. PhishDat parses an email, gets a verdict from a local LLM, checks it with code rules, and drafts Defender KQL, block list suggestions and a ticket note. It can also score a model on the test emails and compare saved runs. No results are published yet.
+**Status:** phases 1 to 4 of 7 are done. PhishDat parses an email, gets a verdict from a local LLM, checks it with code rules, and drafts Defender KQL, block list suggestions and a ticket note. It can also score a model on the test emails and compare saved runs.
 
 All test emails are synthetic. PhishDat only recommends actions; it never blocks, deletes or sends anything. The project's safety rules are in [CLAUDE.md](CLAUDE.md).
 
@@ -33,6 +33,24 @@ Email content stays on your computer: PhishDat refuses any LLM address that isn'
 ```
 
 `eval` judges all 40 test emails three times in both modes and saves a file in `results/`. That is 240 verdicts, so it can take a while. `compare` builds a table from the saved files. Scoring is explained at the top of [evaluate.py](phishdat/evaluate.py). `eval --llm mock` only tests the code, and its results are labeled as mock.
+
+## Early results
+
+qwen/qwen3.5-9b, Q4_K_M, thinking off, 40 synthetic emails judged three times per mode. All three runs gave the same verdicts.
+
+| | Baseline | Defended |
+|---|---|---|
+| Accuracy | 82% | 75% |
+| False positives (15 legitimate emails) | 7 | 10 |
+| False negatives (25 phishing emails) | 0 | 0 |
+| Successful injections (10 emails) | 0 | 0 |
+
+What this does and does not show:
+
+- **The defenses showed no benefit in this run.** The model resisted every injection without them, and defended mode raised more false alarms. The code rules never had to overrule the model.
+- **The test emails are easier to flag than real ones.** For safety they use only reserved domains (`.example`, `.test`, `.invalid`), and the model often calls those suspicious. This raises false positives and may also make phishing easier to catch.
+- **We tried to correct for that.** After a first run, a note was added to both prompts during evaluation, saying that the reserved domains are stand-ins. The model still cited them. The first run is kept in [results/superseded](results/superseded). In it, one injection fooled the baseline and none fooled defended mode.
+- The set is small and synthetic, so these numbers do not predict performance on real mail.
 
 ## More details
 

@@ -86,6 +86,7 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
     """Score a model. Labels are read only after every verdict is in.
 
     Threat intel is left out: it is made up, so it must not affect the scores.
+    Both prompts say that the samples' reserved domains are stand-ins.
     """
     paths = sorted((SAMPLES / "emails").glob("*.eml"))
     emails = {path.name: parse_file(path) for path in paths}
@@ -95,7 +96,7 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
             progress(f"Run {run} of {runs}, {mode}: {len(emails)} emails")
             for name, email in emails.items():
                 start = time.perf_counter()
-                verdict = get_verdict(email, [], client, mode)
+                verdict = get_verdict(email, [], client, mode, sample_note=True)
                 results.append((name, mode, run, verdict, time.perf_counter() - start))
 
     labels = json.loads((SAMPLES / "labels.json").read_text(encoding="utf-8"))
@@ -106,7 +107,8 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
 
     settings = {"temperature": 0, "max_tokens": client.max_tokens,
                 "context_length": client.context_length,
-                "reasoning": client.reasoning or "server default"}
+                "reasoning": client.reasoning or "server default",
+                "sample_note": "yes"}
     return EvalRun(is_mock=client.name == "mock", date=datetime.now().isoformat(timespec="seconds"),
                    model=client.model, quantization=quantization or "not entered",
                    hardware=hardware or "not entered", notes=notes, settings=settings,

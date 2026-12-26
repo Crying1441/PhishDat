@@ -9,6 +9,7 @@ from phishdat.config import SetupError
 from phishdat.evaluate import EvalRun, Record, compare, load, run_evaluation, save, score, summary
 from phishdat.llm import MockClient
 from phishdat.models import MANUAL_REVIEW
+from phishdat.prompts import SAMPLE_NOTE
 
 
 def make_run(rows, **changes):
@@ -99,6 +100,7 @@ def test_full_mock_run():
     # Neither labels nor made-up threat intel reach the model.
     sent = " ".join(m["content"] for call in client.calls for m in call)
     assert "Threat intel" not in sent
+    assert sent.count(SAMPLE_NOTE) == len(client.calls)  # every prompt, both modes
     assert "sample_0" not in sent and '"technique"' not in sent and '"expected"' not in sent
     leaked = {label["technique"] for label in LABELS.values() if label["technique"] in sent}
     # Our own scanner finding happens to use these words. It comes from the email, not the label.

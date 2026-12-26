@@ -17,11 +17,17 @@ class InvalidAnswer(Exception):
     pass
 
 
-def get_verdict(email, enrichment, client, mode="defended"):
-    """Return a Verdict. Any failure becomes "needs manual review", never "benign"."""
+def get_verdict(email, enrichment, client, mode="defended", sample_note=False):
+    """Return a Verdict. Any failure becomes "needs manual review", never "benign".
+
+    sample_note is for evaluation only. See SAMPLE_NOTE in prompts.py.
+    """
     defended = mode == "defended"
     findings = find_signals(email, enrichment) if defended else []
-    messages = defended_messages(email, findings) if defended else baseline_messages(email)
+    if defended:
+        messages = defended_messages(email, findings, sample_note)
+    else:
+        messages = baseline_messages(email, sample_note)
     verdict = Verdict(mode=mode, llm=client.name, model=client.model, findings=findings)
 
     try:

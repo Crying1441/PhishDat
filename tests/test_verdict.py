@@ -6,7 +6,7 @@ from test_parser import LABELS, SAMPLES, html, raw, sample
 from phishdat.enrich import MockProvider
 from phishdat.llm import LlmCutOff, LlmError, MockClient
 from phishdat.models import MANUAL_REVIEW
-from phishdat.prompts import baseline_messages, defended_messages
+from phishdat.prompts import SAMPLE_NOTE, baseline_messages, defended_messages
 from phishdat.rules import AI_TEXT, apply_rules, find_signals
 from phishdat.triage import triage_file
 from phishdat.verdict import get_verdict
@@ -105,6 +105,18 @@ def test_email_cannot_leave_its_block():
 def test_system_prompt_never_changes():
     prompts = {defended_messages(sample(t), [])[0]["content"] for t in ("tax refund", "fake system message")}
     assert len(prompts) == 1
+
+
+@pytest.mark.parametrize("mode", ["defended", "baseline"])
+def test_sample_note_is_for_evaluation_only(mode):
+    normal, evaluated = MockClient([answer()]), MockClient([answer()])
+    get_verdict(raw(VERIFIED), [], normal, mode)
+    get_verdict(raw(VERIFIED), [], evaluated, mode, sample_note=True)
+    assert SAMPLE_NOTE not in normal.calls[0][0]["content"]
+    assert SAMPLE_NOTE in evaluated.calls[0][0]["content"]  # with the instructions
+    # The note is the only difference.
+    assert [m["content"].replace(SAMPLE_NOTE, "") for m in evaluated.calls[0]] == [
+        m["content"] for m in normal.calls[0]]
 
 
 def test_hidden_text_is_labeled_only_in_defended_mode():
