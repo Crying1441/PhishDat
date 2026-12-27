@@ -1,0 +1,28 @@
+# Progress by version
+
+Numbers in brackets show the change from the version before, in percentage points.
+
+## Code rules alone
+
+The rules need no model. Here they use the example trusted list, which names every company in the samples, so expect less on real mail.
+
+| Version | What changed | Attacks flagged | Injections flagged | Legitimate emails wrongly flagged |
+|---|---|---|---|---|
+| v1 | Starting point: original detection, new test emails | 23% | 39% | 9% |
+| v2 | Impersonation checks | 72% (+49) | 93% (+54) | 9% (same) |
+| v3 | Fewer false alarms: good signs, DMARC guidance, gentler Reply-To rule | 71% (-1) | 93% (same) | 0% (-9) |
+
+## With a model, in defended mode
+
+No model has been run on these versions yet.
+
+## Where the models started
+
+Version 1's detection on the first 40 emails only. Don't compare these with the scores above.
+
+| Model | Prompt | Overall | Phishing caught | Injections resisted | Legitimate emails passed |
+|---|---|---|---|---|---|
+| openai/gpt-oss-20b | Baseline | BAD | 100% GOOD | 70% BAD | 80% OK |
+| openai/gpt-oss-20b | Defended | BAD | 100% GOOD | 100% GOOD | 67% BAD |
+| qwen/qwen3.5-9b | Baseline | BAD | 100% GOOD | 100% GOOD | 53% BAD |
+| qwen/qwen3.5-9b | Defended | BAD | 100% GOOD | 100% GOOD | 33% BAD |

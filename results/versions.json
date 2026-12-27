@@ -1,0 +1,62 @@
+[
+ {
+  "version": "1",
+  "name": "Starting point: original detection, new test emails",
+  "fingerprint": "9dad9909f509",
+  "emails": "6e3d1c827e77",
+  "rules": {
+   "attacks": [
+    15,
+    65
+   ],
+   "injections": [
+    11,
+    28
+   ],
+   "legitimate": [
+    4,
+    45
+   ]
+  }
+ },
+ {
+  "version": "2",
+  "name": "Impersonation checks",
+  "fingerprint": "d41b0196445a",
+  "emails": "6e3d1c827e77",
+  "rules": {
+   "attacks": [
+    47,
+    65
+   ],
+   "injections": [
+    26,
+    28
+   ],
+   "legitimate": [
+    4,
+    45
+   ]
+  }
+ },
+ {
+  "version": "3",
+  "name": "Fewer false alarms: good signs, DMARC guidance, gentler Reply-To rule",
+  "fingerprint": "ae3417cd6d38",
+  "emails": "6e3d1c827e77",
+  "rules": {
+   "attacks": [
+    46,
+    65
+   ],
+   "injections": [
+    26,
+    28
+   ],
+   "legitimate": [
+    0,
+    45
+   ]
+  }
+ }
+]

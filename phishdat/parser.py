@@ -99,7 +99,7 @@ def _build(msg):
         from_address=from_address,
         from_domain=from_domain,
         reply_to=reply_to,
-        reply_to_mismatch=any(not _same_site(_domain(a), from_domain) for a in reply_to),
+        reply_to_mismatch=any(not same_site(_domain(a), from_domain) for a in reply_to),
         return_path=_header(msg, "Return-Path").strip("<> "),
         to=[address for _, address in _addresses(msg, "To")],
         date=_header(msg, "Date"),
@@ -145,7 +145,7 @@ def _domain(address):
     return address.rpartition("@")[2].lower() if "@" in address else ""
 
 
-def _same_site(a, b):
+def same_site(a, b):
     """True if the domains are equal or one is a subdomain of the other."""
     return a == b or a.endswith("." + b) or b.endswith("." + a)
 
@@ -259,4 +259,4 @@ def _link_mismatch(text, url):
     text = ZERO_WIDTH.sub("", text)[:500].lower()
     shown = [d for d in DOMAIN_IN_TEXT.findall(text)
              if d.rpartition(".")[2] not in FILE_EXTENSIONS]
-    return any(not _same_site(domain, _url_domain(url)) for domain in shown)
+    return any(not same_site(domain, _url_domain(url)) for domain in shown)

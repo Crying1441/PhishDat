@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from .llm import LlmCutOff, LlmError
 from .models import LlmAnswer, Verdict
 from .prompts import baseline_messages, defended_messages, email_data
-from .rules import apply_rules, find_signals
+from .rules import apply_rules, find_good_signs, find_signals
 
 MODES = ("defended", "baseline")
 
@@ -27,11 +27,13 @@ def get_verdict(email, enrichment, client, mode="defended", sample_note=False, t
     # The LLM judges the email alone. Threat intel is used only by the code rules,
     # so a wrong or made-up intel result can't sway the model.
     told = find_signals(email, trusted=trusted) if defended else []
+    good_signs = find_good_signs(email, findings, trusted) if defended else []
     if defended:
-        messages = defended_messages(email, told, sample_note)
+        messages = defended_messages(email, told, sample_note, good_signs)
     else:
         messages = baseline_messages(email, sample_note)
-    verdict = Verdict(mode=mode, llm=client.name, model=client.model, findings=findings)
+    verdict = Verdict(mode=mode, llm=client.name, model=client.model, findings=findings,
+                      good_signs=good_signs)
 
     try:
         answer = _ask(email, messages, client, defended, told, verdict)
@@ -56,13 +58,13 @@ def _ask(email, messages, client, defended, told, verdict):
         verdict.attempts = attempt
         try:
             return _check(client.complete(_with_problem(messages, problem), schema),
-                          email, told, defended)
+                          email, told, defended, verdict)
         except (InvalidAnswer, LlmCutOff) as error:
             problem = str(error)
     raise LlmError(f"the model gave no valid answer in two tries: {problem}")
 
 
-def _check(text, email, findings, defended):
+def _check(text, email, findings, defended, verdict):
     try:
         answer = LlmAnswer.model_validate_json(text)
     except ValidationError as error:
@@ -76,7 +78,7 @@ def _check(text, email, findings, defended):
         # The model may quote the email's text, the JSON we sent it in, or a finding.
         data = email_data(email)
         sources = [_letters(_all_text(data)), _letters(json.dumps(data, ensure_ascii=False)),
-                   *(_letters(finding.text) for finding in findings)]
+                   *(_letters(finding.text) for finding in findings), *map(_letters, verdict.good_signs)]
         for reason in answer.reasons:
             reason.evidence_found = _is_quoted(reason.evidence, sources)
         if not any(reason.evidence_found for reason in answer.reasons):

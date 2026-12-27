@@ -89,7 +89,7 @@ class EvalRun(BaseModel):
 # Running
 
 def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progress=print,
-                   sample_set="tuning", idle_vram=None):
+                   sample_set="tuning", idle_vram=None, use_trusted=True):
     """Score a model. Labels are read only after every verdict is in.
 
     Threat intel is left out: it is made up, so it must not affect the scores.
@@ -98,7 +98,7 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
     """
     paths = sorted((SAMPLES / SETS[sample_set]).glob("*.eml"))
     emails = {path.name: parse_file(path) for path in paths}
-    trusted = load_trusted(TRUSTED)
+    trusted = load_trusted(TRUSTED) if use_trusted else None
     results, vram = [], []
     for run in range(1, runs + 1):
         for mode in MODES:
@@ -119,7 +119,8 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
     settings = {"temperature": client.temperature, "max_tokens": client.max_tokens,
                 "context_length": client.context_length,
                 "reasoning": client.reasoning or "server default",
-                "sample_note": "yes", "samples": sample_set}
+                "sample_note": "yes", "samples": sample_set,
+                "trusted_list": "example" if use_trusted else "none"}
     return EvalRun(is_mock=client.name == "mock", date=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    model=client.model, quantization=quantization or "not entered",
                    hardware=hardware or "not entered", notes=notes, settings=settings,

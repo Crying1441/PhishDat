@@ -1,6 +1,6 @@
 # Roadmap
 
-Planned work, in order. Steps 1 and 2 are built. The rest is not. The safety rules in [CLAUDE.md](CLAUDE.md) apply to all of it.
+Planned work, in order. Steps 1 to 3 are built. The rest is not. [PROGRESS.md](PROGRESS.md) shows what each one changed. The safety rules in [CLAUDE.md](CLAUDE.md) apply to all of it.
 
 ## Where things stand
 
@@ -23,7 +23,7 @@ Planned work, in order. Steps 1 and 2 are built. The rest is not. The safety rul
 - 60 emails held back for final scores.
 - Results rated GOOD, OK or BAD, with scores for each kind of email, model size and VRAM.
 
-**Still to do:** run the models. This waits until the other steps are built. The code from before step 2 will be run too, so each step's effect can be measured.
+**Still to do:** run the models. This waits until the other steps are built. Every version will be run on the same emails, using the git tags `v1`, `v2` and so on.
 
 ## 2. Impersonation checks (built)
 
@@ -33,13 +33,13 @@ On the 110 tuning emails they flag 43 of 65 attacks strongly and none of the 45 
 
 **Still to do:** measure the effect with real models, along with the other steps.
 
-## 3. Fewer false alarms
+## 3. Fewer false alarms (built)
 
-- Give the model verified good signs too, such as DMARC passing or every link going to the sender's domain. These are context, never proof: compromised accounts pass as well.
-- Explain common harmless reasons for a DMARC failure, such as forwarding and mailing lists.
-- Review which code rules should count as strong when the only other evidence is a DMARC failure.
+- The model now sees verified good signs, such as DMARC passing. They are context, never proof.
+- The prompt explains harmless causes of a DMARC failure, and says to judge an email by what it asks for.
+- A different Reply-To address no longer forces "suspicious". That rule wrongly flagged 4 legitimate tuning emails and was the deciding rule for only 1 attack.
 
-**Done when:** false alarms drop, with no increase in missed phishing or successful injections.
+**Still to do:** check with real models that false alarms drop without more missed phishing. If they don't, undo or adjust it.
 
 ## 4. Show which defense does the work
 

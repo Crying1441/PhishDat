@@ -3,6 +3,7 @@
     python -m phishdat triage email.eml
     python -m phishdat eval
     python -m phishdat compare
+    python scripts/record_version.py    (updates PROGRESS.md)
     python -m phishdat web
 """
 
@@ -45,6 +46,8 @@ def main():
     evaluation.add_argument("--idle-vram", type=float,
                             help="GPU memory in use before the model was loaded, in GB, to work out "
                                  "how much the model uses")
+    evaluation.add_argument("--no-trusted-list", action="store_true",
+                            help="leave out trusted.example.json, which names every company in the samples")
     evaluation.add_argument("--heldout", action="store_true",
                             help="use the held-out emails. Only for final numbers, never for tuning")
 
@@ -82,17 +85,28 @@ def run_eval(args):
     hardware = args.hardware or ask("Hardware (this is saved in the results file)")
     result = evaluate.run_evaluation(client, args.runs, quantization, hardware, args.notes,
                                      sample_set="heldout" if args.heldout else "tuning",
-                                     idle_vram=args.idle_vram)
+                                     idle_vram=args.idle_vram, use_trusted=not args.no_trusted_list)
     path = evaluate.save(result)
     print(f"\n{evaluate.summary(result)}\n\nSaved to {path}")
 
 
 def run_compare(args):
     try:
-        print(evaluate.compare(args.files or sorted(evaluate.RESULTS.glob("*.json")),
+        print(evaluate.compare(args.files or saved_runs(),
                                args.include_mock))
     except (OSError, ValueError) as error:
         raise SetupError(f"could not read the results: {type(error).__name__}") from None
+
+
+def saved_runs():
+    """The newest run of each model and settings. "progress" covers older versions."""
+    newest = {}
+    for path in sorted(evaluate.RESULTS.glob("*.json")):
+        if path.name != "versions.json":
+            run = evaluate.load(path)
+            newest[run.model, run.is_mock, run.settings.get("samples"),
+                   run.settings.get("trusted_list")] = path
+    return sorted(newest.values())
 
 
 def run_web(args):

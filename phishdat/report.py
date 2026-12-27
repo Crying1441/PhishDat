@@ -33,6 +33,9 @@ def verdict_lines(verdict):
         lines.append("Code rules raised the verdict because of the strong findings below.")
     for finding in verdict.findings:
         lines.append(f"  - {'STRONG: ' if finding.strong else ''}{finding.text}")
+    if verdict.good_signs:
+        lines.append("Good signs (these don't prove it is safe):")
+        lines += [f"  - {sign}" for sign in verdict.good_signs]
     if verdict.reasons:
         lines.append("Reasons given by the LLM:")
     for reason in verdict.reasons:

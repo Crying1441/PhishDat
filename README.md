@@ -75,7 +75,7 @@ flowchart LR
 | LLM | [prompts.py](phishdat/prompts.py), [llm.py](phishdat/llm.py) | Asks for a verdict, reasons and evidence as JSON |
 | Answer check | [verdict.py](phishdat/verdict.py) | Validates the JSON, retries once, and checks that quotes are real |
 | Impersonation checks | [impersonation.py](phishdat/impersonation.py) | Spots lookalike domains, foreign letters and borrowed names |
-| Code rules | [rules.py](phishdat/rules.py) | Raises a "benign" verdict when there are strong warning signs |
+| Code rules | [rules.py](phishdat/rules.py) | Raises a "benign" verdict when there are strong warning signs. Also lists good signs, such as DMARC passing |
 | Output | [kql.py](phishdat/kql.py), [report.py](phishdat/report.py) | Drafts queries, block list entries and the ticket note |
 
 The LLM only gives an opinion. Ordinary Python writes the queries and block suggestions, so text in an email can't change them by persuading the model.
@@ -94,6 +94,7 @@ The attacker writes the email and controls almost everything in it. They want it
 | Persuading the model anyway | Code rules overrule "benign" when there are strong signs |
 | Lookalike domains, such as `tallowrnere` for `tallowmere` | Senders, reply addresses and links are compared with your own trusted list |
 | Borrowing a known name | A trusted company or person's name on an outside address is flagged. For a person it is only a mild sign if the sender is verified |
+| Abusing the good signs shown to the model | They come only from our code, are never called proof, and disappear if the sender isn't verified or there is a strong warning |
 | Forged authentication results | Only the topmost `Authentication-Results` header is used, because the receiving server adds its own at the top |
 | Breaking out of a KQL string | Quotes, backslashes and control characters are escaped. Tests check that hostile values don't change a query's structure |
 | Getting a real company blocked | An address shown only as link text is never suggested. Unverified senders are paired with their network instead of blocked outright |
@@ -120,6 +121,8 @@ PhishDat does not protect against a compromised computer, LM Studio or Python pa
 | qwen3.5-9b | **Defended** | 🔴 BAD | 🟢 100% | 🟢 100% | 🔴 33% |
 
 "Baseline" is a simple prompt. "Defended" adds PhishDat's protection against prompt injection.
+
+**[See how each version of PhishDat improves](PROGRESS.md)**, including detection and false alarms.
 
 ### What each score means
 
@@ -169,6 +172,7 @@ These are the models tested so far, not requirements. The saved runs are in [res
 
 - **The test set is small, synthetic and written by the same author as the rules.** The rule that spots text aimed at an AI is a list of phrases, and new wording gets past it. Without the model's help, the code rules catch all 10 of the first injection emails but only 1 of the 18 newer ones used for tuning. With the impersonation checks and a full trusted list, they catch 26 of those 28.
 - **Impersonation checks look better on the test emails than they will for you.** They flag 43 of the 65 attacks used for tuning and no legitimate email, but the example list names every fictional company in the samples. Without your own `trusted.json`, only the foreign letter check works. They can't help with a hacked account that uses its real address.
+- **Good signs can mislead.** 14 of the 65 attacks used for tuning pass DMARC with no strong warning, so the model is told at least one good thing about them. Whether that causes missed phishing hasn't been measured with a model yet.
 - **Reserved domains skew the scores**, as described above.
 - **The KQL has not been run in Defender or Azure Data Explorer yet.** Column names were checked against Microsoft's documentation, and tests check the structure.
 - **Threat intel is made-up test data** unless you use `--live`. Evaluations leave it out.
@@ -186,6 +190,8 @@ These are the models tested so far, not requirements. The saved runs are in [res
 `eval` judges 110 emails three times in both modes, which is 660 verdicts, and saves a file in `results/`. It asks for your hardware, which you can skip; anything you enter is saved in that file. `compare` puts the saved runs side by side with GOOD, OK and BAD ratings, and warns if they used different emails or code. The scoring is explained at the top of [evaluate.py](phishdat/evaluate.py).
 
 To measure VRAM on an NVIDIA card, note the graphics memory in use before you load the model and pass it in GB, for example `eval --idle-vram 1.7`.
+
+The example trusted list names every company in the samples. To see how a model does without that help, add `--no-trusted-list`.
 
 The other 60 emails, in `samples/heldout`, are for final scores only. Use `eval --heldout` for those, and never tune prompts or rules against them.
 
@@ -211,6 +217,7 @@ Both are off by default and need a key in `.env`. So far they have been tested o
 ## Work on the code
 
 - `scripts/generate_samples.py` rebuilds the test emails. The seed is fixed, so the files are always identical.
+- `scripts/record_version.py` records a new version after detection code changes and updates [PROGRESS.md](PROGRESS.md). A test fails if this is forgotten.
 - `scripts/check_privacy.py` scans every commit for personal data and secrets. Run it before pushing.
 - Tests run offline. Any network attempt fails the test.
 - To report a security problem, use "Report a vulnerability" on the repository's Security tab.

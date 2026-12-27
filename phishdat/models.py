@@ -133,6 +133,7 @@ class Verdict(BaseModel):
     llm: str
     model: str
     findings: list[Finding]
+    good_signs: list[str] = []  # facts in the email's favor, never proof of safety
     raw_verdict: str = MANUAL_REVIEW  # what the LLM said
     final_verdict: str = MANUAL_REVIEW  # after the code rules
     confidence: float | None = None

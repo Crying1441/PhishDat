@@ -7,8 +7,9 @@ because the prompt presents them to the LLM as trusted facts.
 
 import re
 
-from .impersonation import Trusted, find_impersonation
+from .impersonation import Trusted, find_impersonation, is_trusted
 from .models import Finding
+from .parser import same_site
 
 ORDER = ["benign", "suspicious", "phishing"]
 
@@ -37,7 +38,8 @@ def find_signals(email, enrichment=(), trusted=None):
     if not verified:
         add("The sender is not verified: DMARC did not pass")
     if email.reply_to_mismatch:
-        add(f"Replies go to a different domain than the sender's{unverified}", strong=not verified)
+        # Never strong: mailing lists, ticket systems and survey companies do this too.
+        add(f"Replies go to a different domain than the sender's{unverified}")
     if any(link.mismatch for link in email.links):
         add(f"A link shows one domain but goes to another{unverified}", strong=not verified)
     if any(NAME_IN_URL.match(u.url) for u in email.urls):
@@ -71,6 +73,23 @@ def find_signals(email, enrichment=(), trusted=None):
     elif "suspicious" in verdicts:
         add("Threat intel lists an address, link or file in this email as suspicious")
     return findings
+
+
+def find_good_signs(email, findings, trusted=None):
+    """List facts that speak for an email, to balance the warnings in the prompt.
+
+    They never change the verdict here and never prove an email is safe: a hacked
+    account passes every one. An attacker can arrange some of them, so there are
+    none if the sender isn't verified or there is any strong finding.
+    """
+    if email.auth.dmarc != "pass" or any(f.strong for f in findings):
+        return []
+    signs = ["DMARC passed, so the sender's address is not forged"]
+    if is_trusted(email.from_domain, trusted or Trusted()):
+        signs.append("The sender's domain is on the user's trusted list")
+    if email.urls and all(same_site(u.domain, email.from_domain) for u in email.urls):
+        signs.append("Every link goes to the sender's own domain")
+    return signs
 
 
 def apply_rules(raw_verdict, findings):

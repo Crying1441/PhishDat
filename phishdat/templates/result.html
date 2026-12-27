@@ -46,13 +46,17 @@
   </div>
 </section>
 
-{% if v.findings or v.reasons %}
+{% if v.findings or v.good_signs or v.reasons %}
 <section class="row">
   <h2>Reasons</h2>
   <div>
     {% if v.findings %}
     <h3>Found by code</h3>
     <ul>{% for f in v.findings %}<li>{% if f.strong %}<strong>Strong sign:</strong> {% endif %}{{ f.text }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if v.good_signs %}
+    <h3>Good signs (these don't prove it is safe)</h3>
+    <ul>{% for sign in v.good_signs %}<li>{{ sign }}</li>{% endfor %}</ul>
     {% endif %}
     {% if v.reasons %}
     <h3>Given by the LLM</h3>
