@@ -61,6 +61,30 @@ def test_compare_uses_only_the_newest_run(monkeypatch, tmp_path):
     assert saved_runs() == [newest]
 
 
+def test_compare_prefers_the_current_version(monkeypatch, tmp_path):
+    """Older versions can be run later, to fill in PROGRESS.md. They must not replace today's result."""
+    current = evaluate.fingerprint("tuning")
+    monkeypatch.setattr(evaluate, "RESULTS", tmp_path)
+    evaluate.save(run("aaa", 1, 1, model="b", date="2026-01-01T00:00:00Z"), tmp_path)
+    only_old = evaluate.save(run("bbb", 1, 1, model="b", date="2026-01-02T00:00:00Z"), tmp_path)
+    today = evaluate.save(run(current, 1, 1, date="2026-01-01T00:00:00Z"), tmp_path)
+    evaluate.save(run("aaa", 1, 1, date="2026-01-03T00:00:00Z", settings={"samples": "tuning"}), tmp_path)
+    assert saved_runs() == sorted([only_old, today])
+
+
+def test_raw_email_runs_are_not_a_version(monkeypatch, tmp_path):
+    """They show the model without PhishDat, so they never stand in for a version's own run."""
+    current = evaluate.fingerprint("tuning")
+    main = run(current, 2, 4, settings={"samples": "tuning", "trusted_list": "example"})
+    raw = run(current, 0, 0, date="2026-01-09T00:00:00Z", settings={"samples": "tuning", "trusted_list": "not used"})
+    raw.records = [r.model_copy(update={"mode": evaluate.RAW}) for r in raw.records if r.mode == "defended"]
+    versions = [version("1", current)]
+    assert progress.report(versions, [main, raw]) == progress.report(versions, [main])
+    monkeypatch.setattr(evaluate, "RESULTS", tmp_path)
+    paths = [evaluate.save(main, tmp_path), evaluate.save(raw, tmp_path)]
+    assert saved_runs() == sorted(paths)
+
+
 def test_the_latest_version_matches_the_code():
     """If this fails, detection code or samples changed. Run scripts/record_version.py."""
     latest = progress.load_versions()[-1]

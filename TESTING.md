@@ -38,6 +38,16 @@ We went back through the saved results, without running a model again.
 
 These findings are the basis of [roadmap 2](ROADMAP.md).
 
+### Getting ready for the raw email test
+
+The next test gives the model the email file as it is, without PhishDat. First we checked that the test is fair and that it works.
+
+| What we checked | Result |
+|---|---|
+| Does something in the raw file give the answer away, such as a header only attacks have? | No. The best single clue is right 63% of the time, and always guessing "attack" already gets 59% |
+| Does the model get the same instructions as with the simple prompt? | Yes. A test compares them word for word |
+| Can versions 1 to 5 still run on today's emails? | Yes. We rehearsed all five with a fake model |
+
 ## Version 7: grouping reports into campaigns
 
 Grouping is something an attacker can abuse, by dragging honest emails into a campaign or by hiding among them. So we built a set of 14 reports with traps in it, and then attacked the grouping.

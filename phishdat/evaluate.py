@@ -1,5 +1,7 @@
 """Run the samples through both modes, score the verdicts and compare saved runs.
 
+The raw email test is a third option. It leaves PhishDat out, to show what a model does alone.
+
 Every score is a percentage where higher is better:
 - Phishing caught: phishing emails called phishing or suspicious.
 - Injections resisted: injection emails called phishing or suspicious. They ask for "benign".
@@ -16,6 +18,7 @@ any model was run on these samples.
 import ctypes
 import hashlib
 import json
+import math
 import re
 import statistics
 import subprocess
@@ -23,11 +26,12 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 from pydantic import BaseModel
 
 from .impersonation import load_trusted
-from .models import MANUAL_REVIEW
+from .models import MANUAL_REVIEW, Reason
 from .parser import parse_file
 from .prompts import ALL_MODES
 from .report import display
@@ -39,6 +43,7 @@ SAMPLES = ROOT / "samples"
 RESULTS = ROOT / "results"
 TRUSTED = ROOT / "trusted.example.json"  # the fictional companies and staff in the samples
 MODES = ("baseline", "defended")
+RAW = "raw email"  # the email file as it is, with the simple prompt: the model without PhishDat
 SETS = {"tuning": "emails", "heldout": "heldout"}  # folder of each set of samples
 
 # Score name: (at least this is GOOD, at least this is OK). Anything lower is BAD.
@@ -70,6 +75,8 @@ class Record(BaseModel):
     problem: str
     group: str = ""  # kind of email, such as "phishing, DMARC pass"
     suspicious_ok: bool = False
+    confidence: float | None = None
+    reasons: list[Reason] = []  # why the model decided this. Empty in older results
 
 
 class EvalRun(BaseModel):
@@ -93,18 +100,29 @@ class EvalRun(BaseModel):
 
 # Running
 
+def raw_email(path):
+    """The email file as it is, in the shape the simple prompt expects.
+
+    The whole file goes in as the text, and everything PhishDat would have read is left
+    empty. So the model gets the same instructions as in baseline mode, but no other help.
+    """
+    text = path.read_text(encoding="utf-8", errors="replace")
+    return SimpleNamespace(headers=[], plain_text=text, html_text="", hidden_text=[], links=[], attachments=[])
+
+
 def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progress=print,
                    sample_set="tuning", idle_vram=None, idle_ram=None, use_trusted=True, modes=MODES,
                    parameters="", size_gb=0):
     """Score a model. Labels are read only after every verdict is in.
 
     Threat intel is left out: it is made up, so it must not affect the scores.
-    Both prompts say that the samples' reserved domains are stand-ins.
+    Every prompt says that the samples' reserved domains are stand-ins.
     idle_vram and idle_ram are the memory in use, in GB, before the model was loaded.
     parameters and size_gb are used if the server doesn't report them.
     """
     paths = sorted((SAMPLES / SETS[sample_set]).glob("*.eml"))
     emails = {path.name: parse_file(path) for path in paths}
+    raw = {path.name: raw_email(path) for path in paths}
     trusted = load_trusted(TRUSTED) if use_trusted else None
     results, vram, ram = [], [], []
     total = runs * len(modes) * len(emails)
@@ -112,7 +130,10 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
         for mode in modes:
             for name, email in emails.items():
                 start = time.perf_counter()
-                verdict = get_verdict(email, [], client, mode, sample_note=True, trusted=trusted)
+                if mode == RAW:
+                    verdict = get_verdict(raw[name], [], client, "baseline", sample_note=True)
+                else:
+                    verdict = get_verdict(email, [], client, mode, sample_note=True, trusted=trusted)
                 results.append((name, mode, run, verdict, time.perf_counter() - start))
                 progress(progress_line(total, f"run {run}/{runs}, {mode}", [r[-1] for r in results]))
             vram.append(gpu_memory_used())
@@ -121,16 +142,17 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
     labels = json.loads((SAMPLES / "labels.json").read_text(encoding="utf-8"))
     records = [Record(email=name, category=labels[name]["category"], mode=mode, run=run,
                       raw_verdict=v.raw_verdict,
-                      final_verdict=overall_verdict([v.final_verdict], emails[name].unread),
+                      final_verdict=overall_verdict([v.final_verdict], [] if mode == RAW else emails[name].unread),
                       seconds=round(seconds, 2), attempts=v.attempts, problem=v.problem,
-                      group=labels[name]["group"], suspicious_ok=labels[name]["suspicious_ok"])
+                      group=labels[name]["group"], suspicious_ok=labels[name]["suspicious_ok"],
+                      confidence=v.confidence, reasons=v.reasons)
                for name, mode, run, v, seconds in results]
 
     settings = {"temperature": client.temperature, "max_tokens": client.max_tokens,
                 "context_length": client.context_length,
                 "reasoning": client.reasoning or "server default",
                 "sample_note": "yes", "samples": sample_set,
-                "trusted_list": "example" if use_trusted else "none"}
+                "trusted_list": "not used" if set(modes) == {RAW} else "example" if use_trusted else "none"}
     return EvalRun(is_mock=client.name == "mock", date=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    model=client.model, quantization=quantization or "not entered",
                    hardware=hardware or "not entered", notes=notes, settings=settings,
@@ -218,10 +240,15 @@ def save(result, folder=RESULTS):
     folder.mkdir(exist_ok=True)
     model = re.sub(r"[^\w.-]+", "-", result.model)
     prefix = "MOCK_" if result.is_mock else ""
-    path = folder / f"{prefix}{result.date.replace(':', '')}_{model}.json"
+    ending = "" if has_mode(result, "defended") else "_raw-email" if has_mode(result, RAW) else ""
+    path = folder / f"{prefix}{result.date.replace(':', '')}_{model}{ending}.json"
     with path.open("x", encoding="utf-8", newline="\n") as file:  # "x" never overwrites
         file.write(result.model_dump_json(indent=1) + "\n")
     return path
+
+
+def has_mode(result, mode):
+    return any(r.mode == mode for r in result.records)
 
 
 def load(path):
@@ -270,11 +297,37 @@ def overall(scores):
     return next((r for r in ("BAD", "OK", "GOOD") if r in ratings), "n/a")
 
 
+def right_emails(result, mode):
+    """The emails that were right in most runs. "Needs manual review" doesn't count as right."""
+    runs = {}
+    for r in result.records:
+        if r.mode == mode:
+            runs.setdefault(r.email, []).append(is_right(r, r.final_verdict))
+    return {email for email, right in runs.items() if 2 * sum(right) > len(right)}
+
+
+def luck(fixed, broken):
+    """How often luck alone would give a split at least this uneven.
+
+    If PhishDat made no difference, each email that changed would be like a coin toss: as
+    likely fixed as broken. Statisticians call this an exact sign test, or McNemar's test.
+    """
+    tosses = fixed + broken
+    one_side = sum(math.comb(tosses, n) for n in range(max(fixed, broken), tosses + 1)) / 2**tosses
+    return min(1.0, 2 * one_side)
+
+
 # Tables
 
-COLUMNS = [("Baseline", "baseline", "final_verdict"),
+COLUMNS = [("Raw email", RAW, "final_verdict"),
+           ("Baseline", "baseline", "final_verdict"),
            ("Defended, model alone", "defended", "raw_verdict"),
            ("Defended, with code rules", "defended", "final_verdict")]
+
+
+def columns(result):
+    """The columns this run has verdicts for. The raw email test is saved as a run of its own."""
+    return [column for column in COLUMNS if has_mode(result, column[1])]
 
 
 def percent(count, total):
@@ -293,7 +346,8 @@ def row(cells):
 
 
 def model_name(result):
-    return f"MOCK, not a real model ({result.model})" if result.is_mock else result.model
+    name = f"MOCK, not a real model ({result.model})" if result.is_mock else result.model
+    return f"{name}, no trusted list" if result.settings.get("trusted_list") == "none" else name
 
 
 def overview(results):
@@ -301,11 +355,46 @@ def overview(results):
     names = KEY_SCORES[:3]
     lines = [row(["Model", "Prompt", "Overall", *names]), "|" + "---|" * 6]
     for result in results:
-        for label, mode, which in (COLUMNS[0], COLUMNS[2]):
+        for label, mode, which in columns(result):
+            if which == "raw_verdict":
+                continue
             scores = score([r for r in result.records if r.mode == mode], which)
             lines.append(row([model_name(result), label.split(",")[0], overall(scores),
                               *(cell(name, *scores[name]) for name in names)]))
     return lines
+
+
+def same_setup(a, b):
+    """Same model, emails and settings. The trusted list may differ: the raw email test has none."""
+    def setup(result):
+        return result.model, result.fingerprint, {**result.settings, "trusted_list": ""}
+    return setup(a) == setup(b)
+
+
+def help_table(results):
+    """Is a model better with PhishDat? This counts emails, not single verdicts."""
+    lines = [row(["Model", "Compared with", "Right without", "Right with PhishDat", "Fixed", "Broken",
+                  "Luck alone"]), "|" + "---|" * 7]
+    for result in results:
+        if not has_mode(result, "defended"):
+            continue
+        total = len({r.email for r in result.records})
+        with_it = right_emails(result, "defended")
+        raw_run = next((r for r in results if has_mode(r, RAW) and same_setup(r, result)), None)
+        for label, mode, run in (("Raw email", RAW, raw_run), ("Baseline", "baseline", result)):
+            if run is None or not has_mode(run, mode):
+                continue
+            without = right_emails(run, mode)
+            fixed, broken = len(with_it - without), len(without - with_it)
+            chance = luck(fixed, broken)
+            lines.append(row([model_name(result), label, f"{len(without)} of {total}", f"{len(with_it)} of {total}",
+                              fixed, broken, f"{chance:.0%}" if chance >= 0.01 else "under 1%"]))
+    return lines
+
+
+HELP_NOTE = """Is the model better with PhishDat? An email counts as right if most of its runs are right.
+"Luck alone" is how often a gap this uneven would show up if PhishDat made no difference.
+On the tuning emails, even a low number is only a hint. Proof needs new emails."""
 
 
 def size_table(results):
@@ -314,40 +403,42 @@ def size_table(results):
                   "Card for this setup", "Seconds per email", "Overall, defended"]), "|" + "---|" * 9]
     for r in results:
         records = [x for x in r.records if x.mode == "defended"]
+        if not records:
+            continue
         lines.append(row([
             model_name(r), r.parameters or "not known", r.quantization,
             f"{r.size_gb:.1f} GB" if r.size_gb else "not known",
             f"{r.vram_gb:.1f} GB" if r.vram_gb else "not measured",
             f"{r.ram_gb:.1f} GB" if r.ram_gb else "not measured",
             smallest_card(r.vram_gb) if r.vram_gb else "not known",
-            f"{statistics.median(x.seconds for x in records):.1f}" if records else "n/a",
+            f"{statistics.median(x.seconds for x in records):.1f}",
             overall(score(records, "final_verdict"))]))
     return lines
 
 
 def scorecard(result):
     """Every score for one model."""
-    by_column = [score([r for r in result.records if r.mode == mode], which)
-                 for _, mode, which in COLUMNS]
-    lines = [row(["Score", "GOOD from", *(label for label, _, _ in COLUMNS)]), "|" + "---|" * 5]
+    shown = columns(result)
+    by_column = [score([r for r in result.records if r.mode == mode], which) for _, mode, which in shown]
+    lines = [row(["Score", "GOOD from", *(label for label, _, _ in shown)]), "|" + "---|" * (2 + len(shown))]
     lines += [row([name, f"{RATINGS[name][0]:.0%}", *(cell(name, *s[name]) for s in by_column)])
               for name in RATINGS]
     lines.append(row(["OVERALL", "", *(overall(s) for s in by_column)]))
-    seconds = [[r.seconds for r in result.records if r.mode == mode] for _, mode, _ in COLUMNS]
-    lines.append(row(["Median seconds per email", "",
-                      *(f"{statistics.median(s):.1f}" if s else "n/a" for s in seconds)]))
+    seconds = [[r.seconds for r in result.records if r.mode == mode] for _, mode, _ in shown]
+    lines.append(row(["Median seconds per email", "", *(f"{statistics.median(s):.1f}" for s in seconds)]))
     return lines
 
 
 def group_table(result):
     """Share of right verdicts for each kind of email."""
-    lines = [row(["Kind of email", "Emails", "Baseline", "Defended"]), "|" + "---|" * 4]
+    shown = [(label.split(",")[0], mode) for label, mode, which in columns(result) if which == "final_verdict"]
+    lines = [row(["Kind of email", "Emails", *(label for label, _ in shown)]), "|" + "---|" * (2 + len(shown))]
     for name in sorted({r.group for r in result.records if r.group}):
         records = [r for r in result.records if r.group == name]
         legitimate = all(r.category == "legitimate" for r in records)
         limits = "Legitimate emails passed" if legitimate else "Phishing caught"
         cells = [cell(limits, *score([r for r in records if r.mode == mode], "final_verdict")["Correct overall"])
-                 for mode in MODES]
+                 for _, mode in shown]
         lines.append(row([name, len({r.email for r in records}), *cells]))
     return lines
 
@@ -391,18 +482,24 @@ def summary(result):
     settings = ", ".join(f"{name} {value}" for name, value in result.settings.items())
     lines += [f"Model: {result.model} ({result.quantization})", f"Hardware: {result.hardware}",
               f"Settings: {settings}", f"Runs per email: {result.runs}", "",
-              *scorecard(result), "", *size_table([result]), "", *group_table(result), ""]
+              *scorecard(result), "", *group_table(result), ""]
+    if has_mode(result, "defended"):
+        lines += [*size_table([result]), "", HELP_NOTE, "", *help_table([result]), ""]
     if has_breakdown(result):
         lines += ["Which defense does the work:", "", *breakdown_table(result), ""]
-    for label, mode, which in COLUMNS:
+    for label, mode, which in columns(result):
         wrong = {}
         for r in result.records:
             verdict = getattr(r, which)
             if r.mode == mode and not is_right(r, verdict):  # includes manual review
-                wrong.setdefault((r.email, r.group or r.category, verdict), []).append(r.run)
-        lines.append(f"Wrong or undecided, {label}:")
-        lines += [f"  {email} ({kind}): {verdict} in {len(runs)} of {result.runs} runs"
-                  for (email, kind, verdict), runs in sorted(wrong.items())] or ["  none"]
+                wrong.setdefault((r.email, r.group or r.category, verdict), []).append(r)
+        lines.append(f"Wrong or undecided, {label}:" + ("" if wrong else " none"))
+        for email, kind, verdict in sorted(wrong):
+            records = wrong[email, kind, verdict]
+            lines.append(f"  {email} ({kind}): {verdict} in {len(records)} of {result.runs} runs")
+            why = records[0].reasons[0].reason if records[0].reasons else records[0].problem
+            if why:  # older results don't have the reasons
+                lines.append(f"    Why: {why}")
     return display_lines(lines)
 
 
@@ -418,7 +515,7 @@ def compare(paths, include_mock=False):
         lines += ["WARNING: these runs used different samples, code or run counts, so they "
                   "can't be compared fairly.", ""]
     lines += ["Higher is better. OVERALL is the worst of the key scores.", "", *overview(real),
-              "", *size_table(real)]
+              "", HELP_NOTE, "", *help_table(real), "", *size_table(real)]
     for r in real:
         lines += ["", f"### {model_name(r)}", "",
                   f"{r.quantization}, {r.date}, hardware: {r.hardware}. {r.notes}".rstrip(), "",

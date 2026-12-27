@@ -4,10 +4,11 @@
 
 The main page explains [what each score means](../README.md#what-each-score-means), [what we learned](../README.md#what-we-learned), the [settings](../README.md#settings-used) and the [limitations](../README.md#limitations).
 
-- **Defenses off:** PhishDat reads the email, then asks the AI with a simple prompt.
+- **Raw email:** the email file as it is, with a simple prompt. No PhishDat at all. This hasn't been run yet.
+- **Defenses off:** PhishDat reads the email, then asks the AI with the same simple prompt.
 - **Defenses on:** the full prompt, warning signs found by code, checked quotes, and code rules that can overrule the AI.
 
-Both prompts are in [prompts.py](../phishdat/prompts.py). In the code and the saved files, the two are called `baseline` and `defended`.
+The prompts are in [prompts.py](../phishdat/prompts.py). In the code and the saved files, the last two are called `baseline` and `defended`.
 
 🟢 GOOD  🟡 OK  🔴 BAD
 
@@ -58,10 +59,13 @@ Every run is in [results](../results). Earlier qwen3.5-9b runs are in [results/s
 .\.venv\Scripts\python -m phishdat compare
 ```
 
-`eval` judges 110 emails three times with the defenses off and on, and saves the result in `results/`. A progress bar shows how far it is and when it should finish. `compare` puts saved runs side by side.
+`eval` judges 110 emails three times with the defenses off and on, and saves the result in `results/`. A progress bar shows how far it is and when it should finish. `compare` puts saved runs side by side. It counts the emails that PhishDat fixed or broke, and how often luck alone would give the same gap.
+
+Each saved result also holds the model's reasons, so you can see why it got an email wrong.
 
 | Option for `eval` | What it does |
 |---|---|
+| `--raw-email` | Tests only the raw email, to show what the model does without PhishDat. Takes half as long |
 | `--breakdown` | Also tests each defense on its own. Takes twice as long |
 | `--no-trusted-list` | Leaves out the example trusted list, which names most companies in the emails |
 | `--idle-vram 1.7 --idle-ram 18.5` | Measures the memory a model needs, as explained below |

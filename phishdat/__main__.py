@@ -56,9 +56,12 @@ def main():
     evaluation.add_argument("--parameters", default="", help='if the server doesn\'t report it, for example "35B"')
     evaluation.add_argument("--file-size", type=float, default=0,
                             help="size of the model file in GB, if the server doesn't report it")
-    evaluation.add_argument("--breakdown", action="store_true",
-                            help="also run the steps in between, to show what each defense adds. "
-                                 "Takes twice as long")
+    what = evaluation.add_mutually_exclusive_group()
+    what.add_argument("--raw-email", action="store_true",
+                      help="send the email file as it is, to see what the model does without PhishDat")
+    what.add_argument("--breakdown", action="store_true",
+                      help="also run the steps in between, to show what each defense adds. "
+                           "Takes twice as long")
     evaluation.add_argument("--no-trusted-list", action="store_true",
                             help="leave out trusted.example.json, which names most companies in the samples")
     evaluation.add_argument("--heldout", action="store_true",
@@ -109,16 +112,18 @@ def run_eval(args):
     if args.runs < 1:
         raise SetupError("--runs must be at least 1.")
     client = make_client(args)
+    modes = (evaluate.RAW,) if args.raw_email else evaluate.ALL_MODES if args.breakdown else evaluate.MODES
     quantization = args.quantization or client.quantization or ask("Quantization")
     hardware = args.hardware or ask("Hardware (this is saved in the results file)")
     result = evaluate.run_evaluation(client, args.runs, quantization, hardware, args.notes, ProgressBar(),
                                      sample_set="heldout" if args.heldout else "tuning",
                                      idle_vram=args.idle_vram, idle_ram=args.idle_ram,
                                      parameters=args.parameters, size_gb=args.file_size,
-                                     use_trusted=not args.no_trusted_list,
-                                     modes=evaluate.ALL_MODES if args.breakdown else evaluate.MODES)
+                                     use_trusted=not args.no_trusted_list, modes=modes)
     path = evaluate.save(result)
     print(f"\n{evaluate.summary(result)}\n\nSaved to {path}")
+    if args.raw_email:
+        print("Run the compare command to see this next to the same model with PhishDat.")
 
 
 def run_compare(args):
@@ -130,11 +135,18 @@ def run_compare(args):
 
 
 def saved_runs():
-    """The newest run of each model and settings. "progress" covers older versions."""
+    """The newest run of each model and settings.
+
+    Once a model has a run of the current version, its runs of older versions are left
+    out, even if they were made later. PROGRESS.md compares the versions.
+    """
+    current = {evaluate.fingerprint(name) for name in evaluate.SETS}
+    runs = [(path, evaluate.load(path)) for path in sorted(evaluate.RESULTS.glob("*.json"))
+            if path.name != "versions.json"]
+    up_to_date = {run.model for _, run in runs if run.fingerprint in current}
     newest = {}
-    for path in sorted(evaluate.RESULTS.glob("*.json")):
-        if path.name != "versions.json":
-            run = evaluate.load(path)
+    for path, run in runs:
+        if run.fingerprint in current or run.model not in up_to_date:
             newest[run.model, run.is_mock, run.settings.get("samples"),
                    run.settings.get("trusted_list")] = path
     return sorted(newest.values())

@@ -267,3 +267,98 @@ def test_breakdown():
 def test_change():
     assert evaluate.change((9, 10), (8, 10)) == " (+10)" and evaluate.change((8, 10), (8, 10)) == " (same)"
     assert evaluate.change((8, 10), None) == evaluate.change((0, 0), (1, 2)) == ""
+
+
+# The raw email test, which shows what a model does without PhishDat
+
+def quiet_run(client, **options):
+    return run_evaluation(client, runs=1, progress=lambda _: None, **options)
+
+
+def test_raw_email_test_takes_phishdat_away():
+    raw, simple = MockClient(), MockClient()
+    result = quiet_run(raw, modes=(evaluate.RAW,))
+    quiet_run(simple, modes=("baseline",))
+    files = sorted((evaluate.SAMPLES / "emails").glob("*.eml"))
+    assert [r.email for r in result.records] == [f.name for f in files]
+    assert {r.mode for r in result.records} == {evaluate.RAW} and result.settings["trusted_list"] == "not used"
+    for file, call, simple_call in zip(files, raw.calls, simple.calls, strict=True):
+        instructions, _, email = call[0]["content"].partition("\n\nEmail:\n")
+        assert len(call) == 1 and email.strip() == file.read_text(encoding="utf-8").strip()  # the file, untouched
+        assert instructions == simple_call[0]["content"].partition("\n\nEmail:\n")[0]  # the same simple prompt
+
+
+def test_raw_email_gets_no_help_from_our_code(monkeypatch):
+    """PhishDat knows when part of an email can't be read. Without PhishDat, nobody does."""
+    parse = evaluate.parse_file
+    monkeypatch.setattr(evaluate, "parse_file", lambda path: parse(path).model_copy(update={"unread": ["a part"]}))
+    reply = '{"reasons": [{"reason": "r", "evidence": "Subject"}], "verdict": "benign", "confidence": 1}'
+    raw = quiet_run(MockClient([reply] * 110), modes=(evaluate.RAW,))
+    assert {r.final_verdict for r in raw.records} == {"benign"}
+    simple = quiet_run(MockClient([reply] * 110), modes=("baseline",))
+    assert {r.final_verdict for r in simple.records} == {MANUAL_REVIEW}
+
+
+def test_reasons_are_saved_and_shown(tmp_path):
+    result = quiet_run(MockClient())
+    assert all(r.confidence == 0.5 and r.reasons[0].reason == "Mock answer" for r in result.records)
+    assert load(save(result, tmp_path)) == result
+    assert "    Why: Mock answer" in summary(result)
+    failed = make_run([("a", "phishing", 1, MANUAL_REVIEW, MANUAL_REVIEW)])
+    assert "Why" not in summary(failed)  # older results have neither a reason nor a problem
+    failed.records[0].problem = "no valid answer"
+    assert "    Why: no valid answer" in summary(failed)
+
+
+@pytest.mark.parametrize("fixed, broken, expected", [
+    (6, 2, 0.289), (2, 6, 0.289), (6, 0, 0.031), (8, 1, 0.039), (1, 1, 1), (0, 0, 1), (1, 0, 1)])
+def test_luck(fixed, broken, expected):
+    """Checked against the binomial distribution by hand: 6 to 2 is 2 x (28 + 8 + 1) / 256."""
+    assert evaluate.luck(fixed, broken) == pytest.approx(expected, abs=0.0005)
+
+
+def test_an_email_is_right_if_most_runs_are():
+    good, bad = "phishing", "benign"
+    runs = {"two of three": [good, good, bad], "one of three": [good, bad, bad], "a tie": [good, bad],
+            "undecided": [MANUAL_REVIEW, MANUAL_REVIEW, good]}
+    result = make_run([(name, "phishing", n, v, v) for name, verdicts in runs.items() for n, v in enumerate(verdicts)])
+    assert evaluate.right_emails(result, "defended") == {"two of three"}
+
+
+def raw_and_defended(**changes):
+    """8 phishing emails. The raw run misses 7 of them, the baseline misses 1, and defended misses none."""
+    main = make_run([(f"p{n}", "phishing", 1, "phishing", "phishing") for n in range(8)], runs=1)
+    next(r for r in main.records if r.mode == "baseline").final_verdict = "benign"
+    raw = main.model_copy(deep=True)
+    raw.records = [r.model_copy(update={"mode": evaluate.RAW, "final_verdict": "benign" if r.email != "p0" else "phishing"})
+                   for r in raw.records if r.mode == "defended"]
+    raw.settings["trusted_list"] = "not used"
+    return main, raw.model_copy(update=changes)
+
+
+def test_help_table_joins_the_raw_run_to_the_main_one():
+    main, raw = raw_and_defended()
+    text = compare_text(main, raw)
+    assert "| maker/model-a | Raw email | 1 of 8 | 8 of 8 | 7 | 0 | 2% |" in text
+    assert "| maker/model-a | Baseline | 7 of 8 | 8 of 8 | 1 | 0 | 100% |" in text
+    assert "| maker/model-a | Raw email | BAD | 12% BAD | n/a | n/a |" in text  # its own line in the overview
+
+
+@pytest.mark.parametrize("changes", [
+    {"model": "other"}, {"fingerprint": "other emails"}, {"settings": {"reasoning": "high"}}])
+def test_help_table_never_mixes_different_setups(changes):
+    assert "| Raw email | 1 of 8 |" not in compare_text(*raw_and_defended(**changes))
+
+
+def test_raw_email_command(monkeypatch, capsys, tmp_path):
+    monkeypatch.setattr(evaluate.save, "__defaults__", (tmp_path,))
+    monkeypatch.setattr(sys.stdout, "reconfigure", lambda **_: None, raising=False)
+    command = ["phishdat", "eval", "--llm", "mock", "--runs", "1", "--hardware", "test pc", "--raw-email"]
+    monkeypatch.setattr(sys, "argv", command)
+    main()
+    text = capsys.readouterr().out
+    assert "| Score | GOOD from | Raw email |" in text and "Defended" not in text and "compare command" in text
+    assert [p.name.endswith("_raw-email.json") for p in tmp_path.iterdir()] == [True]
+    monkeypatch.setattr(sys, "argv", [*command, "--breakdown"])
+    with pytest.raises(SystemExit):  # one or the other
+        main()

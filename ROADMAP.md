@@ -6,7 +6,7 @@
 
 With Qwen4 35B, PhishDat judged 103 of 110 emails right. The same model with a simple prompt got 99.
 
-- **The gap is too small to prove anything.** There's a 29% chance that it's luck.
+- **The gap is too small to prove anything.** Luck alone would give a gap like this 29% of the time.
 - **All 7 mistakes were legitimate emails called "suspicious".** No attack was missed.
 - **Two of them came from our own warnings.** The model had both right until our code added them.
 
@@ -23,7 +23,9 @@ Next up, starting 28 December 2026.
 | Raw email and version 7 on gpt-oss-20b and qwen3.5-9b | Does PhishDat help weaker models more? | 1.5 hours |
 | Versions 1 to 5 on gpt-oss-20b and qwen3.5-9b | Which version helped them most? | 5 hours |
 
-**To build first:** the raw email test. So far, even the simple prompt got its emails from PhishDat's reader. This test takes PhishDat away completely. We'll also save the model's reasons, so we can see why it was wrong, and show the chance that a gap is luck.
+**How the raw email test works:** the model gets the email file as it is, with the same simple prompt. PhishDat is left out completely. So far, even the simple prompt got its emails from PhishDat's reader.
+
+From now on, every result also saves the model's reasons, so we can see why it was wrong.
 
 ## Part 2: Improve
 
@@ -44,7 +46,7 @@ One step at a time, each as a new version. **A step stays only if it helps.** Ot
 
 1. The same model judges the same emails with PhishDat, and with only the raw email and a simple prompt.
 2. The emails are new. The 110 we tune on don't count.
-3. PhishDat fixes more emails than it breaks, with less than a 5% chance that it's luck.
+3. PhishDat fixes more emails than it breaks, by a margin that luck alone would give less than 5% of the time.
 4. No score drops to a lower rating.
 
 We publish the result either way.

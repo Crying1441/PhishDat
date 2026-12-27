@@ -58,7 +58,8 @@ def report(versions, results):
     models = {}
     for run in sorted(results, key=lambda r: r.date):  # a later run replaces an earlier one
         same = [v["version"] for v in versions if v["fingerprint"] == run.fingerprint]
-        if same and not run.is_mock and run.settings.get("trusted_list") != "none":
+        counts = evaluate.has_mode(run, "defended") and run.settings.get("trusted_list") != "none"
+        if same and counts and not run.is_mock:
             models.setdefault(run.model, {}).update(dict.fromkeys(same, run))
 
     lines = ["# Progress by version", "",
