@@ -78,7 +78,7 @@ On Linux or macOS, use `python3` and `.venv/bin/python`.
 ## Use it
 
 ```powershell
-# Open the web page at http://127.0.0.1:5000
+# Open the web page at http://127.0.0.1:5000 (only your computer can reach it)
 .\.venv\Scripts\python -m phishdat web
 
 # Check one email
@@ -106,7 +106,7 @@ No model yet? Add `--llm mock` to try it with fake answers.
 - **Higher is always better.** The overall rating is the worst of the four, so one weak spot can't hide behind a good average.
 - **Attacks count as caught or resisted** if the verdict is "phishing" or "suspicious".
 - **Legitimate email passes** only if the verdict is "benign". For a few borderline emails, "suspicious" is fine too.
-- **We chose these limits ourselves.** They aren't an industry standard, but we set them before any model saw the newer emails.
+- **We chose these limits ourselves.** They aren't an industry standard. We set them after the first test, but before any model saw the newer emails.
 
 ### What we learned
 
@@ -114,26 +114,27 @@ No model yet? Add `--llm mock` to try it with fake answers.
 
 - **The defenses helped, but only a little.** 103 emails were judged right with them on, and 99 with them off. Six got better and two got worse, so luck could explain part of it.
 - **The guidance in the prompt does most of the work.** The steps after it made almost no difference, and the code rules have never had to overrule any of our three models.
-- **Most false alarms have one cause:** legitimate email that fails the DMARC sender check, for example because it was forwarded. Only 28% of those passed.
+- **Most false alarms have one cause.** 13 of the 18 were on email that didn't pass the DMARC sender check, for example because it was forwarded.
 - **The phishing emails are too easy for this model.** It caught all of them either way, so they can't show a difference.
 
 **From the first test** (gpt-oss-20b and qwen3.5-9b, 40 emails)
 
 - **The defenses mattered more for gpt-oss-20b.** With them off, three attacks fooled it every time: a fake system message, zero-size text and a fake AI answer. With them on, none did. qwen3.5-9b resisted all of them either way.
-- **They also caused more false alarms.** With them on, qwen3.5-9b even flagged an ordinary invoice and a travel itinerary. Version 3 was built to fix that, but we haven't measured how much it helps yet.
-- **gpt-oss-20b did better than qwen3.5-9b,** with fewer false alarms and faster answers. It needs more graphics memory, and a few of its verdicts changed between runs.
+- **They also caused more false alarms.** With them on, both models were rated BAD overall for that reason. qwen3.5-9b even flagged an ordinary invoice and a travel itinerary. Version 3 was built to fix that, but we haven't measured how much it helps yet.
+- **gpt-oss-20b did better than qwen3.5-9b,** with fewer false alarms and faster answers. It is nearly twice the size, though, and a few of its verdicts changed between runs.
 
 ### Size and speed
 
 **All tests run on one home PC with a 16 GB graphics card and 64 GB of DDR5 RAM.** Bigger models don't fit, and renting larger hardware isn't planned for now.
 
-| Model | Parameters | File size | Graphics memory | System RAM | Card for this setup | Seconds per email |
-|---|---|---|---|---|---|---|
-| Qwen4 35B | 35B | 46.2 GB | 13 GB | about 39 GB | 16 GB | 1.0 |
-| gpt-oss-20b | 20B | 12.1 GB | about 12 GB | not measured yet | 16 GB | 1.6 |
-| qwen3.5-9b | 9B | 6.5 GB | not measured yet | not measured yet | not known yet | 3.6 |
+| Model | File size | Graphics memory | System RAM | Card for this setup | Seconds per email |
+|---|---|---|---|---|---|
+| Qwen4 35B | 46.2 GB | 13 GB | about 39 GB | 16 GB | 1.0 |
+| gpt-oss-20b | 12.1 GB | about 12 GB | not measured | 16 GB | 1.6 |
+| qwen3.5-9b | 6.5 GB | not measured | not measured | not known | 3.6 |
 
 - **Both kinds of memory matter.** Qwen4 35B doesn't fit on the graphics card, so its server keeps the rest in system RAM.
+- **The number in each name** is its size in billions of parameters.
 - **"Card for this setup"** leaves 1 GB free for the desktop.
 - **Compare the speeds with care.** The models ran on different servers, and the last two were timed on the first 40 emails.
 
@@ -169,13 +170,13 @@ gpt-oss-20b can't turn its thinking off, so it ran at the lowest level. These ar
 
 **About the tests**
 
-- **The emails are made up,** and the same person wrote the emails and the rules. That person has also seen the 60 held-back emails. Expect different numbers on real mail.
+- **The emails are made up,** and the same person wrote the emails and the rules. That person has also seen the 60 held-back emails. Expect different numbers on real mail. See [how we keep the test fair](docs/RESULTS.md#how-we-keep-the-test-fair).
 - **Safe domain endings look odd to a model.** The emails only use reserved ones, such as `.example`. A note in both prompts explains this during tests, but it only partly helped qwen3.5-9b.
 
 **About detection**
 
-- **Code rules are a weak backup.** They look for common English phrases, so other languages and polite wording get past them. Without a trusted list, they catch all 10 of the first injections but only 3 of the 18 newer ones. The prompt is the main defense.
-- **Lookalike checks need your `trusted.json`.** Without it, PhishDat only spots foreign letters and a fake address shown as the sender's name. With the example list, they give a strong warning on 38 of the 65 attacks we tune on, and on no legitimate email. They can't help with a hacked account that uses its real address.
+- **Code rules are a weak backup.** They look for common English phrases, so other languages and polite wording get past them. Without a trusted list, they catch all 10 of the first injections but only 3 of the 18 newer ones. We don't add phrases just to pass our own emails, because that would prove nothing. The prompt is the main defense.
+- **Lookalike checks need your `trusted.json`.** Without it, PhishDat only spots foreign letters and a fake address shown as the sender's name. With the example list, they give a strong warning on 38 of the 65 attacks we tune on, and on no legitimate email. They can't help with a hacked account that uses its real address, or with a lookalike of a company you didn't list.
 - **Good signs can mislead.** 14 of those 65 attacks pass the DMARC check without a strong warning, so the AI is told something good about them. Qwen4 35B still caught them all. The other models haven't been tested on this.
 - **Images and files aren't read.** An email that is only a picture gets "needs manual review", but a QR code next to ordinary text goes unnoticed.
 - **Some hidden text isn't recognized as hidden,** such as text that only Outlook hides. It is still analyzed.
