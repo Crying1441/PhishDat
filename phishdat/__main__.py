@@ -15,7 +15,7 @@ from .config import SetupError, load_cloud_settings, load_settings, load_virusto
 from .enrich import MockProvider
 from .llm import CloudClient, LocalClient, MockClient
 from .parser import EmailParseError
-from .report import display, verdict_lines
+from .report import display, overall_lines, verdict_lines
 from .impersonation import TRUSTED_FILE, load_trusted
 from .triage import triage_file
 from .verdict import MODES
@@ -136,7 +136,7 @@ def run_triage(args):
         sys.exit(f"Needs manual review: {error}")
 
     if args.test_kql:
-        print("\n\n".join(query.test_kql for query in result.queries))
+        print("\n\n".join(q.test_kql for _, part in result.parts() for q in part.queries))
     else:
         print_result(result)
 
@@ -184,6 +184,16 @@ def choose_model(models):
 
 
 def print_result(result):
+    for line in overall_lines(result):
+        print(line)
+    for title, part in result.parts():
+        if title:
+            print(f"\n{'=' * 10} {title.upper()} {'=' * 10}")
+        print_part(part)
+    print(f"\nTICKET NOTE\n{result.ticket_note}")
+
+
+def print_part(result):
     email = result.email
 
     def show(label, value):
@@ -223,8 +233,6 @@ def print_result(result):
         print("\nNOTES")
         for note in result.notes:
             print(f"  - {display(note)}")
-
-    print(f"\nTICKET NOTE\n{result.ticket_note}")
 
     print("\nDEFENDER KQL (not run)")
     for query in result.queries:

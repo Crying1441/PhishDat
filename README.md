@@ -46,6 +46,13 @@ If your model "thinks" before answering, it may be slow or run out of tokens. `L
 
 The second command starts a web page at http://127.0.0.1:5000, which only your computer can reach.
 
+**You can give PhishDat either kind of file:**
+
+- **The reported email itself**, saved as `.eml`. This is the best choice if you can download the original.
+- **The report**, meaning a message with the reported email attached, which is what Outlook's report button sends. PhishDat judges the cover message and the attached email separately, and the worst verdict counts. Try `samples/reports/reported_phishing.eml`.
+
+An attached email never gets credit for passing checks such as DMARC, because whoever attached it could have edited its headers. Outlook `.msg` files can't be read, so a report that holds one gets "needs manual review".
+
 | Option | What it does |
 |---|---|
 | `--llm mock` | Gives fake answers, to try the tool without a model |
@@ -99,10 +106,12 @@ The attacker writes the email and controls almost everything in it. They want it
 | Forged authentication results | Only the topmost `Authentication-Results` header is used, because the receiving server adds its own at the top |
 | Breaking out of a KQL string | Quotes, backslashes and control characters are escaped. Tests check that hostile values don't change a query's structure |
 | Getting a real company blocked | An address shown only as link text is never suggested. Unverified senders are paired with their network instead of blocked outright |
+| Hiding an attack in an email attached to a harmless one | Up to 5 attached emails are judged on their own, up to 3 levels deep. Anything beyond that, or unreadable, means "needs manual review" |
+| Attaching a made-up email with faked checks | Its checks can count against it but never for it, and its sender's address isn't drafted for blocking |
 | Attacking the browser | Emails are shown as escaped text. The page has no scripts and loads nothing from outside |
 | Leaking email content | Only loopback LLM addresses are accepted. Proxies and redirects are ignored |
 
-URLs are never opened, and attachments are hashed in memory without being saved, unpacked or run. The project's full safety rules are in [CLAUDE.md](CLAUDE.md).
+URLs are never opened. Attachments are hashed in memory without being saved, unpacked or run, except that attached emails are also read as text. The project's full safety rules are in [CLAUDE.md](CLAUDE.md).
 
 PhishDat does not protect against a compromised computer, LM Studio or Python package. The web page has no login, so anyone using your computer can open it.
 
@@ -179,7 +188,7 @@ These are the models tested so far, not requirements. The saved runs are in [res
 - **The KQL has not been run in Defender or Azure Data Explorer yet.** Column names were checked against Microsoft's documentation, and tests check the structure.
 - **Threat intel is made-up test data** unless you use `--live`. Evaluations leave it out.
 - **Text hidden by a `<style>` block isn't flagged as hidden**, though it is still analyzed.
-- **Attached emails are hashed, not opened.** To check one, save it as its own `.eml` file.
+- **A genuine email looks a little worse inside a report** than on its own, because an attached email gets no good signs. If in doubt, download the original and check that.
 - **Images aren't read**, so a QR code or a picture of text goes unnoticed.
 
 ## Evaluate your own model

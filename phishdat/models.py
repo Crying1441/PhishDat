@@ -68,6 +68,7 @@ class ParsedEmail(BaseModel):
     urls: list[Url]
     links: list[Link]
     attachments: list[Attachment]
+    is_attached: bool = False  # it came inside another email, so its headers may be edited
 
 
 class Indicator(BaseModel):
@@ -150,3 +151,14 @@ class TriageResult(BaseModel):
     suggestions: list[BlockSuggestion]
     notes: list[str]  # anything left out, and why
     ticket_note: str = ""
+    # The fields below are set only on the email that was opened, not on attached ones.
+    attached: list["TriageResult"] = []
+    problems: list[str] = []  # attached emails that could not be judged
+    overall_verdict: str = ""  # the worst verdict of all emails in the file
+
+    def parts(self):
+        """Every email in the file as (title, result), with the likely reported ones first."""
+        if not self.attached:
+            return [("", self)]
+        titled = [(f"Attached email {n}", r) for n, r in enumerate(self.attached, start=1)]
+        return [*titled, ("Cover message", self)]

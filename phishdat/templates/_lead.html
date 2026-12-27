@@ -1,0 +1,5 @@
+    {% if v.problem %}The LLM gave no usable verdict: {{ v.problem }}.
+    {% elif v.raw_verdict != v.final_verdict %}The LLM said {{ v.raw_verdict }}. Code rules raised this because of a strong warning sign.
+    {% else %}The LLM said {{ v.raw_verdict }}, with {{ (v.confidence * 100) | round | int }}% confidence.
+    {% endif %}
+    {% if v.mode == "baseline" %}Defenses were off, so no code rules were applied.{% endif %}

@@ -12,6 +12,7 @@ The rules need no model. Here they use the example trusted list, which names mos
 | v2 | Impersonation checks | 65% (+42) | 82% (+43) | 9% (same) |
 | v3 | Fewer false alarms: good signs, DMARC guidance, gentler Reply-To rule | 63% (-2) | 82% (same) | 0% (-9) |
 | v4 | Better injection rules, hyphenated trusted names | 66% (+3) | 86% (+4) | 0% (same) |
+| v5 | Judges attached emails too. Single emails are judged as before | 66% (same) | 86% (same) | 0% (same) |
 
 ## With a model, in defended mode
 

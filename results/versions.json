@@ -78,5 +78,25 @@
     45
    ]
   }
+ },
+ {
+  "version": "5",
+  "name": "Judges attached emails too. Single emails are judged as before",
+  "fingerprint": "793f571edbea",
+  "emails": "a6dcd47e4075",
+  "rules": {
+   "attacks": [
+    43,
+    65
+   ],
+   "injections": [
+    24,
+    28
+   ],
+   "legitimate": [
+    0,
+    45
+   ]
+  }
  }
 ]

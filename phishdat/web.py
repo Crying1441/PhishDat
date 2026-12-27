@@ -84,7 +84,7 @@ def create_app(client, provider, port=5000, trusted=None):
             return message("Needs manual review", f"PhishDat can't read this email: {error}.", 422)
         except SetupError as error:
             return message("The LLM isn't available", str(error), 503)
-        return render_template("result.html", r=result, email=result.email, v=result.verdict)
+        return render_template("result.html", r=result)
 
     @app.errorhandler(413)
     def too_large(_):

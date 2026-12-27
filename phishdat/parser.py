@@ -1,11 +1,14 @@
 """Turn a raw .eml into a ParsedEmail.
 
 URLs are only read as text, never opened. Attachments are hashed in memory and
-never written to disk, unpacked or run.
+never written to disk, unpacked or run. The one exception is an attached email,
+which is also read as text, because that is how people report phishing.
 """
 
+import base64
 import hashlib
 import ipaddress
+import quopri
 import re
 from email import message_from_bytes, policy
 from email.utils import parseaddr
@@ -17,6 +20,8 @@ from .models import (Attachment, AuthResults, Header, HiddenText, Link,
                      ParsedEmail, Url)
 
 MAX_BYTES = 25 * 1024 * 1024
+MAX_ATTACHED_EMAILS = 5  # in one file, counting emails inside attached emails
+MAX_LEVELS = 3  # an email in an email in an email
 
 URL_IN_TEXT = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
 DOMAIN_IN_TEXT = re.compile(r"(?:[a-z0-9-]+\.)+[a-z]{2,}", re.IGNORECASE)
@@ -38,13 +43,47 @@ def parse_file(path):
 
 
 def parse_bytes(raw):
+    """Parse one email. Emails attached to it are only hashed."""
+    return _parse(raw)[1]
+
+
+def parse_report(raw):
+    """Parse an email and the emails attached to it, such as one a user reported.
+
+    Return (email, attached emails, problems). A problem means that something
+    attached could not be judged, so the whole file must not be called benign.
+    """
+    msg, email = _parse(raw)
+    attached, problems = [], []
+    waiting = [(msg, 1)]
+    while waiting:
+        msg, level = waiting.pop(0)
+        for part in _leaf_parts(msg):
+            kind = _email_kind(part)
+            if kind == "msg":
+                problems.append("An attached Outlook .msg file can't be read. Save that email as .eml.")
+            elif kind == "eml" and level > MAX_LEVELS:
+                problems.append(f"Emails are attached inside each other more than {MAX_LEVELS} levels deep.")
+            elif kind == "eml" and len(attached) == MAX_ATTACHED_EMAILS:
+                problems.append(f"More than {MAX_ATTACHED_EMAILS} emails are attached. The rest were not read.")
+            elif kind == "eml":
+                try:
+                    inner = _attached_message(part)
+                    attached.append(_build(inner).model_copy(update={"is_attached": True}))
+                    waiting.append((inner, level + 1))
+                except Exception:  # as in _parse, hostile input can fail in many ways
+                    problems.append("An attached email is damaged and can't be read.")
+    return email, attached, list(dict.fromkeys(problems))
+
+
+def _parse(raw):
     if len(raw) > MAX_BYTES:
         raise EmailParseError("email is larger than 25 MB")
     try:
         msg = message_from_bytes(raw, policy=policy.default)
         if not msg.keys():
             raise EmailParseError("no email headers found")
-        return _build(msg)
+        return msg, _build(msg)
     except EmailParseError:
         raise
     except Exception as error:  # hostile input can break the parser in many ways
@@ -179,12 +218,38 @@ def _sender_ip(received):
 # Body and attachments
 
 def _leaf_parts(part):
-    """Yield the parts that hold content. Attached emails are not opened."""
+    """Yield the parts that hold content. An attached email is one part."""
     if part.is_multipart() and part.get_content_maintype() == "multipart":
         for child in part.get_payload():
             yield from _leaf_parts(child)
     else:
         yield part
+
+
+def _email_kind(part):
+    """Return "eml" or "msg" if this part is an attached email, otherwise ""."""
+    name = (part.get_filename() or "").strip().lower()
+    if part.get_content_type() in ("message/rfc822", "message/global") or name.endswith(".eml"):
+        return "eml"
+    if part.get_content_type() == "application/vnd.ms-outlook" or name.endswith(".msg"):
+        return "msg"
+    return ""
+
+
+def _attached_message(part):
+    """Return the email inside this part as a message object."""
+    if part.is_multipart():
+        msg = part.get_payload(0)
+        # The standard forbids encoding an attached email, but some programs do it.
+        encoding = str(part.get("Content-Transfer-Encoding", "")).strip().lower()
+        decode = {"base64": base64.b64decode, "quoted-printable": quopri.decodestring}.get(encoding)
+        if decode:
+            msg = message_from_bytes(decode(msg.as_bytes()), policy=policy.default)
+    else:
+        msg = message_from_bytes(part.get_payload(decode=True) or b"", policy=policy.default)
+    if not msg.get("From") and not msg.get("Subject"):
+        raise ValueError("not an email")
+    return msg
 
 
 def _is_attachment(part):

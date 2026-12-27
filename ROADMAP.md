@@ -1,6 +1,6 @@
 # Roadmap
 
-Planned work, in order. Steps 1 to 4 are built. The rest is not. [PROGRESS.md](PROGRESS.md) shows what each one changed. The safety rules in [CLAUDE.md](CLAUDE.md) apply to all of it.
+Planned work, in order. Steps 1 to 5 are built. Step 6 is not. [PROGRESS.md](PROGRESS.md) shows what each one changed. The safety rules in [CLAUDE.md](CLAUDE.md) apply to all of it.
 
 ## Where things stand
 
@@ -49,11 +49,16 @@ Code rules for lookalike domains, foreign letters that look Latin, and known nam
 
 **Still to do:** run the breakdown with real models.
 
-## 5. Open reported emails sent as attachments
+## 5. Open reported emails sent as attachments (built)
 
-Users often report phishing by forwarding the original as an attachment. PhishDat only hashes it today. Needs decision 2.
+- Every attached email is judged on its own, and the worst verdict counts. A harmless cover message can't hide an attack.
+- Limits on number and depth. Damaged emails and Outlook `.msg` files mean "needs manual review", never "benign".
+- An attached email's headers can count against it but never for it.
+- Safety rule 6 now has a narrow exception for reading attached emails as text.
 
-**Done when:** a reported email inside another is triaged as itself, with a limit on nesting.
+**Not measured with models:** the evaluation uses single emails. Attached ones go through the same prompt and rules.
+
+**Possible later change:** give good signs to an original that arrives in a report from inside your own organization, if that can be proven safely.
 
 ## 6. Campaign view
 
@@ -77,7 +82,7 @@ Written before any model ran on the new emails, so they can't be bent to fit the
 ## Decisions to make
 
 1. **Decided:** a legitimate email that fails DMARC and has another odd sign may be called "benign" or "suspicious", but not "phishing". These emails are scored as their own group.
-2. **May PhishDat read an attached email?** Safety rule 6 says never unpack an attachment. Suggested: a narrow exception for attached emails only, read as text in memory.
+2. **Decided:** PhishDat may read an attached email as text, in memory only. Its attachments are only hashed.
 
 ## Smaller items
 

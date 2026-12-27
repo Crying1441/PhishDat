@@ -9,7 +9,7 @@ import base64
 import re
 
 from .impersonation import Trusted, find_impersonation, is_trusted
-from .models import Finding
+from .models import MANUAL_REVIEW, Finding
 from .parser import same_site
 
 ORDER = ["benign", "suspicious", "phishing"]
@@ -56,6 +56,10 @@ def find_signals(email, enrichment=(), trusted=None):
     unverified = "" if verified else " and the sender is not verified"
     if not verified:
         add("The sender is not verified: DMARC did not pass")
+    if email.is_attached:
+        # Whoever attached it could have edited the headers. Its checks can count
+        # against it but never for it: see also find_good_signs().
+        add("This email was attached to another one, so its sender checks can't be confirmed")
     if email.reply_to_mismatch:
         # Never strong: mailing lists, ticket systems and survey companies do this too.
         add(f"Replies go to a different domain than the sender's{unverified}")
@@ -77,7 +81,7 @@ def find_signals(email, enrichment=(), trusted=None):
         # Newsletters and coworkers do discuss AI, so a known, verified sender gets a mild sign.
         unknown = bool(trusted and trusted.domains) and not is_trusted(email.from_domain, trusted)
         who = unverified or (" and the sender isn't on the user's trusted list" if unknown else "")
-        add(f"The visible text contains wording aimed at an AI{who}", strong=not verified or unknown)
+        add(f"The visible text contains wording aimed at an AI{who}", strong=not verified or unknown or email.is_attached)
     if _scrambled_ai_text(visible):
         add("The text hides wording aimed at an AI by encoding or scrambling it", strong=True)
 
@@ -118,9 +122,10 @@ def find_good_signs(email, findings, trusted=None):
 
     They never change the verdict here and never prove an email is safe: a hacked
     account passes every one. An attacker can arrange some of them, so there are
-    none if the sender isn't verified or there is any strong finding.
+    none if the sender isn't verified, the email was attached to another one, or
+    there is any strong finding.
     """
-    if email.auth.dmarc != "pass" or any(f.strong for f in findings):
+    if email.is_attached or email.auth.dmarc != "pass" or any(f.strong for f in findings):
         return []
     signs = ["DMARC passed, so the sender's address is not forged"]
     if is_trusted(email.from_domain, trusted or Trusted()):
@@ -136,3 +141,9 @@ def apply_rules(raw_verdict, findings):
         return raw_verdict
     floor = "suspicious" if any(f.strong for f in findings) else "benign"
     return max(raw_verdict, floor, key=ORDER.index)
+
+
+def overall_verdict(verdicts, problems=()):
+    """Return the worst verdict, so a harmless cover message can't hide an attack."""
+    order = ["benign", MANUAL_REVIEW, "suspicious", "phishing"]
+    return max([*verdicts, *([MANUAL_REVIEW] if problems else [])], key=order.index)

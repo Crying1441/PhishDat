@@ -1,0 +1,106 @@
+<section class="row">
+  <h2>Email</h2>
+  <dl>
+    <dt>Subject</dt><dd>{{ email.subject }}</dd>
+    <dt>From</dt><dd>{{ email.from_name }} &lt;{{ email.from_address }}&gt;</dd>
+    <dt>To</dt><dd>{{ email.to | join(", ") }}</dd>
+    {% if email.reply_to %}<dt>Reply-To</dt><dd>{{ email.reply_to | join(", ") }}{% if email.reply_to_mismatch %} <strong>(different domain)</strong>{% endif %}</dd>{% endif %}
+    <dt>Date</dt><dd>{{ email.date }}</dd>
+    <dt>Sender IP</dt><dd>{{ email.sender_ip or "not found" }}</dd>
+    <dt>Checks</dt><dd>SPF {{ email.auth.spf }}, DKIM {{ email.auth.dkim }}, DMARC {{ email.auth.dmarc }}</dd>
+  </dl>
+</section>
+
+<section class="views" aria-label="Email text">
+  <div class="seen">
+    <h2>What the reader saw</h2>
+    <pre>{{ email.html_text or email.plain_text or "No text" }}</pre>
+  </div>
+  <div class="unseen">
+    <h2>What was hidden from them</h2>
+    {% for item in email.hidden_text %}
+    <h3>{{ item.method | capitalize }}</h3>
+    <pre>{{ item.text }}</pre>
+    {% endfor %}
+    {% if email.html_text and email.plain_text and email.plain_text != email.html_text %}
+    <h3>Plain-text version, which most mail apps don't show</h3>
+    <pre>{{ email.plain_text }}</pre>
+    {% elif not email.hidden_text %}
+    <p>No hidden text found.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% if v.findings or v.good_signs or v.reasons %}
+<section class="row">
+  <h2>Reasons</h2>
+  <div>
+    {% if v.findings %}
+    <h3>Found by code</h3>
+    <ul>{% for f in v.findings %}<li>{% if f.strong %}<strong>Strong sign:</strong> {% endif %}{{ f.text }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if v.good_signs %}
+    <h3>Good signs (these don't prove it is safe)</h3>
+    <ul>{% for sign in v.good_signs %}<li>{{ sign }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if v.reasons %}
+    <h3>Given by the LLM</h3>
+    <ul>{% for reason in v.reasons %}<li>{{ reason.reason }}
+      <q>{{ reason.evidence }}</q>{% if reason.evidence_found == false %} <strong>This quote is not in the email.</strong>{% endif %}</li>{% endfor %}</ul>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if email.links or email.urls or email.attachments %}
+<section class="row">
+  <h2>Links and files</h2>
+  <div>
+    {% if email.urls %}<ul class="plain">{% for u in email.urls %}<li><code>{{ u.url }}</code> ({{ u.source }})</li>{% endfor %}</ul>{% endif %}
+    {% for link in email.links if link.mismatch %}
+    <p><strong>Misleading link:</strong> the text says <code>{{ link.text }}</code> but it goes to <code>{{ link.url }}</code></p>
+    {% endfor %}
+    {% for a in email.attachments %}
+    <p>{{ a.name }}, {{ a.size }} bytes<br>SHA-256 <code>{{ a.sha256 }}</code></p>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="row">
+  <h2>Threat intel</h2>
+  <div class="scroll"><table>
+    <tr><th>Result</th><th>Indicator</th><th>Detail</th><th>Source</th></tr>
+    {% for e in r.enrichment %}
+    <tr><td>{{ e.verdict | capitalize }}</td><td><code>{{ e.indicator.value }}</code></td><td>{{ e.detail }}</td><td>{% if e.source == "mock" %}Made-up test data{% else %}{{ e.source }}{% endif %}</td></tr>
+    {% endfor %}
+  </table></div>
+</section>
+
+<section class="row">
+  <h2>Block list drafts</h2>
+  <div>
+    {% for s in r.suggestions %}
+    <div class="draft">
+      <h3>{{ s.entry_type }}: <code>{{ s.value }}</code></h3>
+      <p>{{ s.reason }} Expires: {{ s.expires }}.</p>
+      <p><strong>Check first:</strong> {{ s.caution }}</p>
+      <p class="status">{{ s.status | capitalize }}</p>
+    </div>
+    {% endfor %}
+    {% for note in r.notes %}<p>{{ note }}</p>{% endfor %}
+  </div>
+</section>
+
+<section class="row">
+  <h2>Defender KQL</h2>
+  <div>
+    <p class="hint">PhishDat never runs these. The test version has fake rows for Azure Data Explorer.</p>
+    {% for q in r.queries %}
+    <details><summary>{{ q.title }}</summary>
+      <pre class="copy">{{ q.kql }}</pre>
+      <details><summary>Test version ({{ q.expected_test_rows }} rows expected)</summary><pre class="copy">{{ q.test_kql }}</pre></details>
+    </details>
+    {% endfor %}
+  </div>
+</section>

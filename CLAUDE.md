@@ -6,7 +6,7 @@ SAFETY RULES (these override everything else)
 3. Sample domains and email addresses use only .example, .test or .invalid. Sample IPs use only 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24.
 4. Use fictional companies and people. No real brands.
 5. Sample attachments contain only harmless plain text, whatever their file name. No macros, scripts, executables, archives or EICAR string.
-6. The tool never opens, resolves or requests a URL found in an email. It never runs, renders or unpacks an attachment. It hashes attachment bytes in memory and does not write them to disk.
+6. The tool never opens, resolves or requests a URL found in an email. It never runs, renders or unpacks an attachment. It hashes attachment bytes in memory and does not write them to disk. Exception: an attached email may be read as text, in memory only. Its own attachments are only hashed, and its links are never opened.
 7. Tests run fully offline with mock responses. Block network access in the test suse so any attempt fails the test.
 8. Threat intel uses local mock responses by default. Real lookups require an explicit --live flag.
 9. Live threat intel is lookup only. Never submit or upload a URL, file or email to any service.

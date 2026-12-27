@@ -44,6 +44,8 @@ main { max-width: 72rem; padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 3r
 /* Verdict */
 .verdict { border-left: .6rem solid var(--verdict); padding-left: 1.5rem; margin-bottom: 3rem; }
 .verdict h1 { color: var(--verdict); }
+.part { border-top: 2px solid var(--verdict); padding-top: 1.5rem; margin: 3.5rem 0 2rem; }
+.part h2 { color: var(--verdict); }
 .phishing { --verdict: #a01350; }
 .suspicious { --verdict: #7d5200; }
 .benign { --verdict: #17664c; }

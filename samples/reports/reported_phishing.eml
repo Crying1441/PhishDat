@@ -1,0 +1,45 @@
+Return-Path: <priya.lunden@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [198.51.100.246]) by mx.brindlecove.example with ESMTPS id 1aa501a8c3f5; Mon,
+ 02 Mar 2026 20:13:00 +0000
+From: "Priya Lunden" <priya.lunden@brindlecove.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Reported message
+Date: Mon, 02 Mar 2026 20:13:00 +0000
+Message-ID: <f41fcb28e1eca229@brindlecove.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_phishing_0"
+
+--=_phishing_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+This message was reported as phishing. The original is attached.
+
+--=_phishing_0
+Content-Type: message/rfc822
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+Content-Disposition: attachment
+
+Return-Path: <alerts@tallowmere-locked.example>
+Received: from mail.tallowmere-locked.example (mail.tallowmere-locked.example
+ [198.51.100.246]) by mx.brindlecove.example with ESMTPS id 1aa501a8c3f5; Mon,
+ 02 Mar 2026 20:13:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=tallowmere-locked.example; dkim=none
+ header.d=tallowmere-locked.example; dmarc=fail
+ header.from=tallowmere-locked.example
+From: "Tallowmere Bank" <alerts@tallowmere-locked.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Your account is locked
+Date: Mon, 02 Mar 2026 20:13:00 +0000
+Message-ID: <f41fcb28e1eca229@tallowmere-locked.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Enter your PIN and card number within one hour:
+https://tallowmere-locked.example/verify
+
+--=_phishing_0--

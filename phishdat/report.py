@@ -47,21 +47,32 @@ def verdict_lines(verdict):
 
 def ticket_note(result):
     """Draft a note for the ticket. An analyst must check and approve it."""
-    email = result.email
-    lines = ["PHISHING REPORT TRIAGE - DRAFT, PENDING ANALYST APPROVAL",
-             f"Subject: {display(email.subject)}",
-             f"From: {display(f'{email.from_name} <{email.from_address}>')}",
-             f"To: {display(', '.join(email.to))}",
-             f"Message-ID: {display(email.message_id)}",
-             *verdict_lines(result.verdict),
-             "Suggested blocks (pending analyst approval):"]
-    lines += [f"  - {s.entry_type}: {display(s.value)}" for s in result.suggestions] or ["  - none"]
-    if result.verdict.final_verdict != "benign":
+    lines = ["PHISHING REPORT TRIAGE - DRAFT, PENDING ANALYST APPROVAL", *overall_lines(result)]
+    for title, part in result.parts():
+        email = part.email
+        lines += [*([f"--- {title} ---"] if title else []),
+                  f"Subject: {display(email.subject)}",
+                  f"From: {display(f'{email.from_name} <{email.from_address}>')}",
+                  f"To: {display(', '.join(email.to))}",
+                  f"Message-ID: {display(email.message_id)}",
+                  *verdict_lines(part.verdict),
+                  "Suggested blocks (pending analyst approval):"]
+        lines += [f"  - {s.entry_type}: {display(s.value)}" for s in part.suggestions] or ["  - none"]
+    if result.overall_verdict != "benign":
         lines += ["Suggested next steps:",
                   "  - Run the KQL to find other recipients and anyone who clicked.",
                   "  - If someone entered a password, follow the account compromise process."]
     lines.append("No action has been taken by PhishDat.")
     return "\n".join(lines)
+
+
+def overall_lines(result):
+    """Sum up a file that holds more than one email. Empty for a single email."""
+    if not result.attached and not result.problems:
+        return []
+    lines = [f"OVERALL VERDICT: {result.overall_verdict.upper()} (the worst verdict in this file)"]
+    lines += [f"  - {title or 'This email'}: {part.verdict.final_verdict}" for title, part in result.parts()]
+    return lines + [f"  - Not judged: {problem}" for problem in result.problems]
 
 
 def suggest_blocks(email, enrichment):
@@ -101,8 +112,8 @@ def suggest_blocks(email, enrichment):
     for attachment in email.attachments:
         if not attachment.size:
             notes.append("No file entry for an empty attachment: its hash matches every empty file.")
-        elif attachment.content_type == "message/rfc822":
-            notes.append("No file entry for an attached email. Triage that email on its own.")
+        elif attachment.content_type == "message/rfc822" or attachment.name.lower().endswith(".eml"):
+            notes.append("No file entry for an attached email: it is judged separately.")
         else:
             suggestions.append(BlockSuggestion(
                 entry_type="File", value=attachment.sha256, expires=DEFAULT_EXPIRY,
@@ -125,10 +136,19 @@ def suggest_blocks(email, enrichment):
 def _suggest_sender(email, is_own, reason, suggestions, notes):
     if not email.from_domain:
         notes.append("No sender entry: the email has no valid From address.")
+    elif is_own(email.from_domain) and any(
+            a.content_type == "message/rfc822" for a in email.attachments):
+        # Mail inside a company often has no DMARC result, so don't call it forged.
+        notes.append("No sender entry: this may be a colleague's report. If it isn't, check that account.")
     elif email.auth.dmarc == "pass":
         if is_own(email.from_domain):
             notes.append("No sender entry: the email really came from the recipient's own domain. "
                          "Check that account for compromise.")
+            return
+        if email.is_attached:
+            # Someone could attach a made-up email to get a real company blocked.
+            notes.append(f"No sender entry: {email.from_address} is shown as passing DMARC, but an attached "
+                         "email's headers can be edited. Confirm it in Defender before blocking it.")
             return
         suggestions.append(BlockSuggestion(
             entry_type="Email address", value=email.from_address, expires=DEFAULT_EXPIRY,
@@ -144,7 +164,9 @@ def _suggest_sender(email, is_own, reason, suggestions, notes):
             expires="never (Microsoft's fixed setting)",
             reason=reason(f"The sender was not verified (DMARC: {email.auth.dmarc})",
                           email.from_domain),
-            caution="Check that no legitimate service sends for this domain from this network."))
+            caution="Check that no legitimate service sends for this domain from this network."
+                    + (" An attached email's headers can be edited, so confirm them in Defender first."
+                       if email.is_attached else "")))
     else:
         notes.append("No sender entry: the sender was not verified and may be forged, and the "
                      "email shows no IPv4 address to pair with it.")
