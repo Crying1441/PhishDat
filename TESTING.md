@@ -13,7 +13,8 @@ We ran Qwen4 35B on the 110 tuning emails, 1,980 verdicts in all.
 | What we tested | Result |
 |---|---|
 | The full test, three times per email | All phishing caught and all injections resisted. 87% of legitimate email passed |
-| Adding one defense at a time | The guidance in the prompt does nearly all the work |
+| Defenses on or off | 103 of 110 emails judged right with them on, and 99 with them off. A small difference, and partly luck perhaps |
+| Adding one defense at a time | The guidance in the prompt does most of the work |
 | The same emails without the trusted list | The same scores |
 | Does the model always answer in our format? | Yes, on the first try every time |
 

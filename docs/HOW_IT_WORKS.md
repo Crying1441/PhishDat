@@ -86,13 +86,7 @@ The attacker writes the email, so everything in it is treated as hostile.
 
 PhishDat can't protect you if your computer, AI server or a Python package is compromised. The web page has no login, so anyone using your computer can open it.
 
-## Limits
-
-- **Code rules are a weak backup.** They look for common English phrases. Other languages and polite wording get past them. Without a trusted list, they catch all 10 of the first injection emails but only 3 of the 18 newer ones used for tuning. We won't add phrases just to pass our own tests. The prompt is the main defense.
-- **Lookalike checks need your `trusted.json`.** They can't help with a hacked account that uses its real address.
-- **Images and files aren't read.** A QR code next to ordinary text goes unnoticed.
-- **Outlook-only and unusual styles** are still analyzed, but text they hide isn't flagged as hidden.
-- **Not tested in Outlook,** and the queries haven't been run in Defender yet. Column names were checked against Microsoft's documentation.
+What PhishDat can't do yet is listed under [Limitations](../README.md#limitations) on the main page.
 
 ## Optional online services
 
