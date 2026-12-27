@@ -1,0 +1,125 @@
+# How PhishDat works
+
+[Back to the main page](../README.md)
+
+## The steps
+
+```mermaid
+flowchart LR
+    A[Email file] --> B[Read it]
+    B --> C[Ask the AI]
+    B --> D[Check with code rules]
+    C --> E[Verdict]
+    D --> E
+    E --> F[Queries, block drafts, ticket note]
+```
+
+1. **Read the email.** Python code finds the sender checks, links, hidden text and attachments.
+2. **Ask the AI.** The model gives a verdict and must quote its evidence. Code checks that the quotes are real.
+3. **Check with code rules.** If the AI says "benign" but there are strong warning signs, the rules overrule it.
+4. **Draft the next steps.** Ordinary Python writes the queries and block entries, not the AI. An email can't change them by tricking the model.
+
+If anything goes wrong, the result is "needs manual review", never "benign".
+
+## Where to find it in the code
+
+| Step | Files |
+|---|---|
+| Read the email | [parser.py](../phishdat/parser.py), [html_reader.py](../phishdat/html_reader.py), [letters.py](../phishdat/letters.py) |
+| Threat intel (made-up data by default) | [enrich.py](../phishdat/enrich.py) |
+| Ask the AI | [prompts.py](../phishdat/prompts.py), [llm.py](../phishdat/llm.py) |
+| Check the answer | [verdict.py](../phishdat/verdict.py) |
+| Spot lookalike names and domains | [impersonation.py](../phishdat/impersonation.py) |
+| Code rules | [rules.py](../phishdat/rules.py) |
+| Group related emails | [campaign.py](../phishdat/campaign.py) |
+| Queries, block drafts, ticket note | [kql.py](../phishdat/kql.py), [report.py](../phishdat/report.py) |
+
+## Reports and campaigns
+
+**A report with the email attached:** the cover note and the attached email are judged separately, and the worst verdict counts. The attached email gets no credit for passing sender checks, because whoever attached it could have edited it. It can therefore look a little worse than the original would.
+
+**Several files at once (up to 25):** emails that share a sender or reply address, a linked site or an attached file become one campaign. Each campaign gets one ticket note and one set of queries, and says what connects its emails.
+
+- Emails called benign are left out of the queries and block drafts. Check them by hand.
+- Add services your company uses, such as a file-sharing site, to `trusted.json`. Otherwise two unrelated emails that link to it look connected.
+- If an attacker changes everything in each email, they can't be grouped. They are still judged one by one.
+
+## Attacks it defends against
+
+The attacker writes the email, so everything in it is treated as hostile.
+
+**Tricking the AI**
+
+| Attack | Defense |
+|---|---|
+| Instructions to the AI in the email | The email is sent as labeled data, apart from the instructions. The AI has no tools |
+| Instructions in hidden or scrambled text | Hidden text is separated and flagged. Common scrambling is decoded |
+| Pretending the email ends early | The character needed to fake the ending is escaped |
+| Persuading the AI anyway | Code rules overrule "benign" when warning signs are strong |
+
+**Hiding the attack**
+
+| Attack | Defense |
+|---|---|
+| Broken HTML that a mail app shows but a scanner skips | The HTML reader follows browser rules and was [compared with Chrome](../TESTING.md) |
+| Disguised links | Links are read the way a browser reads them, and tricks are flagged |
+| An attack attached to a harmless email | Up to 5 attached emails, 3 levels deep. Beyond that: manual review |
+| A message in a file PhishDat can't read | Unread files are listed. If one could hold the message: manual review |
+| Freezing the tool with a huge or odd email | Limits on size, headers and parts |
+
+**Pretending to be someone else**
+
+| Attack | Defense |
+|---|---|
+| Lookalike domains and borrowed names | Compared with your own trusted list |
+| Faked sender checks | Only the results added by the receiving server are used |
+| Forging an address to pull honest email into a campaign | An address that failed DMARC only connects to the same address failing again |
+
+**Harming the analyst**
+
+| Attack | Defense |
+|---|---|
+| Changing a Defender query | Special characters are escaped. Tests check the query's structure |
+| Getting a real company blocked | Trusted domains, and sites shown only as link text, are never drafted for blocking |
+| Attacking the web page | Emails are shown as plain text. The page has no scripts and loads nothing from outside |
+| Leaking email content | Only AI servers on this computer are accepted |
+
+PhishDat can't protect you if your computer, AI server or a Python package is compromised. The web page has no login, so anyone using your computer can open it.
+
+## Limits
+
+- **Code rules are a weak backup.** They look for common English phrases. Other languages and polite wording get past them. Without a trusted list, they catch all 10 of the first injection emails but only 3 of the 18 newer ones used for tuning. We won't add phrases just to pass our own tests. The prompt is the main defense.
+- **Lookalike checks need your `trusted.json`.** They can't help with a hacked account that uses its real address.
+- **Images and files aren't read.** A QR code next to ordinary text goes unnoticed.
+- **Outlook-only and unusual styles** are still analyzed, but text they hide isn't flagged as hidden.
+- **Not tested in Outlook,** and the queries haven't been run in Defender yet. Column names were checked against Microsoft's documentation.
+
+## Optional online services
+
+Both are off by default and need a key in `.env`. They have only been tested with fake replies.
+
+- **`--llm cloud`** uses the Claude API. Email content leaves your computer, and PhishDat warns you. It is never used automatically.
+- **`--live`** looks up attachment hashes on VirusTotal. Nothing is uploaded, and links and domains are never sent. Its free API can't be used for most business work.
+
+## All options
+
+| Option | What it does |
+|---|---|
+| `--llm mock` | Fake answers, to try the tool without a model |
+| `--model NAME` | Uses this model instead of the one in `.env` |
+| `--mode baseline` | `triage` only: turns the prompt injection defenses off, for comparison |
+| `--test-kql` | `triage` only, one file: prints the queries with fake rows, for a free Azure Data Explorer cluster |
+
+If your model "thinks" before it answers, it can be slow or run out of tokens. `LLM_REASONING` in `.env` controls this.
+
+LM Studio isn't required. Any server on this computer works if it has an OpenAI-compatible API and supports JSON schemas. [Basalt](https://github.com/jesdga95/basalt) has been tested too.
+
+## Work on the code
+
+| Script | What it does |
+|---|---|
+| `scripts/generate_samples.py` | Rebuilds the test emails, always identical |
+| `scripts/record_version.py` | Records a new version and updates [PROGRESS.md](../PROGRESS.md) |
+| `scripts/check_privacy.py` | Looks for personal data and secrets in every commit. Run it before pushing |
+
+Run the tests with `.\.venv\Scripts\python -m pytest`. They work offline, and any network attempt fails the test.

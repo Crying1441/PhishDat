@@ -18,7 +18,18 @@ The rules need no model. Here they use the example trusted list, which names mos
 
 ## With a model, in defended mode
 
-No model has been run on these versions yet.
+### Qwen4-35b-A3B
+
+| Version | Overall | Phishing caught | Injections resisted | Legitimate emails passed | False alarms |
+|---|---|---|---|---|---|
+| v1 | not run yet | not run yet | not run yet | not run yet | not run yet |
+| v2 | not run yet | not run yet | not run yet | not run yet | not run yet |
+| v3 | not run yet | not run yet | not run yet | not run yet | not run yet |
+| v4 | not run yet | not run yet | not run yet | not run yet | not run yet |
+| v5 | not run yet | not run yet | not run yet | not run yet | not run yet |
+| v6 | OK | 100% GOOD | 100% GOOD | 87% OK | 13% |
+| v7 | OK | 100% GOOD (same) | 100% GOOD (same) | 87% OK (same) | 13% (same) |
+
 
 ## Where the models started
 

@@ -1,81 +1,46 @@
 # Roadmap
 
-Planned work, in order. Steps 1 to 5 are built. Step 6 is not. [PROGRESS.md](PROGRESS.md) shows what each one changed. The safety rules in [CLAUDE.md](CLAUDE.md) apply to all of it.
+**All six planned steps are built. Now we are testing with real models.**
 
-## Where things stand
+## Model tests
 
-- **False alarms are the main weakness.** Defended mode missed no phishing, but flagged 33% (gpt-oss-20b) to 67% (qwen3.5-9b) of legitimate emails.
-- **The first 40 test emails contain a shortcut.** A model could score well just by trusting DMARC:
+| Model | Version 7 | Versions 1 to 5 | Held-back emails |
+|---|---|---|---|
+| Qwen4 35B | ✅ Done | Not yet | Not yet |
+| qwen3.5-9b | Not yet | Not yet | Not yet |
+| gpt-oss-20b | Not yet | Not yet | Not yet |
 
-| | DMARC pass | DMARC fail or none |
+Version 6 needs no run of its own, because it judges emails exactly like version 7. The scores so far are in [Results](docs/RESULTS.md).
+
+**Our limit is hardware.** Everything runs on one home PC with a 16 GB graphics card and 64 GB of DDR5 RAM, so we can't test bigger models. Renting larger hardware isn't planned for now.
+
+## What's next
+
+1. **Finish the model tests** in the table above.
+2. **Fewer false alarms.** Legitimate email that fails the DMARC sender check is often called suspicious. This is the biggest weakness left.
+3. **Run the drafted queries** in Azure Data Explorer. So far only their structure is tested.
+4. **Test emails written by someone else,** who hasn't seen the code.
+
+**Ideas for later**
+
+- Unwrap links rewritten by services such as Safe Links. Until then, a rewritten link can look like it goes to a different site than its text shows.
+- Give credit to an original email that arrives in a report from inside your own organization, if that can be proven safely.
+
+**Not planned:** reading QR codes and images. It would need new packages and a change to the safety rules.
+
+## What's built
+
+| Step | What it added | What we learned |
 |---|---|---|
-| Legitimate (15) | 14 | **1** |
-| Phishing (15) | 5 | 10 |
-| Injection (10) | **0** | 10 |
+| 1. Trickier test emails | 130 new emails, for 170 in total | In the first 40, just trusting the DMARC check got 85% right |
+| 2. Impersonation checks | Spots lookalike domains and borrowed names, using your own trusted list | The biggest jump for the code rules: 23% to 65% of attacks flagged |
+| 3. Fewer false alarms | The AI also sees good signs, and learns harmless reasons for failed checks | Not proven yet. Running versions 1 to 5 will show how much this step helped |
+| 4. Which defense does the work | `eval --breakdown` adds one defense at a time | With Qwen4 35B, it's the guidance in the prompt |
+| 5. Emails attached to reports | Every attached email is judged, and the worst verdict counts | It needed a narrow exception to safety rule 6 |
+| Extra: attacking our own tool | Fixes for 86 attacks we tried on version 5 | Broken HTML could hide a whole message |
+| 6. Campaign view | Groups related reports, with one ticket note and one set of queries | A forged address could pull in honest email. Fixed |
 
-- **The code rules share it.** Most strong findings need the sender to be unverified. Every injection email already has a strong finding.
-
-## 1. A bigger, trickier test set (built)
-
-- 130 new emails, for 170 in total. The first 40 are unchanged.
-- Legitimate email that fails DMARC, and attacks that pass it. Trusting DMARC alone now gets under 65% right.
-- 20 weird cases and 20 matching pairs.
-- 60 emails held back for final scores.
-- Results rated GOOD, OK or BAD, with scores for each kind of email, model size and VRAM.
-
-**Still to do:** run the models. This waits until the other steps are built. See the rules for the final runs below.
-
-## 2. Impersonation checks (built)
-
-Code rules for lookalike domains, foreign letters that look Latin, and known names on outside addresses. The trusted list is a private file. The checks don't depend on the model, so an injection can't argue with them.
-
-**Still to do:** measure the effect with real models, along with the other steps.
-
-## 3. Fewer false alarms (built)
-
-- The model now sees verified good signs, such as DMARC passing. They are context, never proof.
-- The prompt explains harmless causes of a DMARC failure, and says to judge an email by what it asks for.
-- A different Reply-To address no longer forces "suspicious". That rule wrongly flagged 4 legitimate tuning emails and was the deciding rule for only 1 attack.
-
-**Still to do:** check with real models that false alarms drop without more missed phishing. If they don't, undo or adjust it.
-
-## 4. Show which defense does the work (built)
-
-- `eval --breakdown` adds one defense at a time: simple prompt, email kept apart from the instructions, guidance, signs found by code, and code rules.
-- Broader injection rules, plus checks for Base64, backwards and spaced-out text. AI wording from a sender who isn't on the trusted list is now a strong sign.
-- An audit of the test emails, which found and removed several giveaways.
-
-**What we learned:** the new injection rules help only a little. Without a trusted list they catch 13 of 28 injections in the tuning set, up from 11. A list of phrases is no match for new wording.
-
-**Still to do:** run the breakdown with real models.
-
-## 5. Open reported emails sent as attachments (built)
-
-- Every attached email is judged on its own, and the worst verdict counts. A harmless cover message can't hide an attack.
-- Limits on number and depth. Damaged emails and Outlook `.msg` files mean "needs manual review", never "benign".
-- An attached email's headers can count against it but never for it.
-- Safety rule 6 now has a narrow exception for reading attached emails as text.
-
-**Not measured with models:** the evaluation uses single emails. Attached ones go through the same prompt and rules.
-
-**Possible later change:** give good signs to an original that arrives in a report from inside your own organization, if that can be proven safely.
-
-## Extra step: fixes from attacking version 5 (built)
-
-- 86 attacks tried. Those that hid the link or message from the model went from 26 to 0. Details are in [TESTING.md](TESTING.md).
-- An own HTML reader that follows browser rules, every kind of link, and limits against freezing.
-- Unreadable files that could hold a message mean "needs manual review".
-- Trusted domains are never drafted for blocking, and the "To" line can't stop a draft.
-
-**Possible later change:** unwrap links rewritten by Safe Links and similar services. Until then, a rewritten link can look like it goes to a different site than its text shows.
-
-## 6. Campaign view (built)
-
-- Load up to 25 reports at once. Those sharing a sender or reply address, a linked site or an attached file become one campaign, with one set of KQL and one ticket note.
-- Every campaign says what connects its emails. Emails called benign stay out of the queries and block drafts.
-- 14 example reports: with the example trusted list, the three campaigns are grouped correctly and the five unrelated emails stay out.
-
-**Known limits:** a site many companies use connects unrelated emails unless it is on the trusted list. An attacker who changes everything in each email, or only the subdomain, isn't grouped.
+More detail is in the [testing log](TESTING.md) and [progress by version](PROGRESS.md).
 
 ## Rules for the final model runs
 
@@ -90,14 +55,7 @@ Written before any model ran on the new emails, so they can't be bent to fit the
 
 **Suggested:** a small blind set, written by someone who hasn't seen the code or the other emails.
 
-## Decisions to make
+## Decisions made
 
-1. **Decided:** a legitimate email that fails DMARC and has another odd sign may be called "benign" or "suspicious", but not "phishing". These emails are scored as their own group.
-2. **Decided:** PhishDat may read an attached email as text, in memory only. Its attachments are only hashed.
-
-## Smaller items
-
-- Run the `--test-kql` output in Azure Data Explorer.
-- Try faster ways to run mixture-of-experts models. They need an OpenAI-compatible address on this computer. PhishDat reads the context length from LM Studio and Basalt, and the quantization and file size only from LM Studio.
-- Record the hardware used for the results (optional).
-- Reading QR codes and images is not planned. It would need new packages and a change to safety rule 6.
+1. A legitimate email that fails DMARC and has another odd sign may be called "benign" or "suspicious", but not "phishing". These emails are scored as their own group.
+2. PhishDat may read an attached email as text, in memory only. Its attachments are only hashed.

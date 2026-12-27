@@ -2,9 +2,24 @@
 
 PhishDat is under active development. This page records the custom tests behind each version: what we tried, what broke, and what changed. It includes the failures, because they are the reason most of the checks exist.
 
-The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real models are in the [README](README.md#results).
+The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real models are in [Results](docs/RESULTS.md).
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
+
+## First real model on the newer emails
+
+We ran Qwen4 35B on the 110 tuning emails, 1,980 verdicts in all.
+
+| What we tested | Result |
+|---|---|
+| The full test, three times per email | All phishing caught and all injections resisted. 87% of legitimate email passed |
+| Adding one defense at a time | The guidance in the prompt does nearly all the work |
+| The same emails without the trusted list | The same scores |
+| Does the model always answer in our format? | Yes, on the first try every time |
+
+**What it got wrong:** only legitimate email. Five emails that fail the DMARC sender check and two that look odd were called "suspicious" in at least one run.
+
+**What this showed about our own work:** for this model, the code rules never had to step in. They still matter as a backup, because the 86 attacks below assume a model that is completely fooled.
 
 ## Version 7: grouping reports into campaigns
 
@@ -68,7 +83,7 @@ We generated pieces of deliberately broken HTML, let Chrome's engine read them, 
 | 2 | 40,000 new ones | 1. Fixed |
 | 3 | 40,000 new ones | **0** |
 
-**What still gets past the code rules:** 29 of the 86. Examples are a hacked partner's account, a bank named only in the text, and instructions to the AI in another language or in polite wording. The model does see all of these, and has to catch them itself. That will be measured in the final model runs.
+**What still gets past the code rules:** 29 of the 86. Examples are a hacked partner's account, a bank named only in the text, and instructions to the AI in another language or in polite wording. The model does see all of these, and has to catch them itself.
 
 **Not tested:** Outlook. It can show broken HTML differently than Chrome does.
 
@@ -92,7 +107,7 @@ The tests are in [test_attached.py](tests/test_attached.py), and the example rep
 
 - **A bias audit.** In the newer emails, a hyphen in the sender's domain gave away 87% of the answers, because only attackers had one. We fixed that and similar shortcuts before any model saw the emails.
 - **A permanent check.** A test fails if one surface feature, such as a link or a DMARC result, guesses more than 70% right.
-- **Which defense does the work?** The evaluation can now score each defense separately. It hasn't been run with a model yet.
+- **Which defense does the work?** The evaluation can now score each defense separately.
 
 ## Versions 1 to 3: the basics
 
@@ -104,7 +119,7 @@ The tests are in [test_attached.py](tests/test_attached.py), and the example rep
 
 ## Still to do
 
-- Run the models on the new emails, with every version compared on the same set.
+- Run the other models, and compare every version on the same emails.
 - Run the queries in Azure Data Explorer.
 - Test with emails written by someone who hasn't seen the code.
 

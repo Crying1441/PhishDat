@@ -30,6 +30,12 @@ def test_changes_are_shown_against_the_version_before():
     assert "| v3 | not run yet |" in text and "WARNING" not in text
 
 
+def test_versions_with_the_same_detection_share_a_run():
+    text = progress.report([*VERSIONS, version("4", "ccc")], [run("ccc", 3, 4)])
+    assert "| v3 | OK | 100% GOOD | n/a | 75% OK | 25% |" in text
+    assert "| v4 | OK | 100% GOOD (same) | n/a | 75% OK (same) | 25% (same) |" in text
+
+
 def test_only_matching_real_runs_count():
     runs = [run("zzz", 4, 4), run("aaa", 4, 4, is_mock=True),
             run("aaa", 4, 4, settings={"trusted_list": "none"})]

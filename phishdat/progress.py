@@ -2,6 +2,7 @@
 
 results/versions.json lists every version. Each saved model run is matched to a
 version by its fingerprint, which covers the detection code and the test emails.
+Versions with the same fingerprint judge emails identically, so they share a run.
 """
 
 import json
@@ -54,12 +55,11 @@ def report(versions, results):
     """Build the whole progress page in Markdown."""
     if not versions:
         return "No versions are recorded yet."
-    by_fingerprint = {v["fingerprint"]: v["version"] for v in versions}
     models = {}
     for run in sorted(results, key=lambda r: r.date):  # a later run replaces an earlier one
-        version = by_fingerprint.get(run.fingerprint)
-        if version and not run.is_mock and run.settings.get("trusted_list") != "none":
-            models.setdefault(run.model, {})[version] = run
+        same = [v["version"] for v in versions if v["fingerprint"] == run.fingerprint]
+        if same and not run.is_mock and run.settings.get("trusted_list") != "none":
+            models.setdefault(run.model, {}).update(dict.fromkeys(same, run))
 
     lines = ["# Progress by version", "",
              "Numbers in brackets show the change from the version before, in percentage points.", "",

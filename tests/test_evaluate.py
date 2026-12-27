@@ -1,10 +1,11 @@
 import sys
+from datetime import datetime
 
 import pytest
 from test_samples import LABELS
 
 from phishdat import evaluate
-from phishdat.__main__ import ask, choose_model, main
+from phishdat.__main__ import ProgressBar, ask, choose_model, main
 from phishdat.config import SetupError
 from phishdat.evaluate import (KEY_SCORES, RATINGS, EvalRun, Record, compare, load, overall,
                                percent, rate, run_evaluation, save, score, summary)
@@ -183,6 +184,44 @@ def test_vram_is_what_the_model_added(monkeypatch):
     assert run_evaluation(MockClient(), **quiet).vram_gb == 0  # not measured, so don't guess
     monkeypatch.setattr(evaluate, "gpu_memory_used", lambda: 0)
     assert run_evaluation(MockClient(), idle_vram=2.0, **quiet).vram_gb == 0
+
+
+def test_progress_line():
+    noon = datetime(2026, 1, 1, 12, 0)
+    line = evaluate.progress_line(200, "run 1/1, defended", [90.0] + [6.0] * 99, noon)  # a slow first email
+    assert line == "[########--------]  50%  100/200  10 min left, done 12:10  run 1/1, defended"
+    assert len(line) < 80  # fits in a normal window
+    assert evaluate.progress_line(200, "x", [6.0] * 4).endswith("4/200  estimating time  x")
+    assert evaluate.progress_line(200, "x", [6.0] * 199, noon).startswith("[###############-]  99%")
+    assert evaluate.progress_line(200, "x", [6.0] * 200) == "[################] 100%  200/200  finished  x"
+
+
+@pytest.mark.parametrize("seconds, text", [(20, "under 1 min"), (90, "2 min"), (3540, "59 min"), (3590, "1 h 0 min"), (5400, "1 h 30 min")])
+def test_duration(seconds, text):
+    assert evaluate.duration(seconds) == text
+
+
+def test_progress_counts_every_email():
+    lines = []
+    run_evaluation(MockClient(), runs=2, progress=lines.append)
+    assert len(lines) == 2 * 2 * 110 and "run 1/2, baseline" in lines[0] and "finished" in lines[-1]
+
+
+def test_progress_bar_stays_on_one_line_in_a_terminal(monkeypatch, capsys):
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: True, raising=False)
+    monkeypatch.setenv("COLUMNS", "40")
+    bar = ProgressBar()
+    bar("a" * 90)
+    bar("short")
+    assert capsys.readouterr().out == "\r" + "a" * 39 + "\r" + "short".ljust(39)
+
+
+def test_progress_in_a_log_is_not_a_flood(monkeypatch, capsys):
+    monkeypatch.setattr("phishdat.__main__.time.monotonic", iter([100, 100, 110, 130, 130]).__next__)
+    bar = ProgressBar()
+    for text in ("first", "too soon", "after 30 seconds"):
+        bar(text)
+    assert capsys.readouterr().out == "first\nafter 30 seconds\n"
 
 
 def test_system_ram_is_measured_the_same_way(monkeypatch):

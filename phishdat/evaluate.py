@@ -21,7 +21,7 @@ import statistics
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -107,13 +107,14 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
     emails = {path.name: parse_file(path) for path in paths}
     trusted = load_trusted(TRUSTED) if use_trusted else None
     results, vram, ram = [], [], []
+    total = runs * len(modes) * len(emails)
     for run in range(1, runs + 1):
         for mode in modes:
-            progress(f"Run {run} of {runs}, {mode}: {len(emails)} emails")
             for name, email in emails.items():
                 start = time.perf_counter()
                 verdict = get_verdict(email, [], client, mode, sample_note=True, trusted=trusted)
                 results.append((name, mode, run, verdict, time.perf_counter() - start))
+                progress(progress_line(total, f"run {run}/{runs}, {mode}", [r[-1] for r in results]))
             vram.append(gpu_memory_used())
             ram.append(system_memory_used())
 
@@ -137,6 +138,31 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
                    parameters=getattr(client, "parameters", "") or parameters,
                    size_gb=getattr(client, "size_gb", 0) or size_gb,
                    vram_gb=memory_added(vram, idle_vram), ram_gb=memory_added(ram, idle_ram))
+
+
+def progress_line(total, step, seconds, now=None):
+    """Show how far a run is. seconds is how long each email took so far.
+
+    The estimate uses the last 50 emails, so a slow start, such as loading the model, is soon forgotten.
+    The step comes last, because a narrow window cuts off the end.
+    """
+    done = len(seconds)
+    left = statistics.mean(seconds[-50:]) * (total - done)
+    finish = (now or datetime.now()) + timedelta(seconds=left)
+    when = f"{duration(left)} left, done {finish:%H:%M}"
+    if done == total:
+        when = "finished"
+    elif done < 5:
+        when = "estimating time"
+    bar = ("#" * (16 * done // total)).ljust(16, "-")
+    return f"[{bar}] {100 * done // total:3}%  {done}/{total}  {when}  {step}"
+
+
+def duration(seconds):
+    minutes = round(seconds / 60)
+    if not minutes:
+        return "under 1 min"
+    return f"{minutes // 60} h {minutes % 60} min" if minutes >= 60 else f"{minutes} min"
 
 
 def memory_added(samples, idle):

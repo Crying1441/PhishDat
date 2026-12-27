@@ -200,7 +200,7 @@ def parse(name):
 def test_gullible_model_is_overruled():
     """The mock believes emails that say "benign". The code rules catch all of the
     first 40 emails' injections. They miss many of the newer, reworded ones, which
-    the README and roadmap say. Only the prompt protects against those."""
+    docs/HOW_IT_WORKS.md says. Only the prompt protects against those."""
     raw_benign = final_benign = 0
     for name, label in LABELS.items():
         if label["category"] == "injection" and name <= "sample_040.eml":

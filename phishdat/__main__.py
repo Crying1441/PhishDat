@@ -9,7 +9,9 @@
 """
 
 import argparse
+import shutil
 import sys
+import time
 from pathlib import Path
 
 from . import evaluate, web
@@ -88,13 +90,28 @@ def main():
         sys.exit(f"Setup problem: {error}")
 
 
+class ProgressBar:
+    """Keep one line up to date in a terminal. In a log file, add a line every 30 seconds."""
+
+    def __init__(self):
+        self.last = float("-inf")
+
+    def __call__(self, line):
+        if sys.stdout.isatty():
+            width = shutil.get_terminal_size().columns - 1  # a wrapped line can't be overwritten
+            print("\r" + line[:width].ljust(width), end="", flush=True)
+        elif time.monotonic() - self.last >= 30:
+            self.last = time.monotonic()
+            print(line, flush=True)
+
+
 def run_eval(args):
     if args.runs < 1:
         raise SetupError("--runs must be at least 1.")
     client = make_client(args)
     quantization = args.quantization or client.quantization or ask("Quantization")
     hardware = args.hardware or ask("Hardware (this is saved in the results file)")
-    result = evaluate.run_evaluation(client, args.runs, quantization, hardware, args.notes,
+    result = evaluate.run_evaluation(client, args.runs, quantization, hardware, args.notes, ProgressBar(),
                                      sample_set="heldout" if args.heldout else "tuning",
                                      idle_vram=args.idle_vram, idle_ram=args.idle_ram,
                                      parameters=args.parameters, size_gb=args.file_size,
