@@ -61,7 +61,7 @@ An attached email never gets credit for passing checks such as DMARC, because wh
 Give PhishDat up to 25 files, as a folder or in the web page's file picker. Emails that share a sender or reply address, a linked site or an attached file become one campaign, with one ticket note and one set of queries and block drafts. Each campaign says what connects its emails.
 
 - **Emails called benign are kept out of the queries and block drafts**, even if they share something with an attack. The note asks you to check them by hand.
-- **List shared services in `trusted.json`**, such as the file-sharing site your company uses. Otherwise a fake and a real document on that site look connected.
+- **List shared services in `trusted.json`**, such as the file-sharing site your company uses. Otherwise a fake and a real document on that site look connected. `samples/campaign` shows this: it gives three campaigns with the example trusted list, and four without one.
 - **An attacker who changes the sender, site and file in every email can't be grouped this way.** The same goes for a different subdomain in each email. They are still judged one by one.
 
 | Option | What it does |

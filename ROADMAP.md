@@ -73,7 +73,7 @@ Code rules for lookalike domains, foreign letters that look Latin, and known nam
 
 - Load up to 25 reports at once. Those sharing a sender or reply address, a linked site or an attached file become one campaign, with one set of KQL and one ticket note.
 - Every campaign says what connects its emails. Emails called benign stay out of the queries and block drafts.
-- 14 example reports: the three campaigns are grouped correctly, and the five unrelated emails stay out.
+- 14 example reports: with the example trusted list, the three campaigns are grouped correctly and the five unrelated emails stay out.
 
 **Known limits:** a site many companies use connects unrelated emails unless it is on the trusted list. An attacker who changes everything in each email, or only the subdomain, isn't grouped.
 
