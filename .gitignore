@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# Your real contacts
+trusted.json
+
 # Python
 .venv/
 __pycache__/

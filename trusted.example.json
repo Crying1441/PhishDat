@@ -1,0 +1,31 @@
+{
+  "domains": [
+    "brindlecove.example",
+    "tallowmere.example",
+    "ostrel.example",
+    "dashmoor.test",
+    "quillshare.invalid",
+    "signwick.invalid",
+    "wrenfolk.example",
+    "mailgrove.test",
+    "freightforum.example",
+    "larkway.test",
+    "cobblemarsh.example",
+    "harbourlight.test",
+    "fennimoor.example",
+    "cinderquay.test",
+    "eastmarrow.invalid",
+    "thistlewick.example",
+    "garrowmere.test",
+    "oakhollow.test"
+  ],
+  "people": [
+    "Mara Ellwood",
+    "Tobin Castle",
+    "Priya Lunden",
+    "Oskar Fenwright",
+    "Dalia Merrow",
+    "Hollis Venn",
+    "Corin Hathersage"
+  ]
+}

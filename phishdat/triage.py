@@ -10,14 +10,14 @@ from .report import suggest_blocks, ticket_note
 from .verdict import get_verdict
 
 
-def triage_file(path, provider, client, mode="defended"):
-    return triage_bytes(Path(path).read_bytes(), provider, client, mode)
+def triage_file(path, provider, client, mode="defended", trusted=None):
+    return triage_bytes(Path(path).read_bytes(), provider, client, mode, trusted)
 
 
-def triage_bytes(data, provider, client, mode="defended"):
+def triage_bytes(data, provider, client, mode="defended", trusted=None):
     email = parse_bytes(data)
     enrichment = enrich(email, provider)
-    verdict = get_verdict(email, enrichment, client, mode)
+    verdict = get_verdict(email, enrichment, client, mode, trusted=trusted)
     queries, query_notes = build_queries(email)
     if verdict.final_verdict == "benign":
         suggestions, block_notes = [], ["No block suggestions: the verdict is benign."]

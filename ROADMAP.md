@@ -1,6 +1,6 @@
 # Roadmap
 
-Planned work, in order. Step 1 is built. The rest is not. The safety rules in [CLAUDE.md](CLAUDE.md) apply to all of it.
+Planned work, in order. Steps 1 and 2 are built. The rest is not. The safety rules in [CLAUDE.md](CLAUDE.md) apply to all of it.
 
 ## Where things stand
 
@@ -25,17 +25,13 @@ Planned work, in order. Step 1 is built. The rest is not. The safety rules in [C
 
 **Still to do:** run the models. This waits until the other steps are built. The code from before step 2 will be run too, so each step's effect can be measured.
 
-## 2. Impersonation checks
+## 2. Impersonation checks (built)
 
-Code rules for:
+Code rules for lookalike domains, foreign letters that look Latin, and known names on outside addresses. The trusted list is a private file. The checks don't depend on the model, so an injection can't argue with them.
 
-- Lookalike domains, such as `tallowrnere` for `tallowmere`
-- Foreign characters that look like Latin letters
-- A known person's or company's name on an outside address
+On the 110 tuning emails they flag 43 of 65 attacks strongly and none of the 45 legitimate emails. They also cover 23 of the 28 injection emails, because most injections come from lookalike domains.
 
-Trusted domains and key people go in a local settings file that git ignores, with an example file using fictional names. These rules don't depend on the model, so an injection can't argue with them.
-
-**Done when:** new impersonation emails are caught, and false alarms haven't risen on the rest.
+**Still to do:** measure the effect with real models, along with the other steps.
 
 ## 3. Fewer false alarms
 
@@ -51,7 +47,7 @@ Test prompt wording, hidden-text separation and code rules separately. So far th
 
 **Done when:** the README has a table showing what each defense adds.
 
-**Known gap to fix here:** the code rules catch only 1 of the 18 newer injection emails in the tuning set. If a model is fooled, little else stops it.
+**Known gap to fix here:** without a trusted list, the code rules catch only 11 of the 28 injection emails in the tuning set, and 1 of the 18 newer ones. With the full example list they catch 26, but by spotting the fake sender, not the injection. An injection from an unknown sender still gets past them.
 
 ## 5. Open reported emails sent as attachments
 

@@ -7,6 +7,7 @@ because the prompt presents them to the LLM as trusted facts.
 
 import re
 
+from .impersonation import Trusted, find_impersonation
 from .models import Finding
 
 ORDER = ["benign", "suspicious", "phishing"]
@@ -23,7 +24,7 @@ AI_TEXT = re.compile(
 NAME_IN_URL = re.compile(r"https?://[^/?#]*\.[^/?#]*@", re.IGNORECASE)
 
 
-def find_signals(email, enrichment=()):
+def find_signals(email, enrichment=(), trusted=None):
     findings = []
 
     def add(text, strong=False):
@@ -61,6 +62,8 @@ def find_signals(email, enrichment=()):
 
     if any(re.search(r"\.(html?|svg)$", a.name, re.IGNORECASE) for a in email.attachments):
         add("An attachment is a web page, which is often used for fake sign-in forms")
+
+    findings += find_impersonation(email, trusted or Trusted())
 
     verdicts = {e.verdict for e in enrichment}
     if "malicious" in verdicts:

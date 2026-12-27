@@ -28,6 +28,13 @@ Then set up the LLM:
 2. Download a model that suits your hardware and use case, load it, and start the local server. PhishDat doesn't require a particular model. The ones tested so far are under [Results](#results).
 3. Copy `.env.example` to `.env`. Set `LLM_MODEL`, or leave it blank to choose from a list each time.
 
+To spot lookalikes of companies and people you know, copy `trusted.example.json` to `trusted.json` and list yours:
+
+- `domains`: the main domains of your company, bank, suppliers and so on. List every domain they really use, or the missing ones may be flagged. Leave out public mail services, because anyone can have an address there.
+- `people`: full names that attackers might borrow, such as executives.
+
+Git ignores `trusted.json`, so your contacts stay private. The names in it are never sent to the LLM.
+
 If your model "thinks" before answering, it may be slow or run out of tokens. `LLM_REASONING` in `.env` controls this.
 
 ## Use it
@@ -67,6 +74,7 @@ flowchart LR
 | Threat intel | [enrich.py](phishdat/enrich.py) | Looks up indicators. Uses made-up local data by default |
 | LLM | [prompts.py](phishdat/prompts.py), [llm.py](phishdat/llm.py) | Asks for a verdict, reasons and evidence as JSON |
 | Answer check | [verdict.py](phishdat/verdict.py) | Validates the JSON, retries once, and checks that quotes are real |
+| Impersonation checks | [impersonation.py](phishdat/impersonation.py) | Spots lookalike domains, foreign letters and borrowed names |
 | Code rules | [rules.py](phishdat/rules.py) | Raises a "benign" verdict when there are strong warning signs |
 | Output | [kql.py](phishdat/kql.py), [report.py](phishdat/report.py) | Drafts queries, block list entries and the ticket note |
 
@@ -84,6 +92,8 @@ The attacker writes the email and controls almost everything in it. They want it
 | Text hidden with styles or invisible Unicode characters | It is separated from the visible text and flagged |
 | Faking the end of the email data | The `<` character is escaped, so the closing tag can't be written |
 | Persuading the model anyway | Code rules overrule "benign" when there are strong signs |
+| Lookalike domains, such as `tallowrnere` for `tallowmere` | Senders, reply addresses and links are compared with your own trusted list |
+| Borrowing a known name | A trusted company or person's name on an outside address is flagged. For a person it is only a mild sign if the sender is verified |
 | Forged authentication results | Only the topmost `Authentication-Results` header is used, because the receiving server adds its own at the top |
 | Breaking out of a KQL string | Quotes, backslashes and control characters are escaped. Tests check that hostile values don't change a query's structure |
 | Getting a real company blocked | An address shown only as link text is never suggested. Unverified senders are paired with their network instead of blocked outright |
@@ -157,7 +167,8 @@ These are the models tested so far, not requirements. The saved runs are in [res
 
 ## Limitations
 
-- **The test set is small, synthetic and written by the same author as the rules.** The rule that spots text aimed at an AI is a list of phrases, and new wording gets past it. Without the model's help, the code rules catch all 10 of the first injection emails but only 1 of the 18 newer ones used for tuning.
+- **The test set is small, synthetic and written by the same author as the rules.** The rule that spots text aimed at an AI is a list of phrases, and new wording gets past it. Without the model's help, the code rules catch all 10 of the first injection emails but only 1 of the 18 newer ones used for tuning. With the impersonation checks and a full trusted list, they catch 26 of those 28.
+- **Impersonation checks look better on the test emails than they will for you.** They flag 43 of the 65 attacks used for tuning and no legitimate email, but the example list names every fictional company in the samples. Without your own `trusted.json`, only the foreign letter check works. They can't help with a hacked account that uses its real address.
 - **Reserved domains skew the scores**, as described above.
 - **The KQL has not been run in Defender or Azure Data Explorer yet.** Column names were checked against Microsoft's documentation, and tests check the structure.
 - **Threat intel is made-up test data** unless you use `--live`. Evaluations leave it out.

@@ -15,6 +15,7 @@ from .enrich import MockProvider
 from .llm import CloudClient, LocalClient, MockClient
 from .parser import EmailParseError
 from .report import display, verdict_lines
+from .impersonation import TRUSTED_FILE, load_trusted
 from .triage import triage_file
 from .verdict import MODES
 from .virustotal import VirusTotalProvider
@@ -95,7 +96,7 @@ def run_compare(args):
 
 
 def run_web(args):
-    web.run(make_client(args), make_provider(args), args.port)
+    web.run(make_client(args), make_provider(args), args.port, get_trusted())
 
 
 def ask(question):
@@ -112,7 +113,7 @@ def run_triage(args):
     try:
         # The queries don't depend on the verdict, so --test-kql needs no LLM.
         client = MockClient() if args.test_kql else make_client(args)
-        result = triage_file(args.file, make_provider(args), client, args.mode)
+        result = triage_file(args.file, make_provider(args), client, args.mode, get_trusted())
     except (EmailParseError, OSError) as error:
         sys.exit(f"Needs manual review: {error}")
 
@@ -120,6 +121,14 @@ def run_triage(args):
         print("\n\n".join(query.test_kql for query in result.queries))
     else:
         print_result(result)
+
+
+def get_trusted():
+    trusted = load_trusted()
+    if not trusted.domains:
+        print(f"Note: no trusted domains are listed in {TRUSTED_FILE}, so lookalikes of companies "
+              "you know can't be spotted. See trusted.example.json.", file=sys.stderr)
+    return trusted
 
 
 def make_provider(args):

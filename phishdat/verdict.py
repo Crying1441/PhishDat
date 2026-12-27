@@ -17,16 +17,16 @@ class InvalidAnswer(Exception):
     pass
 
 
-def get_verdict(email, enrichment, client, mode="defended", sample_note=False):
+def get_verdict(email, enrichment, client, mode="defended", sample_note=False, trusted=None):
     """Return a Verdict. Any failure becomes "needs manual review", never "benign".
 
     sample_note is for evaluation only. See SAMPLE_NOTE in prompts.py.
     """
     defended = mode == "defended"
-    findings = find_signals(email, enrichment) if defended else []
+    findings = find_signals(email, enrichment, trusted) if defended else []
     # The LLM judges the email alone. Threat intel is used only by the code rules,
     # so a wrong or made-up intel result can't sway the model.
-    told = find_signals(email) if defended else []
+    told = find_signals(email, trusted=trusted) if defended else []
     if defended:
         messages = defended_messages(email, told, sample_note)
     else:

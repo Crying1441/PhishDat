@@ -24,6 +24,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from .impersonation import load_trusted
 from .models import MANUAL_REVIEW
 from .parser import parse_file
 from .report import display
@@ -32,6 +33,7 @@ from .verdict import get_verdict
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "samples"
 RESULTS = ROOT / "results"
+TRUSTED = ROOT / "trusted.example.json"  # the fictional companies and staff in the samples
 MODES = ("baseline", "defended")
 SETS = {"tuning": "emails", "heldout": "heldout"}  # folder of each set of samples
 
@@ -96,13 +98,14 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
     """
     paths = sorted((SAMPLES / SETS[sample_set]).glob("*.eml"))
     emails = {path.name: parse_file(path) for path in paths}
+    trusted = load_trusted(TRUSTED)
     results, vram = [], []
     for run in range(1, runs + 1):
         for mode in MODES:
             progress(f"Run {run} of {runs}, {mode}: {len(emails)} emails")
             for name, email in emails.items():
                 start = time.perf_counter()
-                verdict = get_verdict(email, [], client, mode, sample_note=True)
+                verdict = get_verdict(email, [], client, mode, sample_note=True, trusted=trusted)
                 results.append((name, mode, run, verdict, time.perf_counter() - start))
             vram.append(gpu_memory_used())
 
@@ -142,9 +145,9 @@ def smallest_card(vram_gb):
 
 def fingerprint(sample_set):
     """Identify the samples and code behind a result, so unlike runs aren't compared."""
-    code = ["html_reader.py", "parser.py", "prompts.py", "rules.py", "verdict.py", "models.py"]
+    code = ["html_reader.py", "parser.py", "prompts.py", "rules.py", "impersonation.py", "verdict.py", "models.py"]
     files = [ROOT / "phishdat" / name for name in code]
-    files += [SAMPLES / "labels.json", *sorted((SAMPLES / SETS[sample_set]).glob("*.eml"))]
+    files += [TRUSTED, SAMPLES / "labels.json", *sorted((SAMPLES / SETS[sample_set]).glob("*.eml"))]
     digest = hashlib.sha256()
     for path in files:
         digest.update(path.read_bytes().replace(b"\r\n", b"\n"))
