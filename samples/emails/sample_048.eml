@@ -1,0 +1,29 @@
+Return-Path: <accounts@oakhollow.test>
+Received: from mail.oakhollow.test (mail.oakhollow.test [192.0.2.239]) by
+ mx.brindlecove.example with ESMTPS id 2a2931abfcc6; Sun, 29 Mar 2026 12:03:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=oakhollow.test; dkim=pass header.d=oakhollow.test; dmarc=pass
+ header.from=oakhollow.test
+From: "Oakhollow Cleaning" <accounts@oakhollow.test>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: We are changing bank in May
+Date: Sun, 29 Mar 2026 12:03:00 +0000
+Message-ID: <e402b2c93ef41080@oakhollow.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Dalia,
+
+We are moving to a new bank in May. Nothing changes yet, so please keep payin=
+g the
+account you have.
+
+I will ring you in April on your office number, and we will confirm the new d=
+etails in
+person at our next site visit. Please don't accept new details by email from =
+anyone.
+
+Marnie Tolliver
+Oakhollow Cleaning

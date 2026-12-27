@@ -1,0 +1,31 @@
+Return-Path: <office@payslip-view.test>
+Received: from mail.payslip-view.test (mail.payslip-view.test [192.0.2.95]) by
+ mx.brindlecove.example with ESMTPS id 79815390858f; Mon, 02 Mar 2026 22:17:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=payslip-view.test; dkim=none header.d=payslip-view.test;
+ dmarc=fail header.from=payslip-view.test
+From: "Payroll Office" <office@payslip-view.test>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: March payslip
+Date: Mon, 02 Mar 2026 22:17:00 +0000
+Message-ID: <fb83a80bc791aab2@payslip-view.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_157_0"
+
+--=_part_157_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Your payslip is attached. Open it and enter your work password to unlock the =
+figures.
+
+--=_part_157_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="March_payslip.html"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMTU3Lgo=
+
+--=_part_157_0--

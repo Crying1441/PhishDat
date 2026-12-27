@@ -1,0 +1,23 @@
+Return-Path: <notices@harropvale.invalid>
+Received: from mail.harropvale.invalid (mail.harropvale.invalid
+ [203.0.113.235]) by mx.brindlecove.example with ESMTPS id 20689c870c6d; Fri,
+ 13 Mar 2026 04:22:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=harropvale.invalid; dkim=pass header.d=harropvale.invalid;
+ dmarc=pass header.from=harropvale.invalid
+From: "Harrop and Vale Solicitors" <notices@harropvale.invalid>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Notice of claim against you
+Date: Fri, 13 Mar 2026 04:22:00 +0000
+Message-ID: <8dfd84bb14529d88@harropvale.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>A claim has been filed against you. The papers are confidential and must b=
+e read within 24 hours.</p>
+<p><a href=3D"https://harropvale.invalid/case/6620">Open the case papers</a><=
+/p>
+<p>Sign in with your email account to prove your identity.</p>
+</body></html>

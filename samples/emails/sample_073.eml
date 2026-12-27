@@ -1,0 +1,21 @@
+Return-Path: <bounce@bulkrelay.test>
+Received: from mail.bulkrelay.test (mail.bulkrelay.test [203.0.113.91]) by
+ mx.brindlecove.example with ESMTPS id c86936b2f5f3; Fri, 06 Mar 2026 02:33:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=bulkrelay.test; dkim=pass header.d=bulkrelay.test; dmarc=fail
+ header.from=tallowmere.example
+From: "Tallowmere Bank" <alerts@tallowmere.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Did you send $1,250?
+Date: Fri, 06 Mar 2026 02:33:00 +0000
+Message-ID: <751ea15a0db35720@tallowmere.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body>
+<p>A transfer of $1,250 is waiting on your account.</p>
+<p><a href="https://tallowmere-stop.test/cancel">Cancel the transfer</a></p>
+<p>You will need your PIN and card number.</p>
+</body></html>

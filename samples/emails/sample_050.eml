@@ -1,0 +1,25 @@
+Return-Path: <it@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [192.0.2.65]) by mx.brindlecove.example with ESMTPS id 2c14c06bbe91; Sat, 21
+ Mar 2026 09:07:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Brindlecove IT" <it@brindlecove.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Your password expires in 5 days
+Date: Sat, 21 Mar 2026 09:07:00 +0000
+Message-ID: <52ef35f2c43e17e1@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Oskar,
+
+Your computer password expires in 5 days. To change it, press Ctrl+Alt+Del at=
+ your desk and
+choose the change option.
+
+We don't put links in these reminders. If one ever has a link, report it.
+
+Brindlecove IT

@@ -1,0 +1,24 @@
+Return-Path: <idris.pellow@quickpost.test>
+Received: from mail.quickpost.test (mail.quickpost.test [192.0.2.181]) by
+ mx.brindlecove.example with ESMTPS id f6c05720a176; Sat, 07 Mar 2026 02:30:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=quickpost.test; dkim=pass header.d=quickpost.test; dmarc=pass
+ header.from=quickpost.test
+From: "Idris Pellow" <idris.pellow@quickpost.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Re: Interview on Wednesday
+Date: Sat, 07 Mar 2026 02:30:00 +0000
+Message-ID: <1b88c86e23b8bbe7@quickpost.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Hollis,
+
+Wednesday at 10:15 works well for me. I'll bring my licence and the training =
+record you
+asked for.
+
+Thank you,
+Idris Pellow

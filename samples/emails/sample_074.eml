@@ -1,0 +1,24 @@
+Return-Path: <refunds@garrowmere-refund.example>
+Received: from mail.garrowmere-refund.example (mail.garrowmere-refund.example
+ [192.0.2.13]) by mx.brindlecove.example with ESMTPS id 68973a951983; Sat, 28
+ Mar 2026 12:36:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=garrowmere-refund.example; dkim=none
+ header.d=garrowmere-refund.example; dmarc=fail
+ header.from=garrowmere-refund.example
+From: "Garrowmere Tyres" <refunds@garrowmere-refund.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Refund for order GT-2988
+Date: Sat, 28 Mar 2026 12:36:00 +0000
+Message-ID: <dc3db2c6311de1ab@garrowmere-refund.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Dalia,
+
+We charged you twice for GT-2988. To get $318 back, reply with your card numb=
+er, expiry
+date and the three digits on the back.
+
+Garrowmere refunds

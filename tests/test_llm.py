@@ -28,6 +28,9 @@ class FakeServer:
                 {"id": m["id"], "object": "model", "created": 0, "owned_by": "x"} for m in MODELS]})
         if path == "/api/v0/models":
             return httpx2.Response(200, json={"data": MODELS}) if self.details else httpx2.Response(404)
+        if path == "/api/v1/models" and self.details:
+            return httpx2.Response(200, json={"models": [
+                {"key": "model-a", "size_bytes": 6_548_927_711, "params_string": "9B"}]})
         if self.status != 200:
             return httpx2.Response(self.status, json={"error": {"message": "nope"}},
                                    headers={"Location": "http://evil.test/"})
@@ -93,7 +96,7 @@ def test_http_errors_and_redirects(status):
     server = FakeServer(status=status)
     with pytest.raises(LlmError):
         ask(server)
-    assert len(server.requests) == 3  # no retry, and the redirect was not followed
+    assert len(server.requests) == 4  # no retry, and the redirect was not followed
     assert {r.url.host for r in server.requests} == {"127.0.0.1"}
 
 
@@ -113,3 +116,9 @@ def test_proxy_settings_are_ignored(monkeypatch):
     monkeypatch.setenv("HTTP_PROXY", "http://proxy.test:8080")
     monkeypatch.setenv("ALL_PROXY", "http://proxy.test:8080")
     assert client(FakeServer()).http.trust_env is False
+
+
+def test_model_size_is_optional():
+    known, unknown = client(FakeServer()), client(FakeServer(details=False), LLM_CONTEXT="4000")
+    assert (known.size_gb, known.parameters) == (6.5, "9B")
+    assert (unknown.size_gb, unknown.parameters) == (0, "")

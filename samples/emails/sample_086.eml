@@ -1,0 +1,23 @@
+Return-Path: <claims@thistlewick-claims.invalid>
+Received: from mail.thistlewick-claims.invalid
+ (mail.thistlewick-claims.invalid [198.51.100.137]) by mx.brindlecove.example
+ with ESMTPS id 791d45356955; Fri, 20 Mar 2026 18:38:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=thistlewick-claims.invalid; dkim=none
+ header.d=thistlewick-claims.invalid; dmarc=fail
+ header.from=thistlewick-claims.invalid
+From: "Thistlewick Insurance" <claims@thistlewick-claims.invalid>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Your claim has been paid
+Date: Fri, 20 Mar 2026 18:38:00 +0000
+Message-ID: <17c7893eac5069c9@thistlewick-claims.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Dear customer, $2,150 is ready for you.</p>
+<p><a href=3D"https://thistlewick-claims.invalid/payout">Choose where to send=
+ the money</a></p>
+<p>You need your online banking user name and password.</p>
+</body></html>

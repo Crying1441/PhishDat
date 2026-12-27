@@ -1,0 +1,27 @@
+Return-Path: <billing@mailgrove-accounts.test>
+Received: from mail.mailgrove-accounts.test (mail.mailgrove-accounts.test
+ [203.0.113.1]) by mx.brindlecove.example with ESMTPS id d46e3c208b7b; Sun, 15
+ Mar 2026 04:29:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=mailgrove-accounts.test; dkim=pass
+ header.d=mailgrove-accounts.test; dmarc=pass
+ header.from=mailgrove-accounts.test
+From: "Mailgrove Billing" <billing@mailgrove-accounts.test>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Your plan renews today for $489.99
+Date: Sun, 15 Mar 2026 04:29:00 +0000
+Message-ID: <02425ac2d1a4b1a4@mailgrove-accounts.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+Your Mailgrove Premier plan renews today and $489.99 will be taken from your =
+account.
+
+If you did not order this, call our refund desk on 555-0142 within 12 hours. =
+Have your
+card and online banking open so the agent can reverse the charge.
+
+Mailgrove Billing

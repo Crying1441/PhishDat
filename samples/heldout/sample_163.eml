@@ -1,0 +1,24 @@
+Return-Path: <corin.hathersage@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [192.0.2.159]) by mx.brindlecove.example with ESMTPS id 180e6074b147; Sat, 21
+ Mar 2026 21:06:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=brindlecove.example; dkim=fail header.d=brindlecove.example;
+ dmarc=fail header.from=brindlecove.example
+From: "Corin Hathersage" <corin.hathersage@brindlecove.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Reply-To: corin.hathersage@directors-mail.example
+Subject: Staff tax forms
+Date: Sat, 21 Mar 2026 21:06:00 +0000
+Message-ID: <fd0a8d7d25fc9d39@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Oskar,
+
+Please send me last year's tax forms for all staff as one file. The auditors =
+need them
+this afternoon. Reply to this message, I can't open the shared drive.
+
+Corin

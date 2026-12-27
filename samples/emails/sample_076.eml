@@ -1,0 +1,20 @@
+Return-Path: <sensor-gw@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.149]) by mx.brindlecove.example with ESMTPS id 831c085201ce; Mon,
+ 16 Mar 2026 23:46:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Cold store 2" <sensor-gw@brindlecove.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: ALRM 0x3F CLR // T=-18.2 // seq 88120
+Date: Mon, 16 Mar 2026 23:46:00 +0000
+Message-ID: <3db0c17f91e43383@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+EVT|88120|CS2|DOOR_B|OPEN>90s|CLR
+T1=-18.2;T2=-18.4;T3=-17.9
+CRC 7be1 9f03 a55c 0d2e
+END

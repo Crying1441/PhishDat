@@ -1,0 +1,22 @@
+Return-Path: <product@mailgrove.test>
+Received: from mail.mailgrove.test (mail.mailgrove.test [203.0.113.245]) by
+ mx.brindlecove.example with ESMTPS id 1147a53e8c6a; Sun, 22 Mar 2026 13:47:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=mailgrove.test; dkim=pass header.d=mailgrove.test; dmarc=pass
+ header.from=mailgrove.test
+From: "Mailgrove" <product@mailgrove.test>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: New in Mailgrove: scheduled reports
+Date: Sun, 22 Mar 2026 13:47:00 +0000
+Message-ID: <03a1667331d6da78@mailgrove.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>You can now schedule reports to arrive every Monday.</p>
+<p><a href=3D"https://mailgrove.test/blog/scheduled-reports">Read how it work=
+s</a></p>
+<p>It is already switched on for your plan.</p>
+</body></html>

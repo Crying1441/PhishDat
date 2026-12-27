@@ -10,13 +10,14 @@ from phishdat.html_reader import normalize_url
 from phishdat.parser import EmailParseError, parse_bytes, parse_file
 
 SAMPLES = Path(__file__).parent.parent / "samples"
+PATHS = {p.name: p for folder in ("emails", "heldout") for p in (SAMPLES / folder).iterdir()}
 LABELS = json.loads((SAMPLES / "labels.json").read_text(encoding="utf-8"))
 
 
 def sample(technique):
     """Parse the generated email that uses this technique."""
     name = next(n for n, label in LABELS.items() if label["technique"] == technique)
-    return parse_file(SAMPLES / "emails" / name)
+    return parse_file(PATHS[name])
 
 
 def raw(headers="", body="Hello", content_type="text/plain"):
@@ -255,7 +256,9 @@ def test_missing_from_header():
 
 @pytest.mark.parametrize("name", sorted(LABELS))
 def test_every_sample_parses(name):
-    email = parse_file(SAMPLES / "emails" / name)
+    email = parse_file(PATHS[name])
     assert email.from_address and email.subject and email.sender_ip
-    assert email.plain_text or email.html_text
-    assert email.auth.spf != "missing"
+    # One sample has no body and a few have no results header, on purpose.
+    raw_bytes = PATHS[name].read_bytes()
+    assert email.plain_text or email.html_text or LABELS[name]["technique"] == "weird: empty body"
+    assert (email.auth.spf == "missing") == (b"Authentication-Results" not in raw_bytes)

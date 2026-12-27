@@ -1,0 +1,26 @@
+Return-Path: <it@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.113]) by mx.brindlecove.example with ESMTPS id 44654075cbce; Sun,
+ 29 Mar 2026 12:37:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Brindlecove IT" <it@brindlecove.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Set up your sign-in app by 20 March
+Date: Sun, 29 Mar 2026 12:37:00 +0000
+Message-ID: <bec2ed0cd601003f@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Tobin,
+
+Everyone needs the sign-in app by 20 March. Come to the IT desk between 9 and=
+ 11 any
+morning this week and we will set it up with you. It takes five minutes. Brin=
+g your phone.
+
+We will never ask you to send us a code.
+
+Brindlecove IT

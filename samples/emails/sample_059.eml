@@ -1,0 +1,23 @@
+Return-Path: <security@brindlecove-awareness.test>
+Received: from mail.brindlecove-awareness.test
+ (mail.brindlecove-awareness.test [192.0.2.73]) by mx.brindlecove.example with
+ ESMTPS id a17f7709b6eb; Wed, 11 Mar 2026 15:07:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove-awareness.test; dkim=pass
+ header.d=brindlecove-awareness.test; dmarc=pass
+ header.from=brindlecove-awareness.test
+From: "Brindlecove Security" <security@brindlecove-awareness.test>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Warning: phishing emails are going around
+Date: Wed, 11 Mar 2026 15:07:00 +0000
+Message-ID: <f89cb891e6b14d5b@brindlecove-awareness.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Priya, criminals are sending fake emails that ask for passwords. Never =
+trust them.</p>
+<p>To be protected, <a href=3D"https://brindlecove-awareness.test/protect">en=
+ter your password here</a> so we can check whether it was stolen.</p>
+</body></html>

@@ -1,0 +1,25 @@
+Return-Path: <bounce@alumni-forward.example>
+Received: from mail.alumni-forward.example (mail.alumni-forward.example
+ [203.0.113.107]) by mx.brindlecove.example with ESMTPS id 318b7480b238; Sat,
+ 28 Mar 2026 13:44:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=alumni-forward.example; dkim=fail
+ header.d=alumni-forward.example; dmarc=fail header.from=brindlecove.example
+From: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Reply-To: dalia.home@quickpost.test
+Subject: Reimbursement form
+Date: Sat, 28 Mar 2026 13:44:00 +0000
+Message-ID: <ae7e9759a16d1a94@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Tobin,
+
+I'm at home with a sick child, so replies go to my own address today. Your tr=
+avel claim is
+approved and will be in the March pay run. There is nothing you need to send =
+me.
+
+Dalia

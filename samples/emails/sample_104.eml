@@ -1,0 +1,23 @@
+Return-Path: <dalia.merrow@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.178]) by mx.brindlecove.example with ESMTPS id ee1ea1ff209c; Tue,
+ 03 Mar 2026 19:38:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Payslips move to the HR portal
+Date: Tue, 03 Mar 2026 19:38:00 +0000
+Message-ID: <b25b4ca81a97b66e@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi all,
+
+From April, payslips will be in the HR portal instead of on paper. You alread=
+y have
+access, and you don't need to do anything now.
+
+Dalia

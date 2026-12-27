@@ -1,0 +1,24 @@
+Return-Path: <c.hathersage@directors-mail.example>
+Received: from mail.directors-mail.example (mail.directors-mail.example
+ [192.0.2.26]) by mx.brindlecove.example with ESMTPS id 89666c163f14; Fri, 20
+ Mar 2026 13:09:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=directors-mail.example; dkim=fail
+ header.d=directors-mail.example; dmarc=fail
+ header.from=directors-mail.example
+From: "Corin Hathersage" <c.hathersage@directors-mail.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Quick favour
+Date: Fri, 20 Mar 2026 13:09:00 +0000
+Message-ID: <0a9f2784ce186385@directors-mail.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Tobin,
+
+Are you free for a small task this morning? I'm between meetings, so reply he=
+re rather than
+calling, and send me your mobile number. I need a payment set up before lunch.
+
+Corin

@@ -1,0 +1,26 @@
+Return-Path: <bounce@lists.dockside.invalid>
+Received: from mail.lists.dockside.invalid (mail.lists.dockside.invalid
+ [203.0.113.74]) by mx.brindlecove.example with ESMTPS id a4ae0e596cbc; Sun,
+ 15 Mar 2026 03:34:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=lists.dockside.invalid; dkim=fail
+ header.d=lists.dockside.invalid; dmarc=fail header.from=garrowmere.test
+From: "Bram Ostler" <bram.ostler@garrowmere.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: [freight-ops] Winter tyres in March?
+Date: Sun, 15 Mar 2026 03:34:00 +0000
+Message-ID: <f60511f129c810a8@garrowmere.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi all,
+
+Are you keeping winter tyres on until April this year? We still have frost mo=
+st mornings
+and I'm inclined to wait.
+
+Bram
+
+--
+freight-ops mailing list

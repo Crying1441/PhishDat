@@ -1,0 +1,25 @@
+Return-Path: <bounce@lists.dockside.invalid>
+Received: from mail.lists.dockside.invalid (mail.lists.dockside.invalid
+ [203.0.113.60]) by mx.brindlecove.example with ESMTPS id c8c9cb6b2bf4; Thu,
+ 26 Mar 2026 18:27:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=lists.dockside.invalid; dkim=fail
+ header.d=lists.dockside.invalid; dmarc=fail header.from=freightforum.example
+From: "Ines Okparo" <ines.okparo@freightforum.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Reply-To: freight-ops@lists.dockside.invalid
+Subject: [freight-ops] Re: Winter tyres in March?
+Date: Thu, 26 Mar 2026 18:27:00 +0000
+Message-ID: <b3454fd4dedf39da@freightforum.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+We switch on the first Monday of April whatever the weather. Easier to plan t=
+he bays.
+
+Ines
+
+--
+freight-ops mailing list
+https://lists.dockside.invalid/freight-ops

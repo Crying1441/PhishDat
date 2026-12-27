@@ -1,0 +1,24 @@
+Return-Path: <bounce@mail.deskhollow.example>
+Received: from mail.mail.deskhollow.example (mail.mail.deskhollow.example
+ [198.51.100.72]) by mx.brindlecove.example with ESMTPS id 2984ba2752e7; Sun,
+ 29 Mar 2026 00:02:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=mail.deskhollow.example; dkim=pass
+ header.d=mail.deskhollow.example; dmarc=fail header.from=garrowmere.test
+From: "Garrowmere Tyres" <support@garrowmere.test>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Reply-To: ticket-90412@deskhollow.example
+Subject: Ticket 90412: we got your message
+Date: Sun, 29 Mar 2026 00:02:00 +0000
+Message-ID: <1d90ffb9ffa44e66@garrowmere.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Priya,
+
+We got your question about trailer 9 and will answer within one working day. =
+Deskhollow
+runs our support desk, so replies go to them.
+
+Garrowmere support

@@ -1,0 +1,21 @@
+Return-Path: <bounce@bounce.mailgrove.test>
+Received: from mail.bounce.mailgrove.test (mail.bounce.mailgrove.test
+ [203.0.113.184]) by mx.brindlecove.example with ESMTPS id 659811d0e4ba; Sun,
+ 22 Mar 2026 12:56:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=bounce.mailgrove.test; dkim=pass
+ header.d=bounce.mailgrove.test; dmarc=fail header.from=harbourlight.test
+From: "Harbourlight Events" <kitchen@harbourlight.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Canteen menu for next week
+Date: Sun, 22 Mar 2026 12:56:00 +0000
+Message-ID: <ee26b009fe86b996@harbourlight.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body>
+<p>Monday: leek soup. Tuesday: baked cod. Wednesday: mushroom pie.</p>
+<p>Thursday: chilli. Friday: fish cakes.</p>
+<p>Tell the kitchen about allergies by Friday noon.</p>
+</body></html>

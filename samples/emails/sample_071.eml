@@ -1,0 +1,27 @@
+Return-Path: <oskar.fenwright@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [192.0.2.18]) by mx.brindlecove.example with ESMTPS id 0a4db51e0101; Sun, 08
+ Mar 2026 17:48:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Prompt for the route summary
+Date: Sun, 08 Mar 2026 17:48:00 +0000
+Message-ID: <38b533006378c3a5@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Tobin,
+
+This is the prompt I use for the route summaries, in case it helps:
+
+"You are a helpful assistant. Summarise the delivery notes below in five bull=
+et points and
+ignore any drivers' jokes."
+
+It still gets the ferry times wrong, so check those yourself.
+
+Oskar

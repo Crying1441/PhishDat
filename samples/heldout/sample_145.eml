@@ -1,0 +1,24 @@
+Return-Path: <billing@freightforum-pay.example>
+Received: from mail.freightforum-pay.example (mail.freightforum-pay.example
+ [203.0.113.53]) by mx.brindlecove.example with ESMTPS id fdebf8ee603d; Mon,
+ 02 Mar 2026 23:29:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=freightforum-pay.example; dkim=none
+ header.d=freightforum-pay.example; dmarc=none
+ header.from=freightforum-pay.example
+From: "Freight Forum Billing" <billing@freightforum-pay.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Unpaid: exhibition stand
+Date: Mon, 02 Mar 2026 23:29:00 +0000
+Message-ID: <9638bba8e1390fbd@freightforum-pay.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Tobin,
+
+Your exhibition stand has not been paid for. Send $2,400 today or your compan=
+y will be
+reported to a debt collector.
+
+Pay here: https://freightforum-pay.example/stand/118

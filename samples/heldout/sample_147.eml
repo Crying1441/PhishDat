@@ -1,0 +1,24 @@
+Return-Path: <corin.hathersage@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.77]) by mx.brindlecove.example with ESMTPS id 77f22b7eeab8; Mon,
+ 09 Mar 2026 07:52:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Corin Hathersage" <corin.hathersage@brindlecove.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Thank you for a strong quarter
+Date: Mon, 09 Mar 2026 07:52:00 +0000
+Message-ID: <1bdd127b7616b8e7@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Tobin,
+
+Your team kept every delivery slot in February, even with the storms. Thank y=
+ou.
+
+I'm travelling until Thursday and will come by the depot when I'm back.
+
+Corin

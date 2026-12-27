@@ -1,0 +1,21 @@
+Return-Path: <tobin.castle@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.194]) by mx.brindlecove.example with ESMTPS id 2b171dace9e7; Tue,
+ 10 Mar 2026 04:54:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Tobin Castle" <tobin.castle@brindlecove.example>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Can you look at this?
+Date: Tue, 10 Mar 2026 04:54:00 +0000
+Message-ID: <df0a9233e3462512@brindlecove.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Hollis, can you check this before I send it to Corin?</p>
+<p><a href="https://docview-portal.example/f/21907">Route costs draft</a></p>
+<p>It asks for your work sign-in first, that's normal.</p>
+</body></html>

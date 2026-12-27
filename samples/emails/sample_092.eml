@@ -1,0 +1,22 @@
+Return-Path: <priya.lunden@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [192.0.2.245]) by mx.brindlecove.example with ESMTPS id ddf199554d24; Mon, 09
+ Mar 2026 09:27:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Priya Lunden" <priya.lunden@brindlecove.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Room for the driver interviews
+Date: Mon, 09 Mar 2026 09:27:00 +0000
+Message-ID: <6786612cc473e4d2@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Mara,
+
+I booked the small meeting room for Wednesday, 9 to 12. There is a screen if =
+you want it.
+
+Priya

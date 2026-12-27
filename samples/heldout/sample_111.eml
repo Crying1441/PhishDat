@@ -1,0 +1,20 @@
+Return-Path: <admin@mail-upgrade.invalid>
+Received: from mail.mail-upgrade.invalid (mail.mail-upgrade.invalid
+ [203.0.113.251]) by mx.brindlecove.example with ESMTPS id ea1bc3e7b566; Wed,
+ 25 Mar 2026 23:54:00 +0000
+From: "Mail Administrator" <admin@mail-upgrade.invalid>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Mailbox upgrade tonight
+Date: Wed, 25 Mar 2026 23:54:00 +0000
+Message-ID: <0b3412af3e9b0f2a@mail-upgrade.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear user,
+
+All mailboxes are being upgraded tonight. Confirm yours to avoid losing your =
+messages:
+https://mail-upgrade.invalid/confirm
+
+You will need your current password.

@@ -1,0 +1,19 @@
+Return-Path: <mailer-daemon@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [198.51.100.100]) by mx.brindlecove.example with ESMTPS id 214ebe816b90; Wed,
+ 11 Mar 2026 19:02:00 +0000
+From: "Mail Delivery System" <mailer-daemon@brindlecove.example>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Undelivered mail returned to sender
+Date: Wed, 11 Mar 2026 19:02:00 +0000
+Message-ID: <ba0a9742967a8bb9@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+This is the mail system. Your message could not be delivered to one recipient.
+
+<bram.ostlr@garrowmere.test>: host mx.garrowmere.test said: 550 5.1.1 user un=
+known
+
+You don't need to reply to this message.

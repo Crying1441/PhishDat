@@ -1,0 +1,22 @@
+Return-Path: <bounce@bounce.mailgrove.test>
+Received: from mail.bounce.mailgrove.test (mail.bounce.mailgrove.test
+ [192.0.2.76]) by mx.brindlecove.example with ESMTPS id 9e3967f240c3; Sat, 21
+ Mar 2026 08:26:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=bounce.mailgrove.test; dkim=pass
+ header.d=bounce.mailgrove.test; dmarc=fail header.from=cobblemarsh.example
+From: "Cobblemarsh Weekly" <news@cobblemarsh.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: This week: ports, pallets and patience
+Date: Sat, 21 Mar 2026 08:26:00 +0000
+Message-ID: <a2b2eba8f1db9e59@cobblemarsh.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p><b>Cobblemarsh Weekly</b></p>
+<p>Why some ports are quicker on Sundays: <a href=3D"https://click.mailgrove.=
+test/c/20/118">cobblemarsh.example/ports</a></p>
+<p><a href=3D"https://click.mailgrove.test/u/20">Unsubscribe</a></p>
+</body></html>

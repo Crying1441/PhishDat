@@ -1,0 +1,23 @@
+Return-Path: <support@garrowmere.test>
+Received: from mail.garrowmere.test (mail.garrowmere.test [192.0.2.158]) by
+ mx.brindlecove.example with ESMTPS id 39f2b9abc9a8; Thu, 05 Mar 2026 01:46:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=garrowmere.test; dkim=pass header.d=garrowmere.test; dmarc=pass
+ header.from=garrowmere.test
+From: "Garrowmere Tyres" <support@garrowmere.test>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Re: Worn tread on trailer 14
+Date: Thu, 05 Mar 2026 01:46:00 +0000
+Message-ID: <30f851ae265cf4a6@garrowmere.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Tobin,
+
+Thanks for the photos. That wear pattern is covered, so we will replace the p=
+air at your
+next service at no cost.
+
+Joss, Garrowmere support

@@ -1,0 +1,25 @@
+Return-Path: <lena.dovecott@ostrel.example>
+Received: from mail.ostrel.example (mail.ostrel.example [203.0.113.205]) by
+ mx.brindlecove.example with ESMTPS id ff4d77f6ee31; Sun, 15 Mar 2026 03:38:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=ostrel.example; dkim=pass header.d=ostrel.example; dmarc=pass
+ header.from=ostrel.example
+From: "Lena Dovecott" <lena.dovecott@ostrel.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Re: Carton sizes for spring
+Date: Sun, 15 Mar 2026 03:38:00 +0000
+Message-ID: <fc85c0e44a7c3a3a@ostrel.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Priya,
+
+The larger cartons are back in stock, so we can send the full order on Monday=
+ as planned.
+
+Lena
+
+> On Wednesday you wrote:
+> Do you have the 60 cm cartons again, or should we switch to the 50s?

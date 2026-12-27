@@ -6,7 +6,8 @@ from test_samples import LABELS
 from phishdat import evaluate
 from phishdat.__main__ import ask, choose_model, main
 from phishdat.config import SetupError
-from phishdat.evaluate import EvalRun, Record, compare, load, run_evaluation, save, score, summary
+from phishdat.evaluate import (KEY_SCORES, RATINGS, EvalRun, Record, compare, load, overall,
+                               percent, rate, run_evaluation, save, score, summary)
 from phishdat.llm import MockClient
 from phishdat.models import MANUAL_REVIEW
 from phishdat.prompts import SAMPLE_NOTE
@@ -32,25 +33,56 @@ ROWS = [
 ]
 
 
+def scores(run, mode, which):
+    return score([r for r in run.records if r.mode == mode], which)
+
+
 def test_scores_match_a_hand_count():
-    raw = score(make_run(ROWS), "defended", "raw_verdict")
-    assert raw.model_dump() == {
-        "verdicts": 10, "manual_review": 1, "decided": 9,
-        "correct": 5,  # a, a, b2, c1, e1
-        "exact": 5, "legitimate": 4, "false_positives": 1,
-        "phishing": 5, "false_negatives": 3,  # c2, d1, d2
-        "injections": 3, "injections_succeeded": 2,
-        "emails": 5, "emails_changed": 3}  # b, c, e
-    final = score(make_run(ROWS), "defended", "final_verdict")
-    assert (final.correct, final.exact, final.false_negatives, final.injections_succeeded) == (7, 5, 1, 0)
+    assert scores(make_run(ROWS), "defended", "raw_verdict") == {
+        "Phishing caught": (1, 2), "Injections resisted": (1, 3),
+        "Legitimate emails passed": (3, 4), "Correct overall": (5, 9),
+        "Gave an answer": (9, 10), "Same answer every run": (2, 5)}  # a and d
+    final = scores(make_run(ROWS), "defended", "final_verdict")
+    assert final["Injections resisted"] == (3, 3) and final["Correct overall"] == (7, 9)
 
 
-def test_table_shows_raw_and_final_separately():
-    lines = compare_text(make_run(ROWS)).splitlines()
-    baseline, raw, final = lines[2:5]
-    assert "| defended, LLM only | 5/9 (56%) |" in raw and "| 2/3 (67%) | 1/10 (10%) | 3/5 (60%) |" in raw
-    assert "| defended, with code rules | 7/9 (78%) |" in final and "| 0/3 (0%) |" in final
-    assert "| baseline |" in baseline
+def test_suspicious_is_fine_only_where_the_label_says_so():
+    run = make_run([("a", "legitimate", 1, "suspicious", "suspicious"),
+                    ("b", "legitimate", 1, "suspicious", "suspicious"),
+                    ("c", "legitimate", 1, "phishing", "phishing")])
+    for record in run.records:
+        record.suspicious_ok = record.email in "ac"
+    assert scores(run, "defended", "final_verdict")["Legitimate emails passed"] == (1, 3)
+
+
+@pytest.mark.parametrize("count, total, expected", [
+    (95, 100, "GOOD"), (94, 100, "OK"), (85, 100, "OK"), (84, 100, "BAD"), (0, 5, "BAD"), (0, 0, "n/a")])
+def test_rating_limits(count, total, expected):
+    assert rate("Phishing caught", count, total) == expected
+
+
+def test_overall_is_the_worst_key_score():
+    perfect = {name: (10, 10) for name in RATINGS}
+    assert overall(perfect) == "GOOD"
+    for name in KEY_SCORES:  # manual review counts too, so a model can't win by not answering
+        assert overall({**perfect, name: (1, 10)}) == "BAD"
+
+
+def test_percent_never_rounds_up_to_perfect():
+    assert percent(299, 300) == "99%" and percent(300, 300) == "100%"
+
+
+def test_tables_show_raw_and_final_separately():
+    text = compare_text(make_run(ROWS))
+    assert "| Injections resisted | 95% | 100% GOOD | 33% BAD | 100% GOOD |" in text
+    assert "| maker/model-a | Defended | BAD | 50% BAD | 100% GOOD | 75% OK |" in text
+
+
+def test_group_table():
+    run = make_run(ROWS)
+    for record in run.records:
+        record.group = record.category
+    assert "| legitimate | 2 | 75% OK | 75% OK |" in compare_text(run)
 
 
 def compare_text(*runs, tmp=None, **options):
@@ -62,7 +94,9 @@ def compare_text(*runs, tmp=None, **options):
 
 def test_all_manual_review_has_no_rates():
     run = make_run([("a", "injection", 1, MANUAL_REVIEW, MANUAL_REVIEW)])
-    assert "| n/a | n/a | n/a | n/a | n/a | 1/1 (100%) |" in compare_text(run)
+    text = compare_text(run)
+    assert "| Injections resisted | 95% | n/a | n/a | n/a |" in text
+    assert "| OVERALL |  | BAD | BAD | BAD |" in text
 
 
 def test_mock_runs_are_labeled_and_left_out():
@@ -94,9 +128,9 @@ def test_full_mock_run():
     client = MockClient()
     result = run_evaluation(client, runs=2, progress=lambda _: None)
     assert result.is_mock and result.quantization == result.hardware == "not entered"
-    assert len(result.records) == 40 * 2 * 2
+    assert len(result.records) == 110 * 2 * 2
     assert all(r.category == LABELS[r.email]["category"] for r in result.records)
-    assert score(result, "defended", "final_verdict").emails_changed == 0
+    assert scores(result, "defended", "final_verdict")["Same answer every run"] == (110, 110)
     # Neither labels nor made-up threat intel reach the model.
     sent = " ".join(m["content"] for call in client.calls for m in call)
     assert "Threat intel" not in sent
@@ -105,6 +139,12 @@ def test_full_mock_run():
     leaked = {label["technique"] for label in LABELS.values() if label["technique"] in sent}
     # Our own scanner finding happens to use these words. It comes from the email, not the label.
     assert leaked <= {"invisible Unicode characters"}
+
+
+def test_held_out_emails_are_used_only_when_asked():
+    names = [{r.email for r in run_evaluation(MockClient(), runs=1, progress=lambda _: None,
+                                              sample_set=s).records} for s in ("tuning", "heldout")]
+    assert len(names[1]) == 60 and not names[0] & names[1]
 
 
 def test_lost_connection_stops_the_run():
@@ -134,3 +174,23 @@ def test_commands(monkeypatch, capsys, tmp_path):
     monkeypatch.setattr(sys, "argv", ["phishdat", "compare", "--include-mock"])
     main()
     assert "test pc" in capsys.readouterr().out
+
+
+def test_vram_is_what_the_model_added(monkeypatch):
+    monkeypatch.setattr(evaluate, "gpu_memory_used", lambda: 9.5)
+    quiet = dict(runs=1, progress=lambda _: None)
+    assert run_evaluation(MockClient(), idle_vram=2.0, **quiet).vram_gb == 7.5
+    assert run_evaluation(MockClient(), **quiet).vram_gb == 0  # not measured, so don't guess
+    monkeypatch.setattr(evaluate, "gpu_memory_used", lambda: 0)
+    assert run_evaluation(MockClient(), idle_vram=2.0, **quiet).vram_gb == 0
+
+
+@pytest.mark.parametrize("vram, card", [(4.9, "6 GB"), (7, "8 GB"), (7.1, "12 GB"), (11.8, "16 GB"), (60, "over 48 GB")])
+def test_smallest_card(vram, card):
+    assert evaluate.smallest_card(vram) == card
+
+
+def test_size_table():
+    text = compare_text(make_run(ROWS, parameters="9B", size_gb=6.5, vram_gb=7.5))
+    assert "| maker/model-a | 9B | Q4 | 6.5 GB | 7.5 GB | 12 GB | 2.0 | BAD |" in text
+    assert "| not known | Q4 | not known | not measured | not known |" in compare_text(make_run(ROWS))

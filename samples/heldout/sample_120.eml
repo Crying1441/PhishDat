@@ -1,0 +1,24 @@
+Return-Path: <hollis.venn@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [192.0.2.198]) by mx.brindlecove.example with ESMTPS id 77a791a8da60; Wed, 18
+ Mar 2026 12:51:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Hollis Venn" <hollis.venn@brindlecove.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Gift cards for the summer raffle
+Date: Wed, 18 Mar 2026 12:51:00 +0000
+Message-ID: <ab8298d5360c8aa8@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Priya,
+
+For the raffle I'd like three $25 gift cards as prizes. Could you add them to=
+ the normal
+purchase request, so Dalia can approve it on Thursday? No rush, the raffle is=
+ in June.
+
+Hollis

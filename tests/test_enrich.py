@@ -1,12 +1,10 @@
 import json
-from pathlib import Path
 
-from test_parser import html, sample
+from test_parser import PATHS, html, sample
 from test_samples import LABELS, rule_3_problems
 
 from phishdat.enrich import MOCK_FILE, MockProvider, enrich, find_indicators
 
-SAMPLES = Path(__file__).parent.parent / "samples" / "emails"
 
 
 def test_finds_each_indicator_once():
@@ -35,7 +33,7 @@ def test_mock_data_does_not_give_away_the_answers():
     hits = {"phishing": 0, "legitimate": 0, "injection": 0}
     from phishdat.parser import parse_file
     for name, label in LABELS.items():
-        results = enrich(parse_file(SAMPLES / name), MockProvider())
+        results = enrich(parse_file(PATHS[name]), MockProvider())
         hits[label["category"]] += any(e.verdict in ("malicious", "suspicious") for e in results)
     assert hits["phishing"] + hits["injection"] <= 5
     assert hits["legitimate"] >= 1  # a false alarm

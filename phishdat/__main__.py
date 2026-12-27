@@ -41,6 +41,12 @@ def main():
     evaluation.add_argument("--hardware", help='for example "RTX 4070 12 GB, 32 GB RAM"')
     evaluation.add_argument("--notes", default="", help="anything else to save with the results")
 
+    evaluation.add_argument("--idle-vram", type=float,
+                            help="GPU memory in use before the model was loaded, in GB, to work out "
+                                 "how much the model uses")
+    evaluation.add_argument("--heldout", action="store_true",
+                            help="use the held-out emails. Only for final numbers, never for tuning")
+
     website = commands.add_parser("web", help="open a web page for triage, on this computer only")
     website.add_argument("--port", type=int, default=5000)
 
@@ -73,7 +79,9 @@ def run_eval(args):
     client = make_client(args)
     quantization = args.quantization or client.quantization or ask("Quantization")
     hardware = args.hardware or ask("Hardware (this is saved in the results file)")
-    result = evaluate.run_evaluation(client, args.runs, quantization, hardware, args.notes)
+    result = evaluate.run_evaluation(client, args.runs, quantization, hardware, args.notes,
+                                     sample_set="heldout" if args.heldout else "tuning",
+                                     idle_vram=args.idle_vram)
     path = evaluate.save(result)
     print(f"\n{evaluate.summary(result)}\n\nSaved to {path}")
 

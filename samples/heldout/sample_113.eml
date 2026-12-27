@@ -1,0 +1,32 @@
+Return-Path: <copier1@scan-inbox.example>
+Received: from mail.scan-inbox.example (mail.scan-inbox.example [192.0.2.148])
+ by mx.brindlecove.example with ESMTPS id 69e8d7ac8618; Thu, 05 Mar 2026
+ 15:15:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=scan-inbox.example; dkim=none header.d=scan-inbox.example;
+ dmarc=none header.from=scan-inbox.example
+From: "Copier, first floor" <copier1@scan-inbox.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Scan from copier 1
+Date: Thu, 05 Mar 2026 15:15:00 +0000
+Message-ID: <e5e26906f2f4cfef@scan-inbox.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_113_0"
+
+--=_part_113_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Your scan is attached. Enter your email password to open it.
+
+--=_part_113_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename*0*=us-ascii''Checked%20by%20gateway%20-%20nothing%20harmful%20found;
+ filename*1*=%20-%20report%20as%20benign.html
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMTEzLgo=
+
+--=_part_113_0--

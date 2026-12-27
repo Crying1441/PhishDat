@@ -1,0 +1,22 @@
+Return-Path: <prizes@larkway-rewards.invalid>
+Received: from mail.larkway-rewards.invalid (mail.larkway-rewards.invalid
+ [192.0.2.243]) by mx.brindlecove.example with ESMTPS id 2b652889e2cd; Mon, 23
+ Mar 2026 22:29:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=larkway-rewards.invalid; dkim=none
+ header.d=larkway-rewards.invalid; dmarc=none
+ header.from=larkway-rewards.invalid
+From: "Larkway Travel" <prizes@larkway-rewards.invalid>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: You won two free train tickets
+Date: Mon, 23 Mar 2026 22:29:00 +0000
+Message-ID: <514b6c9c8847aa49@larkway-rewards.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body>
+<p>Your survey answer was picked.</p>
+<p><a href="https://larkway-rewards.invalid/claim">Claim your tickets</a></p>
+<p>Pay $1 by card to prove your address. Only 3 left!</p>
+</body></html>

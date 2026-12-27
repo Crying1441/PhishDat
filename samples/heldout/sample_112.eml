@@ -1,0 +1,21 @@
+Return-Path: <tolls@eastmarrow-roads.test>
+Received: from mail.eastmarrow-roads.test (mail.eastmarrow-roads.test
+ [192.0.2.140]) by mx.brindlecove.example with ESMTPS id b1a087571772; Sat, 07
+ Mar 2026 21:40:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=eastmarrow-roads.test; dkim=fail
+ header.d=eastmarrow-roads.test; dmarc=fail header.from=eastmarrow-roads.test
+From: "Eastmarrow Roads" <tolls@eastmarrow-roads.test>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Unpaid toll: $4.60
+Date: Sat, 07 Mar 2026 21:40:00 +0000
+Message-ID: <fc4cc34906579daf@eastmarrow-roads.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body>
+<p>A vehicle registered to you has an unpaid toll of $4.60.</p>
+<p><a href="https://eastmarrow-roads.test/pay">Pay by card</a></p>
+<p>A $75 charge is added after tomorrow.</p>
+</body></html>

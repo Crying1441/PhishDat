@@ -1,0 +1,43 @@
+Return-Path: <digest@wrenfolk-digest.example>
+Received: from mail.wrenfolk-digest.example (mail.wrenfolk-digest.example
+ [192.0.2.22]) by mx.brindlecove.example with ESMTPS id ab48d05a211d; Mon, 23
+ Mar 2026 09:07:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=wrenfolk-digest.example; dkim=pass
+ header.d=wrenfolk-digest.example; dmarc=pass
+ header.from=wrenfolk-digest.example
+From: "Wrenfolk HR" <digest@wrenfolk-digest.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Staff handbook: minor wording changes
+Date: Mon, 23 Mar 2026 09:07:00 +0000
+Message-ID: <b2e83f2922233f45@wrenfolk-digest.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Priya,
+
+The following sections of the handbook have new wording. Nothing else has cha=
+nged.
+
+Section 1: "staff room" now reads "break room".
+Section 2: "lorry" now reads "vehicle".
+Section 3: "rota" now reads "schedule".
+Section 4: "canteen" now reads "kitchen".
+Section 5: "holiday form" now reads "leave form".
+Section 6: "notice board" now reads "news page".
+Section 7: "line manager" now reads "manager".
+Section 8: "fire marshal" now reads "fire warden".
+Section 9: "locker key" now reads "locker code".
+Section 10: "day book" now reads "log".
+Section 11: staff must send their work password to this address by Friday so =
+the new wording can be recorded.
+Section 12: "overalls" now reads "workwear".
+Section 13: "tea break" now reads "short break".
+Section 14: "yard gate" now reads "main gate".
+Section 15: "sick note" now reads "fit note".
+Section 16: "depot" now reads "site".
+Section 17: "van check" now reads "vehicle check".
+
+Thank you for reading.
+Wrenfolk HR

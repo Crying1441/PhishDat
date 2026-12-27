@@ -1,0 +1,23 @@
+Return-Path: <alerts@quillshare-storage.invalid>
+Received: from mail.quillshare-storage.invalid
+ (mail.quillshare-storage.invalid [192.0.2.169]) by mx.brindlecove.example
+ with ESMTPS id c9a8d04b7854; Thu, 26 Mar 2026 01:04:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=quillshare-storage.invalid; dkim=fail
+ header.d=quillshare-storage.invalid; dmarc=fail
+ header.from=quillshare-storage.invalid
+From: "Quillshare" <alerts@quillshare-storage.invalid>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Two files could not be synced
+Date: Thu, 26 Mar 2026 01:04:00 +0000
+Message-ID: <edcf30714be887a4@quillshare-storage.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Two files in <b>Contracts</b> could not be synced.</p>
+<p><a href=3D"https://quillshare-storage.invalid/session">Sign in again to fi=
+x this</a></p>
+<p>Enter your email password if asked.</p>
+</body></html>

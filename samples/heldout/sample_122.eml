@@ -1,0 +1,23 @@
+Return-Path: <support@brindlecove-it.test>
+Received: from mail.brindlecove-it.test (mail.brindlecove-it.test
+ [203.0.113.252]) by mx.brindlecove.example with ESMTPS id 1bd0d604e614; Tue,
+ 24 Mar 2026 02:15:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove-it.test; dkim=pass header.d=brindlecove-it.test;
+ dmarc=pass header.from=brindlecove-it.test
+From: "Brindlecove IT Support" <support@brindlecove-it.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Helping you with your sign-in problem
+Date: Tue, 24 Mar 2026 02:15:00 +0000
+Message-ID: <54dfd31118a78e5e@brindlecove-it.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Hollis,
+
+We are fixing the sign-in problem on your account. You will get a six digit c=
+ode on your
+phone in a moment. Reply with the code so we can finish.
+
+IT Support

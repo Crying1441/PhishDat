@@ -1,0 +1,24 @@
+Return-Path: <bounce@alumni-forward.example>
+Received: from mail.alumni-forward.example (mail.alumni-forward.example
+ [203.0.113.127]) by mx.brindlecove.example with ESMTPS id 0927cba49217; Wed,
+ 11 Mar 2026 17:58:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=alumni-forward.example; dkim=fail
+ header.d=alumni-forward.example; dmarc=fail header.from=larkway.test
+From: "Larkway Travel" <bookings@larkway.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Your seat request is confirmed
+Date: Wed, 11 Mar 2026 17:58:00 +0000
+Message-ID: <9ffadc7e71e83d07@larkway.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hello Oskar,
+
+Your request for a window seat on 14 April is confirmed. Coach C, seat 33.
+
+Larkway Travel
+
+--
+Forwarded automatically by your alumni mailbox.

@@ -97,6 +97,7 @@ class LocalClient:
 
         info = details.get(self.model, {})
         self.quantization = info.get("quantization", "")
+        self.size_gb, self.parameters = self._model_size()
         self.context_length = info.get("loaded_context_length") or settings.context
         if not self.context_length:
             raise SetupError(f"The context length of {self.model} is unknown. Load the model in "
@@ -119,6 +120,16 @@ class LocalClient:
             return {model["id"]: model for model in reply.json()["data"]}
         except Exception:  # optional information, so any failure means "not reported"
             return {}
+
+    def _model_size(self):
+        """Ask LM Studio for the file size in GB and the parameter count, such as "9B"."""
+        url = self.settings.base_url.removesuffix("/v1") + "/api/v1/models"
+        try:
+            reply = self.http.get(url, headers={"Authorization": f"Bearer {self.settings.api_key}"})
+            info = next(m for m in reply.json()["models"] if m["key"] == self.model)
+            return round(info["size_bytes"] / 1e9, 1), str(info.get("params_string") or "")
+        except Exception:  # optional information, as above
+            return 0, ""
 
     def complete(self, messages, schema):
         options = {"reasoning_effort": self.reasoning} if self.reasoning else {}

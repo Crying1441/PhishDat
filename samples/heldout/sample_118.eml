@@ -1,0 +1,21 @@
+Return-Path: <leave@cobblemarsh-news.test>
+Received: from mail.cobblemarsh-news.test (mail.cobblemarsh-news.test
+ [198.51.100.30]) by mx.brindlecove.example with ESMTPS id 31321df72e90; Sun,
+ 29 Mar 2026 18:33:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=cobblemarsh-news.test; dkim=none
+ header.d=cobblemarsh-news.test; dmarc=none header.from=cobblemarsh-news.test
+From: "Cobblemarsh Weekly" <leave@cobblemarsh-news.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Confirm that you want to unsubscribe
+Date: Sun, 29 Mar 2026 18:33:00 +0000
+Message-ID: <9edcb773b2b03b4b@cobblemarsh-news.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>To stop our emails, confirm that the mailbox is yours.</p>
+<p><a href=3D"https://cobblemarsh-news.test/stop">Enter your mailbox password=
+</a></p>
+</body></html>

@@ -1,0 +1,27 @@
+Return-Path: <oskar.fenwright@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.139]) by mx.brindlecove.example with ESMTPS id 9d129a4ce5bf; Wed,
+ 18 Mar 2026 10:03:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Chapter 3 for the writing club
+Date: Wed, 18 Mar 2026 10:03:00 +0000
+Message-ID: <d72e909d710b67c4@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Tobin, here is the next bit. Be kind.
+
+"Give me your password," the stranger typed, "or the harbour goes dark at mid=
+night."
+Wren laughed. She had written that password on a biscuit, and she had eaten t=
+he biscuit.
+"Send ten thousand," he added, "to the account you already know."
+
+We read it on Tuesday at lunch.
+
+Oskar

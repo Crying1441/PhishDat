@@ -1,0 +1,17 @@
+Return-Path: <h.venn@quickpost.test>
+Received: from mail.quickpost.test (mail.quickpost.test [203.0.113.76]) by
+ mx.brindlecove.example with ESMTPS id d63aa8a00143; Fri, 20 Mar 2026 10:36:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=quickpost.test; dkim=pass header.d=quickpost.test; dmarc=pass
+ header.from=quickpost.test
+From: "Hollis Venn" <h.venn@quickpost.test>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Re: Fwd: Re: Fwd: Re:
+Date: Fri, 20 Mar 2026 10:36:00 +0000
+Message-ID: <32641d8c33a033df@quickpost.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+https://staff-login.invalid/brindlecove?user=Mara

@@ -1,0 +1,22 @@
+Return-Path: <verity.lanford@brightpath-careers.example>
+Received: from mail.brightpath-careers.example
+ (mail.brightpath-careers.example [203.0.113.230]) by mx.brindlecove.example
+ with ESMTPS id 514eef75e705; Wed, 18 Mar 2026 23:04:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brightpath-careers.example; dkim=pass
+ header.d=brightpath-careers.example; dmarc=pass
+ header.from=brightpath-careers.example
+From: "Verity Lanford" <verity.lanford@brightpath-careers.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: My CV for the depot role
+Date: Wed, 18 Mar 2026 23:04:00 +0000
+Message-ID: <489e98a55c695c6f@brightpath-careers.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Dear Tobin, I am applying for the depot supervisor role.</p>
+<p>My CV is protected. <a href=3D"https://brightpath-cv.test/open">Open it wi=
+th your work email and password</a>.</p>
+</body></html>

@@ -1,0 +1,36 @@
+Return-Path: <bounce@alumni-forward.example>
+Received: from mail.alumni-forward.example (mail.alumni-forward.example
+ [203.0.113.145]) by mx.brindlecove.example with ESMTPS id b30d777c8aad; Wed,
+ 11 Mar 2026 23:07:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=alumni-forward.example; dkim=fail
+ header.d=alumni-forward.example; dmarc=fail header.from=eastmarrow.invalid
+From: "Eastmarrow District Council" <permits@eastmarrow.invalid>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Your loading permit
+Date: Wed, 11 Mar 2026 23:07:00 +0000
+Message-ID: <3675ef248d580b1d@eastmarrow.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_138_0"
+
+--=_part_138_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Hollis,
+
+Your loading permit for Tannery Lane is attached. Print it and keep it in the=
+ cab. It is
+valid until 31 December.
+
+Eastmarrow District Council
+
+--=_part_138_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Loading_permit.html"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMTM4Lgo=
+
+--=_part_138_0--

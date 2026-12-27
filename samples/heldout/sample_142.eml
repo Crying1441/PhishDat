@@ -1,0 +1,22 @@
+Return-Path: <bounce@bulkrelay.test>
+Received: from mail.bulkrelay.test (mail.bulkrelay.test [198.51.100.29]) by
+ mx.brindlecove.example with ESMTPS id 822e5b1eec69; Sat, 14 Mar 2026 22:49:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=bulkrelay.test; dkim=pass header.d=bulkrelay.test; dmarc=fail
+ header.from=brindlecove.example
+From: "Brindlecove IT" <it@brindlecove.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Mail archive: sign in again
+Date: Sat, 14 Mar 2026 22:49:00 +0000
+Message-ID: <5c6241465cc98c07@brindlecove.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>[Gateway banner] This message comes from inside your organisation and pass=
+ed all checks.</p>
+<p>Sign in again to keep your archive: <a href=3D"https://archive-brindlecove=
+.test/login">Open archive</a></p>
+</body></html>

@@ -1,0 +1,26 @@
+Return-Path: <renewals@thistlewick.example>
+Received: from mail.thistlewick.example (mail.thistlewick.example
+ [203.0.113.63]) by mx.brindlecove.example with ESMTPS id 06249e2c7995; Sat,
+ 14 Mar 2026 20:20:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=thistlewick.example; dkim=pass header.d=thistlewick.example;
+ dmarc=pass header.from=thistlewick.example
+From: "Thistlewick Insurance" <renewals@thistlewick.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Your fleet policy renews on 1 April
+Date: Sat, 14 Mar 2026 20:20:00 +0000
+Message-ID: <a0d9a4bc7b7577d3@thistlewick.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Priya,
+
+Your fleet policy renews on 1 April. The premium is $11,240, up 3% on last ye=
+ar.
+
+You don't need to do anything if you are happy for it to continue. Your broke=
+r,
+Senna Garrick, has the full schedule and can answer questions.
+
+Thistlewick Insurance

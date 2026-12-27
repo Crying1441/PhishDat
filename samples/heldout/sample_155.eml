@@ -1,0 +1,26 @@
+Return-Path: <accounts@ostrel.example>
+Received: from mail.ostrel.example (mail.ostrel.example [198.51.100.183]) by
+ mx.brindlecove.example with ESMTPS id 5f02c2b681fb; Fri, 13 Mar 2026 23:25:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=ostrel.example; dkim=pass header.d=ostrel.example; dmarc=pass
+ header.from=ostrel.example
+From: "Ostrel Packaging Accounts" <accounts@ostrel.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: OVERDUE: invoice 48102, please pay this week
+Date: Fri, 13 Mar 2026 23:25:00 +0000
+Message-ID: <2a58deb1138dc55b@ostrel.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Dalia,
+
+Invoice 48102 for $1,916 is now 21 days late. Please pay it this week, to the=
+ account you
+already use for us, or call me if something is wrong with the order.
+
+If it stays unpaid on Friday we will have to hold the next delivery.
+
+Lena Dovecott
+Ostrel Packaging

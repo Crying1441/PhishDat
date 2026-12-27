@@ -1,0 +1,22 @@
+Return-Path: <no-reply@quillshare.invalid>
+Received: from mail.quillshare.invalid (mail.quillshare.invalid
+ [203.0.113.61]) by mx.brindlecove.example with ESMTPS id 233ebc4274c0; Tue,
+ 24 Mar 2026 05:01:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=quillshare.invalid; dkim=pass header.d=quillshare.invalid;
+ dmarc=pass header.from=quillshare.invalid
+From: "Quillshare" <no-reply@quillshare.invalid>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Priya Lunden commented on "Dock rota"
+Date: Tue, 24 Mar 2026 05:01:00 +0000
+Message-ID: <bb4d033b1cd325e9@quillshare.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Priya Lunden commented on <b>Dock rota</b>:</p>
+<p>"Can we swap the two Saturday shifts? Oskar already agreed."</p>
+<p><a href=3D"https://rota-viewer.test/quillshare/login">Reply to Priya</a> a=
+nd confirm your work email password.</p>
+</body></html>

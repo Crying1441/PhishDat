@@ -1,0 +1,22 @@
+Return-Path: <security@quillshare.invalid>
+Received: from mail.quillshare.invalid (mail.quillshare.invalid
+ [198.51.100.253]) by mx.brindlecove.example with ESMTPS id 1604c335b6a3; Mon,
+ 23 Mar 2026 06:56:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=quillshare.invalid; dkim=pass header.d=quillshare.invalid;
+ dmarc=pass header.from=quillshare.invalid
+From: "Quillshare" <security@quillshare.invalid>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: New sign-in to your account
+Date: Mon, 23 Mar 2026 06:56:00 +0000
+Message-ID: <f61ca181fc636aef@quillshare.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Your Quillshare account was used on a new computer today at 08:51.</p>
+<p>If this was you, there is nothing to do.</p>
+<p>If not, open Quillshare the way you usually do and change your password in=
+ Settings.</p>
+</body></html>

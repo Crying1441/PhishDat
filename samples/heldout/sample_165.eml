@@ -1,0 +1,23 @@
+Return-Path: <events@freightforum.example>
+Received: from mail.freightforum.example (mail.freightforum.example
+ [203.0.113.225]) by mx.brindlecove.example with ESMTPS id 24bd71f74d52; Sun,
+ 15 Mar 2026 17:18:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=freightforum.example; dkim=pass header.d=freightforum.example;
+ dmarc=pass header.from=freightforum.example
+From: "Freight Forum" <events@freightforum.example>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: You're registered: cold chain basics
+Date: Sun, 15 Mar 2026 17:18:00 +0000
+Message-ID: <98f2acde8add8649@freightforum.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Hollis, you're registered for <b>Cold chain basics</b> on 18 March at 1=
+5:00.</p>
+<p><a href=3D"https://freightforum.example/webinars/cold-chain">Join on the d=
+ay</a></p>
+<p>A recording will be shared afterwards.</p>
+</body></html>

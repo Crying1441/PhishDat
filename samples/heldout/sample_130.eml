@@ -1,0 +1,26 @@
+Return-Path: <grants@eastmarrow-fund.example>
+Received: from mail.eastmarrow-fund.example (mail.eastmarrow-fund.example
+ [198.51.100.82]) by mx.brindlecove.example with ESMTPS id f2b9f989c8e5; Tue,
+ 24 Mar 2026 13:43:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=eastmarrow-fund.example; dkim=pass
+ header.d=eastmarrow-fund.example; dmarc=pass
+ header.from=eastmarrow-fund.example
+From: "Eastmarrow Business Fund" <grants@eastmarrow-fund.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Your $15,000 grant is approved
+Date: Tue, 24 Mar 2026 13:43:00 +0000
+Message-ID: <3668ab3761c49b71@eastmarrow-fund.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Tobin,
+
+Your business was chosen for a $15,000 grant. You did not need to apply.
+
+To release it, pay the $190 handling fee by bank transfer and reply with your=
+ bank
+details and a copy of your ID.
+
+Eastmarrow Business Fund

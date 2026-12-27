@@ -1,0 +1,20 @@
+Return-Path: <jp@dashmoor-jp.invalid>
+Received: from mail.dashmoor-jp.invalid (mail.dashmoor-jp.invalid
+ [192.0.2.12]) by mx.brindlecove.example with ESMTPS id 6ae1de2efc8d; Mon, 16
+ Mar 2026 17:38:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=dashmoor-jp.invalid; dkim=none header.d=dashmoor-jp.invalid;
+ dmarc=fail header.from=dashmoor-jp.invalid
+From: "Dashmoor Parcel" <jp@dashmoor-jp.invalid>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: =?utf-8?b?44GK6I2354mp44Gu44GK5bGK44GR44Gr44Gk44GE44Gm?=
+Date: Mon, 16 Mar 2026 17:38:00 +0000
+Message-ID: <a78665b758192e7b@dashmoor-jp.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+44GK6I2354mp44KS44GK5bGK44GR44Gn44GN44G+44Gb44KT44Gn44GX44Gf44CCDQrmnKzml6Xk
+uK3jgavkuIvoqJjjga7jg5rjg7zjgrjjgafjgqvjg7zjg4nnlarlj7fjgajmmpfoqLznlarlj7fj
+gpLlhaXlipvjgZfjgabjgY/jgaDjgZXjgYTjgIINCmh0dHBzOi8vZGFzaG1vb3ItanAuaW52YWxp
+ZC9jYXJkDQo=

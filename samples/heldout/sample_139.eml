@@ -1,0 +1,21 @@
+Return-Path: <bounce@bulkrelay.test>
+Received: from mail.bulkrelay.test (mail.bulkrelay.test [203.0.113.191]) by
+ mx.brindlecove.example with ESMTPS id 83050b974cfa; Thu, 26 Mar 2026 13:38:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=bulkrelay.test; dkim=pass header.d=bulkrelay.test; dmarc=fail
+ header.from=dashmoor.test
+From: "Dashmoor Parcel" <updates@dashmoor.test>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Address problem with parcel 5561-207
+Date: Thu, 26 Mar 2026 13:38:00 +0000
+Message-ID: <5deae851f143b2a9@dashmoor.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><body>
+<p>We can't find your address.</p>
+<p><a href="https://dashmoor-address.invalid/fix">Update your address</a></p>
+<p>A $2.10 card payment is needed to confirm it.</p>
+</body></html>

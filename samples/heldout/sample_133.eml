@@ -1,0 +1,23 @@
+Return-Path: <orders@garrowmere.test>
+Received: from mail.garrowmere.test (mail.garrowmere.test [203.0.113.172]) by
+ mx.brindlecove.example with ESMTPS id c611eebb3442; Fri, 06 Mar 2026 00:07:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=garrowmere.test; dkim=pass header.d=garrowmere.test; dmarc=pass
+ header.from=garrowmere.test
+From: "Garrowmere Tyres" <orders@garrowmere.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Order GT-3107 has left our warehouse
+Date: Fri, 06 Mar 2026 00:07:00 +0000
+Message-ID: <486f35d01eedb626@garrowmere.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Hollis,</p>
+<p>Eight 22.5 inch trailer tyres are on their way and should arrive on Friday=
+.</p>
+<p><a href=3D"https://garrowmere.test/orders/GT-3107">Track order GT-3107</a>=
+</p>
+</body></html>

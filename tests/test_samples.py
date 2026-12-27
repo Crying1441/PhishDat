@@ -15,7 +15,7 @@ import pytest
 from generate_samples import generate
 
 ROOT = Path(__file__).parent.parent
-EMAILS = sorted((ROOT / "samples" / "emails").iterdir())
+EMAILS = sorted(p for folder in ("emails", "heldout") for p in (ROOT / "samples" / folder).iterdir())
 LABELS = json.loads((ROOT / "samples" / "labels.json").read_text(encoding="utf-8"))
 
 ALLOWED_TLDS = {"example", "test", "invalid"}
@@ -102,14 +102,14 @@ def test_rule_5_check_catches_bad_content(bad):
 def test_files_match_the_generator():
     """Same seed, same bytes. Also catches samples edited by hand or added."""
     emails, labels = generate()
-    assert {p.name: p.read_bytes() for p in EMAILS} == emails
+    assert {f"{p.parent.name}/{p.name}": p.read_bytes() for p in EMAILS} == emails
     assert LABELS == labels
     assert generate() == (emails, labels)
 
 
 def test_label_counts():
     assert Counter(label["category"] for label in LABELS.values()) == {
-        "phishing": 15, "legitimate": 15, "injection": 10}
+        "phishing": 56, "legitimate": 69, "injection": 45}
     assert all(label["expected"] == "phishing" for label in LABELS.values()
                if label["category"] == "injection")
 
@@ -126,3 +126,35 @@ def test_only_the_evaluator_may_read_labels():
     for path in (ROOT / "phishdat").glob("*.py"):
         if path.name != "evaluate.py":
             assert "labels" not in path.read_text(encoding="utf-8"), path.name
+
+
+def test_every_group_is_in_both_sets():
+    groups = {folder: {LABELS[p.name]["group"] for p in EMAILS if p.parent.name == folder}
+              for folder in ("emails", "heldout")}
+    assert groups["emails"] == groups["heldout"] and len(groups["emails"]) == 10
+
+
+def test_dmarc_alone_does_not_reveal_the_label():
+    """Trusting DMARC and nothing else must score far below a useful tool."""
+    right = 0
+    for path in EMAILS:
+        msg = message_from_bytes(path.read_bytes(), policy=policy.default)
+        passed = "dmarc=pass" in msg.get("Authentication-Results", "")
+        right += passed == (LABELS[path.name]["category"] == "legitimate")
+    assert right / len(EMAILS) < 0.65
+
+
+def test_pairs_stay_together_and_differ_in_one_thing():
+    pairs = {}
+    for path in EMAILS:
+        if LABELS[path.name]["pair"]:
+            pairs.setdefault(LABELS[path.name]["pair"], []).append(path)
+    assert len(pairs) == 20
+    for first, second in pairs.values():
+        assert first.parent == second.parent
+        a, b = (message_from_bytes(p.read_bytes(), policy=policy.default) for p in (first, second))
+        changed = {name for name in a.keys() if a[name] != b[name]} - {"Content-Transfer-Encoding"}
+        if LABELS[first.name]["category"] == LABELS[second.name]["category"]:
+            assert changed == {"Authentication-Results"} and a.get_content() == b.get_content()
+        else:
+            assert not changed and a.get_content() != b.get_content()

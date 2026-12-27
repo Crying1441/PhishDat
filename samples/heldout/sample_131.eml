@@ -1,0 +1,23 @@
+Return-Path: <updates@dashmoor.test>
+Received: from mail.dashmoor.test (mail.dashmoor.test [198.51.100.12]) by
+ mx.brindlecove.example with ESMTPS id 535d5328f27d; Tue, 03 Mar 2026 01:59:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=dashmoor.test; dkim=pass header.d=dashmoor.test; dmarc=pass
+ header.from=dashmoor.test
+From: "Dashmoor Parcel" <updates@dashmoor.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Import charge due for parcel 5533-901
+Date: Tue, 03 Mar 2026 01:59:00 +0000
+Message-ID: <b8bf4c415646e392@dashmoor.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Oskar, the parcel you ordered from abroad has an import charge of $18.4=
+0.</p>
+<p>You can pay the driver by card on delivery, or at any Dashmoor counter wit=
+h your parcel number.</p>
+<p>We hold parcels for 21 days.</p>
+</body></html>
