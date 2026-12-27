@@ -1,61 +1,70 @@
-# Roadmap
+# Roadmap 2: does PhishDat make the model better?
 
-**All six planned steps are built. Now we are testing with real models.**
+[Roadmap 1](docs/ROADMAP_1.md) is finished. This one has three parts: measure, improve, prove.
 
-## Model tests
+## Where we stand
 
-| Model | Version 7 | Versions 1 to 5 | Held-back emails |
-|---|---|---|---|
-| Qwen4 35B | ✅ Done | Not yet | Not yet |
-| qwen3.5-9b | Not yet | Not yet | Not yet |
-| gpt-oss-20b | Not yet | Not yet | Not yet |
+With Qwen4 35B, PhishDat judged 103 of 110 emails right. The same model with a simple prompt got 99.
 
-Version 6 needs no run of its own, because it judges emails exactly like version 7. The scores so far are in [Results](docs/RESULTS.md).
+- **The gap is too small to prove anything.** There's a 29% chance that it's luck.
+- **All 7 mistakes were legitimate emails called "suspicious".** No attack was missed.
+- **Two of them came from our own warnings.** The model had both right until our code added them.
 
-**Our limit is hardware.** Everything runs on one home PC with a 16 GB graphics card and 64 GB of DDR5 RAM, so we can't test bigger models. Renting larger hardware isn't planned for now.
+A strong model already reads well. So PhishDat has to give it what the email alone doesn't show: who normally writes to you, why a sender check failed, and a second look when the answer is unsure.
 
-## What's next
+## Part 1: Measure
 
-1. **Finish the model tests** in the table above.
-2. **Fewer false alarms.** Legitimate email that fails the DMARC sender check is often called suspicious. This is the biggest weakness left.
-3. **Run the drafted queries** in Azure Data Explorer. So far only their structure is tested.
-4. **Test emails written by someone else,** who hasn't seen the code.
+Next up, starting 28 December 2026.
 
-**Ideas for later**
-
-- Unwrap links rewritten by services such as Safe Links. Until then, a rewritten link can look like it goes to a different site than its text shows.
-- Give credit to an original email that arrives in a report from inside your own organization, if that can be proven safely.
-
-**Not planned:** reading QR codes and images. It would need new packages and a change to the safety rules.
-
-## What's built
-
-| Step | What it added | What we learned |
+| Test | Question | Time |
 |---|---|---|
-| 1. Trickier test emails | 130 new emails, for 170 in total | In the first 40, just trusting the DMARC check got 85% right |
-| 2. Impersonation checks | Spots lookalike domains and borrowed names, using your own trusted list | The biggest jump for the code rules: 23% to 65% of attacks flagged |
-| 3. Fewer false alarms | The AI also sees good signs, and learns harmless reasons for failed checks | Not proven yet. Running versions 1 to 5 will show how much this step helped |
-| 4. Which defense does the work | `eval --breakdown` adds one defense at a time | With Qwen4 35B, it's the guidance in the prompt |
-| 5. Emails attached to reports | Every attached email is judged, and the worst verdict counts | It needed a narrow exception to safety rule 6 |
-| Extra: attacking our own tool | Fixes for 86 attacks we tried on version 5 | Broken HTML could hide a whole message |
-| 6. Campaign view | Groups related reports, with one ticket note and one set of queries | A forged address could pull in honest email. Fixed |
+| Raw email on Qwen4 35B | How good is the model without PhishDat? | 6 minutes |
+| Versions 1 to 5 on Qwen4 35B | Which version helped most? | 1 hour |
+| Raw email and version 7 on gpt-oss-20b and qwen3.5-9b | Does PhishDat help weaker models more? | 1.5 hours |
+| Versions 1 to 5 on gpt-oss-20b and qwen3.5-9b | Which version helped them most? | 5 hours |
 
-More detail is in the [testing log](TESTING.md) and [progress by version](PROGRESS.md).
+**To build first:** the raw email test. So far, even the simple prompt got its emails from PhishDat's reader. This test takes PhishDat away completely. We'll also save the model's reasons, so we can see why it was wrong, and show the chance that a gap is luck.
 
-## Rules for the final model runs
+## Part 2: Improve
 
-Written before any model ran on the new emails, so they can't be bent to fit the results.
+One step at a time, each as a new version. **A step stays only if it helps.** Otherwise we take it out, which keeps the code small.
 
-1. Detection code, prompts, emails and rating limits are frozen first. A test fails if they change without a new version.
-2. Every version runs on the same emails, with the same models, settings and three runs per email. For older versions, check out the git tag (`v1`, `v2` and so on), then copy in the current `samples` folder and `trusted.example.json`.
-3. The newest version also runs with `--breakdown`, and with `--no-trusted-list` to show how much the list helps.
-4. The held-out emails are used once, at the very end, and only for the newest version. If anything is changed after that, the README must say so.
-5. All results are published, good or bad. A run is repeated only if it broke, such as a lost connection, and the README says so.
-6. If a version makes things worse, PROGRESS.md shows it.
+| Step | What it adds | Why |
+|---|---|---|
+| 1. Fairer signs | Explains harmless causes, such as newsletter tracking or forwarding, instead of only warning | Three of our warnings hit 7 legitimate emails and only 1 attack |
+| 2. Real Outlook mail | Reads links rewritten by Safe Links, and Microsoft's own check for forwarded mail | Today, such a link can stop an honest forwarded email from ever being called benign |
+| 3. Sender history | Learns from a folder of good email who writes to you. It stays on your computer | 4 of the 7 mistakes were from suppliers missing from the trusted list |
+| 4. Second look | Asks one more question when the answer is "suspicious" without a strong warning | Across three models, 61 of 65 "suspicious" answers were about legitimate email |
+| 5. Solved examples | Shows the model a few solved emails in the prompt | The guidance in the prompt has done most of the work so far, so we build on it |
+| 6. AI instructions in any language | Asks the model to look for them separately. Only built if our 86 old attacks fool a real model | Our code only knows common English phrases |
 
-**Suggested:** a small blind set, written by someone who hasn't seen the code or the other emails.
+## Part 3: Prove
 
-## Decisions made
+**What counts as proof,** written before any of these tests ran:
 
-1. A legitimate email that fails DMARC and has another odd sign may be called "benign" or "suspicious", but not "phishing". These emails are scored as their own group.
-2. PhishDat may read an attached email as text, in memory only. Its attachments are only hashed.
+1. The same model judges the same emails with PhishDat, and with only the raw email and a simple prompt.
+2. The emails are new. The 110 we tune on don't count.
+3. PhishDat fixes more emails than it breaks, with less than a 5% chance that it's luck.
+4. No score drops to a lower rating.
+
+We publish the result either way.
+
+| Test | Details |
+|---|---|
+| New, harder emails | We fix the kinds and the number before part 2, and make the emails after it, so nobody can tune for them. Each attack gets a legitimate twin |
+| Emails by someone else | About 30, from a person who hasn't seen the code |
+| Small model against big model | Can a small model with PhishDat match Qwen4 35B without it? |
+| A person with and without PhishDat | 20 reports each way, to compare time and mistakes |
+| The 60 held-back emails | One run, at the very end |
+| The drafted queries | A run in Azure Data Explorer. So far only their structure is tested |
+
+At today's gap, we'd need about 430 new emails. A bigger gap needs fewer.
+
+## Not now
+
+- **Training our own model.** It would learn the habits of our made-up emails, and score well here without being better on real mail.
+- **Bigger models.** Everything runs on one home PC with a 16 GB graphics card and 64 GB of DDR5 RAM.
+- **Reading QR codes and images.** It needs new packages and a change to the safety rules. A warning when an email asks you to scan something is possible later.
+- **Extra trust for original emails inside a report** from your own organization, until that can be proven safely.
+
+The [rules for the model runs](docs/RESULTS.md#rules-for-the-model-runs) still apply.

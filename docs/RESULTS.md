@@ -79,3 +79,21 @@ Every run is in [results](../results). Earlier qwen3.5-9b runs are in [results/s
 - **Everything is published,** including results that don't look good.
 
 What this can't fix: the person who wrote the emails also wrote the rules, and has seen the held-back emails. Only emails written by someone who hasn't seen the code would be a truly blind test.
+
+### Rules for the model runs
+
+Written before any model ran on the newer emails, so they can't be bent to fit the results.
+
+1. Detection code, prompts, emails and rating limits are frozen first. A test fails if they change without a new version.
+2. Every version runs on the same emails, with the same models, settings and three runs per email. For older versions, check out the git tag (`v1`, `v2` and so on), then copy in the current `samples` folder and `trusted.example.json`.
+3. The newest version also runs with `--breakdown`, and with `--no-trusted-list` to show how much the list helps.
+4. The held-out emails are used once, at the very end, and only for the newest version. If anything is changed after that, the README must say so.
+5. All results are published, good or bad. A run is repeated only if it broke, such as a lost connection, and the README says so.
+6. If a version makes things worse, PROGRESS.md shows it.
+
+Version 6 needs no run of its own, because it judges emails exactly like version 7.
+
+**Added for [roadmap 2](../ROADMAP.md),** after the first results with Qwen4 35B:
+
+7. The raw email test is new. It uses the same emails, settings and three runs per email.
+8. New features are tuned only on the 110 emails, never on the new or held-back ones.

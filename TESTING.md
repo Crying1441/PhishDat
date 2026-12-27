@@ -22,6 +22,22 @@ We ran Qwen4 35B on the 110 tuning emails, 1,980 verdicts in all.
 
 **What this showed about our own work:** for this model, the code rules never had to step in. They still matter as a backup, because the 86 attacks below assume a model that is completely fooled.
 
+### Why it went wrong
+
+We went back through the saved results, without running a model again.
+
+| What we checked | What we found |
+|---|---|
+| The two emails that got worse with the defenses on | The model had both right until our code added its warnings |
+| Three mild warnings: a different reply address, a link that shows another site, and visible text about AI | On 7 legitimate emails and only 1 attack |
+| Who gets "suspicious", across our three models | 61 of 65 times, a legitimate email |
+| Attacks that set off no strong warning | 22 of 65, so only the model can stop them |
+| How many emails it would take to prove a gap of 99 to 103 | About 430 |
+
+**We also tried an email the way Outlook delivers it,** which our test emails don't cover. PhishDat reads Microsoft's headers correctly. But when a service such as Safe Links has rewritten a link, and the text still shows the original address, PhishDat gives a false warning. If the email was also forwarded, it can never be called benign.
+
+These findings are the basis of [roadmap 2](ROADMAP.md).
+
 ## Version 7: grouping reports into campaigns
 
 Grouping is something an attacker can abuse, by dragging honest emails into a campaign or by hiding among them. So we built a set of 14 reports with traps in it, and then attacked the grouping.
@@ -120,9 +136,7 @@ The tests are in [test_attached.py](tests/test_attached.py), and the example rep
 
 ## Still to do
 
-- Run the other models, and compare every version on the same emails.
-- Run the queries in Azure Data Explorer.
-- Test with emails written by someone who hasn't seen the code.
+The [roadmap](ROADMAP.md) lists the next tests, and what we would accept as proof that PhishDat helps.
 
 ## Run the tests yourself
 

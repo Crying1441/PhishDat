@@ -178,6 +178,7 @@ gpt-oss-20b can't turn its thinking off, so it ran at the lowest level. These ar
 - **Code rules are a weak backup.** They look for common English phrases, so other languages and polite wording get past them. Without a trusted list, they catch all 10 of the first injections but only 3 of the 18 newer ones. We don't add phrases just to pass our own emails, because that would prove nothing. The prompt is the main defense.
 - **Lookalike checks need your `trusted.json`.** Without it, PhishDat only spots foreign letters and a fake address shown as the sender's name. With the example list, they give a strong warning on 38 of the 65 attacks we tune on, and on no legitimate email. They can't help with a hacked account that uses its real address, or with a lookalike of a company you didn't list.
 - **Good signs can mislead.** 14 of those 65 attacks pass the DMARC check without a strong warning, so the AI is told something good about them. Qwen4 35B still caught them all. The other models haven't been tested on this.
+- **Rewritten links cause false alarms.** Services such as Safe Links put their own address in front, so a link seems to go somewhere other than it says.
 - **Images and files aren't read.** An email that is only a picture gets "needs manual review", but a QR code next to ordinary text goes unnoticed.
 - **Some hidden text isn't recognized as hidden,** such as text that only Outlook hides. It is still analyzed.
 - **A real email looks a little worse inside a report** than on its own, because its sender checks can't be confirmed there.
@@ -196,7 +197,7 @@ gpt-oss-20b can't turn its thinking off, so it ran at the lowest level. These ar
 | [All results](docs/RESULTS.md) | Every score so far, and how to test your own model |
 | [Progress](PROGRESS.md) | How detection changed with each version |
 | [Testing log](TESTING.md) | What we tried, including what broke |
-| [Roadmap](ROADMAP.md) | What's done and what's next |
+| [Roadmap](ROADMAP.md) | What we're testing and building next |
 | [Safety rules](CLAUDE.md) | The rules this project never breaks |
 | [Security](SECURITY.md) | How to report a problem |
 
