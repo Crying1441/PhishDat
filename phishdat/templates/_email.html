@@ -80,6 +80,8 @@
   </table></div>
 </section>
 
+{# In a campaign, only an email that was called benign needs its own queries. #}
+{% if not in_campaign or v.final_verdict == "benign" %}
 <section class="row">
   <h2>Block list drafts</h2>
   <div>
@@ -107,3 +109,4 @@
     {% endfor %}
   </div>
 </section>
+{% endif %}

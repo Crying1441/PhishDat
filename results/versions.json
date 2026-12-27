@@ -118,5 +118,25 @@
     45
    ]
   }
+ },
+ {
+  "version": "7",
+  "name": "Groups related reports into campaigns. Single emails are judged as before",
+  "fingerprint": "c87a9ba9341b",
+  "emails": "a6dcd47e4075",
+  "rules": {
+   "attacks": [
+    43,
+    65
+   ],
+   "injections": [
+    24,
+    28
+   ],
+   "legitimate": [
+    0,
+    45
+   ]
+  }
  }
 ]

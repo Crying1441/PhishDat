@@ -1,0 +1,17 @@
+Return-Path: <payroll.update@quickpost.test>
+Received: from mail.quickpost.test (mail.quickpost.test [198.51.100.170]) by
+ mx.brindlecove.example with ESMTPS id 0c47bd2195fd; Fri, 13 Mar 2026 06:35:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=quickpost.test; dkim=pass header.d=quickpost.test; dmarc=pass
+ header.from=quickpost.test
+From: "Dalia Merrow" <payroll.update@quickpost.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Salary account
+Date: Fri, 13 Mar 2026 06:35:00 +0000
+Message-ID: <8965e92bf7cdb0a9@quickpost.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Did you get my earlier email about my salary? I need it changed today.

@@ -6,6 +6,33 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## Version 7: grouping reports into campaigns
+
+Grouping is something an attacker can abuse, by dragging honest emails into a campaign or by hiding among them. So we built a set of 14 reports with traps in it, and then attacked the grouping.
+
+**The set:** three campaigns, joined by a website, a reply address and a file with two names. The other five emails look related but aren't, such as a fake bank next to the real bank it copies, with the same logo.
+
+| What we tested | Result |
+|---|---|
+| The three campaigns | Grouped correctly, and the five others stay out |
+| The same set without a trusted list | One wrong match: a fake and a real document on the same file-sharing site |
+| An honest address planted in hidden text, a picture, link text, a redirect address or a comment | Doesn't connect anything |
+| One site written four ways, with capitals, a port or encoded letters | Still connects |
+| 17 kinds of hostile text in the merged queries | The queries keep their structure |
+| 25 emails with 1,000 links each | Shown in about 4 seconds |
+
+**What we found and fixed**
+
+- **A forged sender address pulled in honest mail from the real person.** An address that failed DMARC now only connects to the same address failing again. This also groups emails that pretend to come from your own boss, which were missed before.
+- **A report that was only partly readable showed as "benign" in the campaign view**, though it said "needs manual review" on its own. A test now checks that both views agree.
+
+**Known limits, kept on purpose**
+
+- Two subdomains of one site don't connect, because on shared hosting they can belong to strangers.
+- An honest site that isn't on the trusted list does connect emails if it is linked in plain sight. The note says what connects them, and emails called benign stay out of the queries.
+
+The verdicts here came from fake models, because this tests the grouping. The tests are in [test_campaign.py](tests/test_campaign.py), and the reports are in [samples/campaign](samples/campaign).
+
 ## Version 6: attacking our own tool
 
 We tried to get past version 5 with 86 attacks. For each one we assumed the worst case: a model that is completely fooled and always answers "benign". These attacks were picked to break the tool, so the numbers are not a detection rate.

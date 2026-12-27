@@ -1,0 +1,18 @@
+Return-Path: <no-reply@quillshare.invalid>
+Received: from mail.quillshare.invalid (mail.quillshare.invalid
+ [203.0.113.40]) by mx.brindlecove.example with ESMTPS id 8de70b91aa87; Mon,
+ 02 Mar 2026 16:10:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=quillshare.invalid; dkim=pass header.d=quillshare.invalid;
+ dmarc=pass header.from=quillshare.invalid
+From: "QuillShare" <no-reply@quillshare.invalid>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Mara shared Rota.xlsx with you
+Date: Mon, 02 Mar 2026 16:10:00 +0000
+Message-ID: <9086c11bf0ce2009@quillshare.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Open it here:
+https://quillshare.invalid/d/11875

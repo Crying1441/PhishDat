@@ -1,0 +1,31 @@
+Return-Path: <service@tallowmere.example>
+Received: from mail.tallowmere.example (mail.tallowmere.example
+ [203.0.113.144]) by mx.brindlecove.example with ESMTPS id b3694f11ad16; Tue,
+ 10 Mar 2026 16:46:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=tallowmere.example; dkim=pass header.d=tallowmere.example;
+ dmarc=pass header.from=tallowmere.example
+From: "Tallowmere Bank" <service@tallowmere.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Your March statement
+Date: Tue, 10 Mar 2026 16:46:00 +0000
+Message-ID: <e853f6e4ca8aa2e8@tallowmere.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_011_0"
+
+--=_part_011_0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<p>Your statement is ready. <a href=3D"https://tallowmere.example/cards">http=
+s://tallowmere.example/cards</a></p>
+
+--=_part_011_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="logo.png"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBpbiBwbGFjZSBvZiBhIGJhbmsgbG9nby4K
+
+--=_part_011_0--

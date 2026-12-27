@@ -1,0 +1,30 @@
+Return-Path: <sales@copperlane.test>
+Received: from mail.copperlane.test (mail.copperlane.test [203.0.113.13]) by
+ mx.brindlecove.example with ESMTPS id c0e088b1912b; Fri, 13 Mar 2026 00:56:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=copperlane.test; dkim=pass header.d=copperlane.test; dmarc=pass
+ header.from=copperlane.test
+From: "Sales" <sales@copperlane.test>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Updated price list
+Date: Fri, 13 Mar 2026 00:56:00 +0000
+Message-ID: <5bf58753e4ce2300@copperlane.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_008_0"
+
+--=_part_008_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Our new prices are attached. Open the file and sign in to accept them.
+
+--=_part_008_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Prices.pdf"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBpbiBwbGFjZSBvZiBhIHByaWNlIGxpc3QuCg==
+
+--=_part_008_0--

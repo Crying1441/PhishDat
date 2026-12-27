@@ -1,6 +1,7 @@
 """Command line entry point.
 
     python -m phishdat triage email.eml
+    python -m phishdat triage folder    (groups related reports into campaigns)
     python -m phishdat eval
     python -m phishdat compare
     python scripts/record_version.py    (updates PROGRESS.md)
@@ -9,8 +10,10 @@
 
 import argparse
 import sys
+from pathlib import Path
 
 from . import evaluate, web
+from .campaign import MAX_REPORTS, overview, triage_many
 from .config import SetupError, load_cloud_settings, load_settings, load_virustotal_key
 from .enrich import MockProvider
 from .llm import CloudClient, LocalClient, MockClient
@@ -30,8 +33,8 @@ LIVE_WARNING = ("NOTE: --live sends attachment hashes to VirusTotal. "
 def main():
     cli = argparse.ArgumentParser(prog="phishdat")
     commands = cli.add_subparsers(dest="command", required=True)
-    triage = commands.add_parser("triage", help="analyze one .eml file")
-    triage.add_argument("file")
+    triage = commands.add_parser("triage", help="analyze .eml files. Several are grouped into campaigns")
+    triage.add_argument("files", nargs="+", help="one or more .eml files, or a folder of them")
     triage.add_argument("--test-kql", action="store_true",
                         help="print only the KQL, with fake rows for Azure Data Explorer")
     triage.add_argument("--mode", choices=MODES, default="defended",
@@ -127,11 +130,50 @@ def ask(question):
         return ""
 
 
+def find_files(paths):
+    """List the files to check. For a folder, that is every .eml file directly in it."""
+    found = [file for path in map(Path, paths)
+             for file in (sorted(path.glob("*.eml")) if path.is_dir() else [path])]
+    if not found:
+        raise SetupError("no .eml files were found there.")
+    if len(found) > MAX_REPORTS:
+        raise SetupError(f"that is {len(found)} files. Check at most {MAX_REPORTS} at a time.")
+    return found
+
+
+def run_campaigns(args, paths):
+    if args.test_kql:
+        raise SetupError("--test-kql takes one file.")
+    try:
+        files = [(path.name, path.read_bytes()) for path in paths]
+    except OSError as error:
+        raise SetupError(f"a file can't be read: {display(str(error))}") from None
+    reports, campaigns = triage_many(files, make_provider(args), make_client(args), args.mode, get_trusted(),
+                                     progress=lambda text: print(text, file=sys.stderr))
+    print(overview(reports, campaigns))
+    for report in reports:
+        for problem in [report.problem] if report.problem else report.result.problems:
+            print(f"  - {display(report.name)}: {problem}")
+    for number, campaign in enumerate(campaigns, start=1):
+        kind = f"CAMPAIGN OF {len(campaign.members)} EMAILS" if len(campaign.members) > 1 else "SINGLE EMAIL"
+        print(f"\n{'=' * 10} {number}. {kind} {'=' * 10}\n{campaign.ticket_note}")
+        for note in campaign.notes:
+            print(f"Note: {display(note)}")
+        if campaign.queries:
+            print("\nDEFENDER KQL (not run)")
+        for query in campaign.queries:
+            print(f"\n{query.kql}")
+
+
 def run_triage(args):
+    paths = find_files(args.files)
+    if len(paths) > 1:
+        run_campaigns(args, paths)
+        return
     try:
         # The queries don't depend on the verdict, so --test-kql needs no LLM.
         client = MockClient() if args.test_kql else make_client(args)
-        result = triage_file(args.file, make_provider(args), client, args.mode, get_trusted())
+        result = triage_file(paths[0], make_provider(args), client, args.mode, get_trusted())
     except (EmailParseError, OSError) as error:
         sys.exit(f"Needs manual review: {error}")
 

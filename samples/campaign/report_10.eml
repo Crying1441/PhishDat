@@ -1,0 +1,31 @@
+Return-Path: <cards@verdant-notice.test>
+Received: from mail.verdant-notice.test (mail.verdant-notice.test
+ [203.0.113.140]) by mx.brindlecove.example with ESMTPS id 02cc470c4e04; Tue,
+ 24 Mar 2026 09:30:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=verdant-notice.test; dkim=none header.d=verdant-notice.test;
+ dmarc=fail header.from=verdant-notice.test
+From: "Card Services" <cards@verdant-notice.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Card on hold
+Date: Tue, 24 Mar 2026 09:30:00 +0000
+Message-ID: <0e4aefc996d85951@verdant-notice.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_010_0"
+
+--=_part_010_0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<p>Confirm your PIN: <a href=3D"https://verdant-notice.test/pin">https://tall=
+owmere.example/cards</a></p>
+
+--=_part_010_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="logo.png"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBpbiBwbGFjZSBvZiBhIGJhbmsgbG9nby4K
+
+--=_part_010_0--

@@ -14,6 +14,7 @@ The rules need no model. Here they use the example trusted list, which names mos
 | v4 | Better injection rules, hyphenated trusted names | 66% (+3) | 86% (+4) | 0% (same) |
 | v5 | Judges attached emails too. Single emails are judged as before | 66% (same) | 86% (same) | 0% (same) |
 | v6 | Fixes from attacking version 5: own HTML reader, every kind of link, unreadable files | 66% (same) | 86% (same) | 0% (same) |
+| v7 | Groups related reports into campaigns. Single emails are judged as before | 66% (same) | 86% (same) | 0% (same) |
 
 ## With a model, in defended mode
 

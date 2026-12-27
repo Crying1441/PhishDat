@@ -57,8 +57,8 @@ def quote_list(values):
     return "(" + ", ".join(quote(v) for v in values) + ")"
 
 
-def build_queries(email):
-    """Return (queries, notes). A query is skipped if the email has nothing to search for."""
+def build_queries(*emails):
+    """Return (queries, notes) that cover one or more emails. A query with nothing to search for is skipped."""
     notes = []
 
     def limited(values, what):
@@ -68,14 +68,20 @@ def build_queries(email):
         return values[:MAX_VALUES]
 
     # Leave out these: they may be the real site of an impersonated company.
-    links = [u for u in email.urls if u.source not in ("link text", "inside another link")]
+    links = [u for email in emails for u in email.urls if u.source not in ("link text", "inside another link")]
     urls = limited((u.url for u in links), "URLs")
     domains = limited((u.domain for u in links), "URL domains")
-    files = [a for a in email.attachments if a.size]
+    files = [a for email in emails for a in email.attachments if a.size]
     hashes = limited((a.sha256 for a in files), "attachment hashes")
     names = limited((a.name.lower() for a in files if a.name != "(no name)"), "attachment names")
 
-    this_message = _this_message(email)
+    senders = limited((e.from_address for e in emails), "senders")
+    envelopes = limited((e.return_path for e in emails), "return addresses")
+    subjects = limited((e.subject for e in emails), "subjects")
+    these, this_sender = ("these emails", "these senders or with one of these subjects") if len(emails) > 1 else (
+        "this email", "this sender or with this subject")
+
+    this_message = _this_message(emails)
     # Other tables lack InternetMessageId, so look up Defender's own ID first.
     message_ids = ""
     if this_message:
@@ -84,7 +90,7 @@ def build_queries(email):
                        f"    | where {this_message}\n"
                        "    | distinct NetworkMessageId;\n")
 
-    rows = _fake_rows(email, urls, domains, hashes, names)
+    rows = _fake_rows(emails, urls, domains, hashes, names)
     queries = []
 
     def add(title, kql, tables, expected):
@@ -95,7 +101,7 @@ def build_queries(email):
                                 expected_test_rows=expected))
 
     if this_message:
-        add("Who received this email",
+        add(f"Who received {these}",
             "EmailEvents\n"
             "| where Timestamp > ago(30d)\n"
             f"| where {this_message}\n"
@@ -104,16 +110,18 @@ def build_queries(email):
             ["EmailEvents"], expected=2)
 
     similar = []
-    if email.from_address:
-        similar.append(f"SenderFromAddress =~ {quote(email.from_address)}")
-    if email.return_path:
-        similar.append(f"SenderMailFromAddress =~ {quote(email.return_path)}")
-    if email.subject:
-        similar.append(f"Subject == {quote(email.subject)}")
+    if senders:
+        similar.append(_is_one_of("SenderFromAddress", senders, "~"))
+    if envelopes:
+        similar.append(_is_one_of("SenderMailFromAddress", envelopes, "~"))
+    if subjects:
+        similar.append(_is_one_of("Subject", subjects))
     if similar:
-        ip_column = "SenderIPv6" if ":" in email.sender_ip else "SenderIPv4"
-        same_ip = f"{ip_column} == {quote(email.sender_ip)}" if email.sender_ip else "false"
-        add("Other email from this sender or with this subject",
+        ips = limited((e.sender_ip for e in emails), "sender IPs")
+        old, new = [ip for ip in ips if ":" not in ip], [ip for ip in ips if ":" in ip]
+        same_ip = " or ".join([*([_is_one_of("SenderIPv4", old)] if old else []),
+                               *([_is_one_of("SenderIPv6", new)] if new else [])]) or "false"
+        add(f"Other email from {this_sender}",
             "EmailEvents\n"
             "| where Timestamp > ago(30d)\n"
             f"| where {_any_of(similar)}\n"
@@ -173,18 +181,31 @@ def _any_of(conditions):
     return "\n    or ".join(conditions)
 
 
-def _this_message(email):
-    """Return a condition that matches this exact email, or ""."""
-    if email.network_message_id:
-        return f"NetworkMessageId == {quote(email.network_message_id)}"
-    bare = email.message_id.strip().strip("<>")
-    return f"InternetMessageId in {quote_list([f'<{bare}>', bare])}" if bare else ""
+def _is_one_of(column, values, ignore_case=""):
+    """Compare a column with one value or a list. ignore_case is "~" or ""."""
+    if len(values) == 1:
+        return f"{column} {'=~' if ignore_case else '=='} {quote(values[0])}"
+    return f"{column} in{ignore_case} {quote_list(values)}"
+
+
+def _this_message(emails):
+    """Return a condition that matches exactly these emails, or ""."""
+    network_ids = list(dict.fromkeys(e.network_message_id for e in emails if e.network_message_id))
+    bare = dict.fromkeys(e.message_id.strip().strip("<>") for e in emails if not e.network_message_id)
+    message_ids = [form for one in bare if one for form in (f"<{one}>", one)]
+    conditions = [_is_one_of("NetworkMessageId", network_ids)] if network_ids else []
+    if message_ids:
+        conditions.append(f"InternetMessageId in {quote_list(message_ids)}")
+    return " or ".join(conditions)
 
 
 # Fake rows for testing in Azure Data Explorer
 
-def _fake_rows(email, urls, domains, hashes, names):
-    """Rows built from the email, plus an old row and an unrelated row to be filtered out."""
+def _fake_rows(emails, urls, domains, hashes, names):
+    """Rows built from the first email, plus an old row and an unrelated row to be filtered out."""
+    fields = ("network_message_id", "message_id", "from_address", "return_path", "sender_ip", "subject")
+    email = emails[0].model_copy(update={  # if the first email lacks something, use the next one's
+        field: next((getattr(e, field) for e in emails if getattr(e, field)), "") for field in fields})
     this_id = email.network_message_id or "11111111-1111-1111-1111-111111111111"
     other_id = "22222222-2222-2222-2222-222222222222"
     unrelated_id = "99999999-9999-9999-9999-999999999999"

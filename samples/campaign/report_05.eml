@@ -1,0 +1,18 @@
+Return-Path: <hollis.venn@fernmail.test>
+Received: from mail.fernmail.test (mail.fernmail.test [198.51.100.162]) by
+ mx.brindlecove.example with ESMTPS id 654ab2186a3e; Thu, 26 Mar 2026 15:28:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=fernmail.test; dkim=pass header.d=fernmail.test; dmarc=pass
+ header.from=fernmail.test
+From: "Hollis Venn" <hollis.venn@fernmail.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Reply-To: payroll.update@quickpost.test
+Subject: Quick change to my pay
+Date: Thu, 26 Mar 2026 15:28:00 +0000
+Message-ID: <abe454d26b455300@fernmail.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Please move my salary to a new account this week. Reply for the details.

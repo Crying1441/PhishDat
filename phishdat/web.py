@@ -1,4 +1,4 @@
-"""A small web page for triaging one email at a time.
+"""A small web page for triaging one email, or grouping several into campaigns.
 
 It listens on 127.0.0.1 only. The email's HTML is never sent to the browser:
 every value passes through display() and is then HTML-escaped. The pages contain
@@ -10,6 +10,7 @@ from io import BytesIO
 from flask import Flask, Request, abort, render_template, request
 from markupsafe import Markup
 
+from .campaign import MAX_REPORTS, overview, triage_many
 from .config import SetupError
 from .parser import MAX_BYTES, EmailParseError
 from .report import display
@@ -68,18 +69,25 @@ def create_app(client, provider, port=5000, trusted=None):
 
     @app.get("/")
     def index():
-        return render_template("index.html", modes=MODES)
+        return render_template("index.html", modes=MODES, most=MAX_REPORTS)
 
     @app.post("/triage")
     def triage():
-        upload = request.files.get("email")
+        uploads = [upload for upload in request.files.getlist("email") if upload.filename]
         mode = request.form.get("mode", "defended")
-        if not upload or not upload.filename:
-            return message("No file chosen", "Go back and choose an .eml file.", 400)
+        if not uploads:
+            return message("No file chosen", "Go back and choose one or more .eml files.", 400)
+        if len(uploads) > MAX_REPORTS:
+            return message("Too many files", f"Choose at most {MAX_REPORTS} files at a time.", 400)
         if mode not in MODES:
             abort(400)
         try:
-            result = triage_bytes(upload.read(), provider, client, mode, trusted)
+            if len(uploads) > 1:
+                reports, campaigns = triage_many([(u.filename, u.read()) for u in uploads],
+                                                 provider, client, mode, trusted)
+                return render_template("campaigns.html", reports=reports, campaigns=campaigns,
+                                       overview=overview(reports, campaigns), in_campaign=True)
+            result = triage_bytes(uploads[0].read(), provider, client, mode, trusted)
         except EmailParseError as error:
             return message("Needs manual review", f"PhishDat can't read this email: {error}.", 422)
         except SetupError as error:
@@ -88,7 +96,7 @@ def create_app(client, provider, port=5000, trusted=None):
 
     @app.errorhandler(413)
     def too_large(_):
-        return message("Needs manual review", "This email is larger than 25 MB.", 413)
+        return message("Needs manual review", "This is more than 25 MB. Choose fewer or smaller files.", 413)
 
     return app
 

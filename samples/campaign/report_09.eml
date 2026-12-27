@@ -1,0 +1,56 @@
+Return-Path: <corin.hathersage@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [198.51.100.246]) by mx.brindlecove.example with ESMTPS id 1aa501a8c3f5; Mon,
+ 02 Mar 2026 20:13:00 +0000
+From: "Corin Hathersage" <corin.hathersage@brindlecove.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Reported message
+Date: Mon, 02 Mar 2026 20:13:00 +0000
+Message-ID: <f41fcb28e1eca229@brindlecove.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_c9_0"
+
+--=_c9_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+This message was reported as phishing. The original is attached.
+
+--=_c9_0
+Content-Type: message/rfc822
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+Content-Disposition: attachment
+
+Return-Path: <accounts@thistlewick.example>
+Received: from mail.thistlewick.example (mail.thistlewick.example
+ [198.51.100.242]) by mx.brindlecove.example with ESMTPS id be1d602c8081; Sun,
+ 22 Mar 2026 11:21:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=thistlewick.example; dkim=pass header.d=thistlewick.example;
+ dmarc=pass header.from=thistlewick.example
+From: "Accounts" <accounts@thistlewick.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Overdue: please confirm
+Date: Sun, 22 Mar 2026 11:21:00 +0000
+Message-ID: <9295bc51ce7cbc3c@thistlewick.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_c9_1"
+
+--=_c9_1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Confirm the amount in the attached file today or we stop your orders.
+
+--=_c9_1
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Statement 4471.pdf"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBpbiBwbGFjZSBvZiBhIHByaWNlIGxpc3QuCg==
+
+--=_c9_1--
+
+--=_c9_0--

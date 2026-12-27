@@ -1,0 +1,44 @@
+Return-Path: <tobin.castle@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [198.51.100.246]) by mx.brindlecove.example with ESMTPS id 1aa501a8c3f5; Mon,
+ 02 Mar 2026 20:13:00 +0000
+From: "Tobin Castle" <tobin.castle@brindlecove.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Reported message
+Date: Mon, 02 Mar 2026 20:13:00 +0000
+Message-ID: <f41fcb28e1eca229@brindlecove.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_c2_0"
+
+--=_c2_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+This message was reported as phishing. The original is attached.
+
+--=_c2_0
+Content-Type: message/rfc822
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+Content-Disposition: attachment
+
+Return-Path: <team@swiftcrate.test>
+Received: from mail.swiftcrate.test (mail.swiftcrate.test [198.51.100.155]) by
+ mx.brindlecove.example with ESMTPS id 2cef89ebae32; Tue, 24 Mar 2026 10:25:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=swiftcrate.test; dkim=pass header.d=swiftcrate.test; dmarc=pass
+ header.from=swiftcrate.test
+From: "Delivery Team" <team@swiftcrate.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Second attempt failed
+Date: Tue, 24 Mar 2026 10:25:00 +0000
+Message-ID: <a344679fbf4e824f@swiftcrate.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>We could not deliver. <a href=3D"https://www.parcel-release.test/pay/305">=
+Pay the $1.95 fee</a></p>
+
+--=_c2_0--

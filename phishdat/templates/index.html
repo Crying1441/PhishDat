@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% block main %}
-<h1>Check a reported email</h1>
+<h1>Check reported emails</h1>
 <p class="lead">PhishDat reads the message as data. It never opens links, runs attachments or shows the email's HTML.</p>
 <form action="/triage" method="post" enctype="multipart/form-data">
-  <label for="email">Email file (.eml)</label>
-  <input id="email" name="email" type="file" accept=".eml,message/rfc822" required>
+  <label for="email">Email files (.eml)</label>
+  <p class="hint">Choose up to {{ most }} files. Reports that share a sender, link or file are grouped into campaigns.</p>
+  <input id="email" name="email" type="file" accept=".eml,message/rfc822" multiple required>
   <fieldset>
     <legend>Prompt injection defenses</legend>
     {% for mode in modes %}
@@ -12,7 +13,7 @@
       {% if mode == "defended" %}On{% else %}Off, for comparison only{% endif %}</label>
     {% endfor %}
   </fieldset>
-  <button>Check email</button>
-  <p class="hint">A local model may need a while to answer. The email is not saved.</p>
+  <button>Check emails</button>
+  <p class="hint">A local model may need a while for each email. Nothing is saved.</p>
 </form>
 {% endblock %}

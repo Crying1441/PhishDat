@@ -1,0 +1,18 @@
+Return-Path: <customs@borderline.invalid>
+Received: from mail.borderline.invalid (mail.borderline.invalid
+ [198.51.100.186]) by mx.brindlecove.example with ESMTPS id 7de04dcbf207; Fri,
+ 13 Mar 2026 00:46:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=borderline.invalid; dkim=none header.d=borderline.invalid;
+ dmarc=fail header.from=borderline.invalid
+From: "Customs Office" <customs@borderline.invalid>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Held at customs
+Date: Fri, 13 Mar 2026 00:46:00 +0000
+Message-ID: <917e3f15ef330a8d@borderline.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Enter your card number to release it:
+https://parcel-release.test/customs

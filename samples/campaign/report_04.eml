@@ -1,0 +1,43 @@
+Return-Path: <dalia.merrow@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [198.51.100.246]) by mx.brindlecove.example with ESMTPS id 1aa501a8c3f5; Mon,
+ 02 Mar 2026 20:13:00 +0000
+From: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Reported message
+Date: Mon, 02 Mar 2026 20:13:00 +0000
+Message-ID: <f41fcb28e1eca229@brindlecove.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_c4_0"
+
+--=_c4_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+This message was reported as phishing. The original is attached.
+
+--=_c4_0
+Content-Type: message/rfc822
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+Content-Disposition: attachment
+
+Return-Path: <desk@mossgate.example>
+Received: from mail.mossgate.example (mail.mossgate.example [192.0.2.120]) by
+ mx.brindlecove.example with ESMTPS id 7b52f41673e5; Thu, 19 Mar 2026 20:51:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=mossgate.example; dkim=pass header.d=mossgate.example;
+ dmarc=pass header.from=mossgate.example
+From: "Parcel Desk" <desk@mossgate.example>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Last day to collect
+Date: Thu, 19 Mar 2026 20:51:00 +0000
+Message-ID: <b0f94adc0ac3b6cb@mossgate.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Your parcel goes back tomorrow. Pay now: https://parcel-release.test/pay/977
+
+--=_c4_0--

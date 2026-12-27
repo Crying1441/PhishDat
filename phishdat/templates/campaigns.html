@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Campaigns - PhishDat{% endblock %}
+{% block main %}
+<h1>Campaigns</h1>
+<p class="lead">{{ overview }}</p>
+<p>These are recommendations, pending analyst approval. PhishDat has not changed anything.</p>
+<div class="scroll"><table>
+  <tr><th>Verdict</th><th>Emails</th><th>First subject</th></tr>
+  {% for c in campaigns %}
+  <tr><td class="{{ c.verdict | replace(' ', '-') }}"><a class="tag" href="#group{{ loop.index }}">{{ c.verdict | capitalize }}</a></td><td>{{ c.members | length }}</td><td>{{ c.members[0].result.email.subject }}</td></tr>
+  {% endfor %}
+</table></div>
+{% for r in reports if r.problem or r.result.problems %}
+<p><strong>{{ r.name }}:</strong> {% if r.problem %}{{ r.problem }}{% else %}{{ r.result.problems | join(" ") }}{% endif %}</p>
+{% endfor %}
+
+{% for c in campaigns %}
+<section class="part {{ c.verdict | replace(' ', '-') }}" id="group{{ loop.index }}">
+  <h2>{% if c.members | length > 1 %}Campaign of {{ c.members | length }} emails{% else %}Single email{% endif %}: {{ c.verdict }}</h2>
+  {% if c.shared %}<p>What connects them:</p>
+  <ul>{% for text in c.shared %}<li>{{ text }}</li>{% endfor %}</ul>{% endif %}
+</section>
+
+<section class="row">
+  <h2>Emails</h2>
+  <div>
+    {% for m in c.members %}
+    <details><summary>{{ m.verdict | capitalize }}: {{ m.result.email.subject or "No subject" }}</summary>
+      <p class="hint">From {{ m.report }}{% if m.title %}, {{ m.title | lower }}{% endif %}</p>
+      {% with r = m.result, email = m.result.email, v = m.result.verdict %}
+      <p>
+{% include "_lead.html" %}      </p>
+      {% include "_email.html" %}
+      {% endwith %}
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="row">
+  <h2>Block list drafts</h2>
+  <div>
+    {% for s in c.suggestions %}
+    <div class="draft">
+      <h3>{{ s.entry_type }}: <code>{{ s.value }}</code></h3>
+      <p>{{ s.reason }} Expires: {{ s.expires }}.</p>
+      <p><strong>Check first:</strong> {{ s.caution }}</p>
+      <p class="status">{{ s.status | capitalize }}</p>
+    </div>
+    {% endfor %}
+    {% for note in c.notes %}<p>{{ note }}</p>{% endfor %}
+  </div>
+</section>
+
+<section class="row">
+  <h2>Ticket note</h2>
+  <div><p class="hint">Click the text to select all of it.</p><pre class="copy">{{ c.ticket_note }}</pre></div>
+</section>
+
+{% if c.queries %}
+<section class="row">
+  <h2>Defender KQL</h2>
+  <div>
+    <p class="hint">PhishDat never runs these. The test version has fake rows for Azure Data Explorer.</p>
+    {% for q in c.queries %}
+    <details><summary>{{ q.title }}</summary>
+      <pre class="copy">{{ q.kql }}</pre>
+      <details><summary>Test version ({{ q.expected_test_rows }} rows expected)</summary><pre class="copy">{{ q.test_kql }}</pre></details>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+
+<p><a href="/">Check other emails</a></p>
+{% endblock %}

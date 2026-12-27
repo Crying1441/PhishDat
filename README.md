@@ -43,10 +43,11 @@ If your model "thinks" before answering, it may be slow or run out of tokens. `L
 
 ```powershell
 .\.venv\Scripts\python -m phishdat triage samples/emails/sample_022.eml
+.\.venv\Scripts\python -m phishdat triage samples/campaign
 .\.venv\Scripts\python -m phishdat web
 ```
 
-The second command starts a web page at http://127.0.0.1:5000, which only your computer can reach.
+The second command checks a whole folder and groups related emails. The third starts a web page at http://127.0.0.1:5000, which only your computer can reach.
 
 **You can give PhishDat either kind of file:**
 
@@ -55,12 +56,20 @@ The second command starts a web page at http://127.0.0.1:5000, which only your c
 
 An attached email never gets credit for passing checks such as DMARC, because whoever attached it could have edited its headers. Outlook `.msg` files, calendar files, and signed or encrypted messages can't be read, so a report that holds one gets "needs manual review".
 
+### Several reports at once
+
+Give PhishDat up to 25 files, as a folder or in the web page's file picker. Emails that share a sender or reply address, a linked site or an attached file become one campaign, with one ticket note and one set of queries and block drafts. Each campaign says what connects its emails.
+
+- **Emails called benign are kept out of the queries and block drafts**, even if they share something with an attack. The note asks you to check them by hand.
+- **List shared services in `trusted.json`**, such as the file-sharing site your company uses. Otherwise a fake and a real document on that site look connected.
+- **An attacker who changes the sender, site and file in every email can't be grouped this way.** The same goes for a different subdomain in each email. They are still judged one by one.
+
 | Option | What it does |
 |---|---|
 | `--llm mock` | Gives fake answers, to try the tool without a model |
 | `--model NAME` | Uses this model instead of the one in `.env` |
 | `--mode baseline` | `triage` only: turns the prompt injection defenses off, for comparison |
-| `--test-kql` | `triage` only: prints the queries with fake rows, to run in a free Azure Data Explorer cluster |
+| `--test-kql` | `triage` only, for one file: prints the queries with fake rows, to run in a free Azure Data Explorer cluster |
 
 ## How it works
 
@@ -74,7 +83,8 @@ flowchart LR
     C --> F
     E --> F
     F --> G[Final verdict]
-    G --> H[KQL, block drafts, ticket note]
+    G --> I[Grouping, if there are several files]
+    I --> H[KQL, block drafts, ticket note]
 ```
 
 | Step | File | What it does |
@@ -85,6 +95,7 @@ flowchart LR
 | Answer check | [verdict.py](phishdat/verdict.py) | Validates the JSON, retries once, and checks that quotes are real |
 | Impersonation checks | [impersonation.py](phishdat/impersonation.py) | Spots lookalike domains, foreign letters and borrowed names |
 | Code rules | [rules.py](phishdat/rules.py) | Raises a "benign" verdict when there are strong warning signs. Also lists good signs, such as DMARC passing |
+| Grouping | [campaign.py](phishdat/campaign.py) | Puts related emails in one campaign and says what connects them |
 | Output | [kql.py](phishdat/kql.py), [report.py](phishdat/report.py) | Drafts queries, block list entries and the ticket note |
 
 The LLM only gives an opinion. Ordinary Python writes the queries and block suggestions, so text in an email can't change them by persuading the model.
@@ -114,6 +125,7 @@ The attacker writes the email and controls almost everything in it. They want it
 | Getting a real company blocked | Domains on your trusted list, and addresses shown only as link text, are never suggested. Unverified senders are paired with their network instead of blocked outright |
 | Hiding an attack in an email attached to a harmless one | Up to 5 attached emails are judged on their own, up to 3 levels deep. Anything beyond that, or unreadable, means "needs manual review" |
 | Attaching a made-up email with faked checks | Its checks can count against it but never for it, and its sender's address isn't drafted for blocking |
+| Forging someone's address to pull their honest email into a campaign | An address that failed DMARC only connects to the same address failing again. Link text, hidden links and pictures never connect emails |
 | Attacking the browser | Emails are shown as escaped text. The page has no scripts and loads nothing from outside |
 | Leaking email content | Only loopback LLM addresses are accepted. Proxies and redirects are ignored |
 
