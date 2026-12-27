@@ -24,14 +24,15 @@ class AuthResults(BaseModel):
 class Url(BaseModel):
     url: str
     domain: str
-    source: str  # link, form, image, text, link text or hidden text
+    # link, form, frame, redirect, image, text, link text, hidden text, inside another link or second address
+    source: str
 
 
 class Link(BaseModel):
     """A clickable link, with the text the reader sees."""
 
     text: str
-    url: str
+    url: str  # usually a web address, but can be anything, such as mailto: or file:
     mismatch: bool  # the text shows one domain, but the link goes to another
 
 
@@ -68,6 +69,8 @@ class ParsedEmail(BaseModel):
     urls: list[Url]
     links: list[Link]
     attachments: list[Attachment]
+    tricks: list[str] = []  # tricks used in the HTML or links, in our own words
+    unread: list[str] = []  # parts that could hold a message but can't be read
     is_attached: bool = False  # it came inside another email, so its headers may be edited
 
 
@@ -153,7 +156,7 @@ class TriageResult(BaseModel):
     ticket_note: str = ""
     # The fields below are set only on the email that was opened, not on attached ones.
     attached: list["TriageResult"] = []
-    problems: list[str] = []  # attached emails that could not be judged
+    problems: list[str] = []  # anything that could not be judged
     overall_verdict: str = ""  # the worst verdict of all emails in the file
 
     def parts(self):

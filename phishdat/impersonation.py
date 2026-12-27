@@ -5,7 +5,6 @@ so nothing written in an email can talk them out of a finding.
 """
 
 import re
-import unicodedata
 from functools import cached_property
 from pathlib import Path
 
@@ -13,12 +12,12 @@ from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 
 from .config import SetupError
 from .enrich import is_ip
+from .letters import mixes_alphabets, to_latin
 from .models import Finding
+from .parser import domain_of, same_site
 
 TRUSTED_FILE = Path("trusted.json")
 
-# Cyrillic and Greek letters that look like Latin ones.
-LOOKALIKES = dict(zip("авеёкмнорстухіјѕԁԛԝһӏαεικνορτυχ", "abeekmhopctyxijsdqwhlaeikvoptux", strict=True))
 # Characters that are easy to mistake for each other, all turned into one form.
 SWAPS = [("rn", "m"), ("vv", "w"), ("0", "o"), ("1", "l"), ("i", "l"), ("5", "s")]
 MIN_NAME = 6  # shorter names turn up inside ordinary words
@@ -78,24 +77,36 @@ def find_impersonation(email, trusted):
     senders = [email.from_domain, *(a.rpartition("@")[2].lower() for a in email.reply_to)]
     if any(imitates(domain, trusted) for domain in senders):
         add("The sender or reply address imitates a trusted domain")
-    if any(imitates(domain, trusted) for domain in {u.domain for u in email.urls}):
+    linked = {u.domain for u in email.urls} | {domain_of(link.url) for link in email.links}
+    if any(imitates(domain, trusted) for domain in linked):
         add("A link goes to a domain that imitates a trusted one")
 
     texts = [email.from_name, email.subject, email.plain_text, email.html_text,
              *(_decode(domain) for domain in senders)]
-    if any(_mixes_alphabets(text) for text in texts):
+    if any(mixes_alphabets(text) for text in texts):
         add("Letters from another alphabet are used to imitate normal ones")
 
     if email.from_domain and not is_trusted(email.from_domain, trusted):
         shown_name = _simplify(email.from_name)
         if any(name in re.sub(r"[\W_]+", "", shown_name) for name in trusted.names if len(name) >= MIN_NAME):
             add("The sender uses a trusted company's name from an outside address")
-        words = set(re.findall(r"\w+", shown_name))
-        if any(set(re.findall(r"\w+", _simplify(person))) <= words for person in trusted.people):
+        if any(_is_named(shown_name, _simplify(person)) for person in trusted.people):
             # People do write from personal addresses, so alone this is only a mild sign.
             add("The sender uses a known person's name from an outside address",
                 strong=email.auth.dmarc != "pass")
+    # Mailing lists show "ann@one.example via List", so skip those.
+    shown = re.search(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)", email.from_name)
+    if shown and " via " not in email.from_name and not same_site(shown.group(1).lower(), email.from_domain):
+        add("The sender's name shows a different email address than the real one", strong=email.auth.dmarc != "pass")
     return findings
+
+
+def _is_named(shown, person):
+    """True if the shown name has every word of the person's name, or is one letter away from it."""
+    if set(re.findall(r"\w+", person)) <= set(re.findall(r"\w+", shown)):
+        return True
+    a, b = (re.sub(r"[\W_]+", "", name) for name in (shown, person))
+    return a == b or _one_typo(a, b)
 
 
 def is_trusted(domain, trusted):
@@ -126,17 +137,10 @@ def _decode(domain):
 
 def _simplify(text):
     """Turn text into a form where lookalikes are equal: accents, alphabets, rn and m."""
-    text = unicodedata.normalize("NFKD", text.casefold())
-    text = "".join(LOOKALIKES.get(c, c) for c in text if not unicodedata.combining(c))
+    text = to_latin(text)
     for old, new in SWAPS:
         text = text.replace(old, new)
     return text
-
-
-def _mixes_alphabets(text):
-    """True if one word has both Latin letters and foreign letters that look Latin."""
-    return any(any(c in LOOKALIKES for c in word) and re.search("[a-z]", word)
-               for word in re.findall(r"\w+", text.casefold()))
 
 
 def _one_typo(a, b):

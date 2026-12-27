@@ -210,6 +210,8 @@ def print_part(result):
     for link in email.links:
         if link.mismatch:
             show("Link differs", f'"{link.text}" goes to {link.url}')
+        elif not link.url.lower().startswith("http"):
+            show("Other link", f'"{link.text}" goes to {link.url}')
     for hidden in email.hidden_text:
         show("Hidden text", f"[{hidden.method}] " + hidden.text.replace("\n", " | "))
     for attachment in email.attachments:

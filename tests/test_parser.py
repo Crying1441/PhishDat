@@ -96,7 +96,7 @@ def test_link_mismatch(text, mismatch):
 
 
 @pytest.mark.parametrize("written, read", [
-    ("HTTPS://one.example/a", "HTTPS://one.example/a"),
+    ("HTTPS://One.example/a", "HTTPS://One.example/a"),
     (" ht\ntps://one.example/a ", "https://one.example/a"),
     ("//one.example/a", "https://one.example/a"),
     ("https:\\\\one.example/a", "https://one.example/a"),
@@ -131,7 +131,7 @@ def test_text_before_at_sign_is_not_the_domain():
     ('<div style="visibility:hidden">SECRET</div>', "visibility:hidden"),
     ('<div hidden>SECRET</div>', "hidden attribute"),
     ('<div style="opacity:0">SECRET</div>', "transparent text"),
-    ('<div style="max-height:0;overflow:hidden">SECRET</div>', "zero height"),
+    ('<div style="max-height:0;overflow:hidden">SECRET</div>', "zero size"),
     ('<div style="position:absolute;left:-9999px">SECRET</div>', "positioned off screen"),
     ('<span style="font-size:0">SECRET</span>', "tiny font"),
     ('<span style="font-size:1px">SECRET</span>', "tiny font"),

@@ -7,7 +7,9 @@ import ipaddress
 import re
 
 from .enrich import is_ip
+from .impersonation import Trusted, is_trusted
 from .models import BlockSuggestion
+from .parser import same_site
 
 DEFAULT_EXPIRY = "30 days"
 MAX_URL_ENTRY = 250  # Microsoft's limit
@@ -75,39 +77,50 @@ def overall_lines(result):
     return lines + [f"  - Not judged: {problem}" for problem in result.problems]
 
 
-def suggest_blocks(email, enrichment):
-    """Return (suggestions, notes). Notes explain what was left out and why."""
+def suggest_blocks(email, enrichment, trusted=None):
+    """Return (suggestions, notes). Notes explain what was left out and why.
+
+    Domains on the user's trusted list are never drafted. The To address is only
+    a hint about which domain is yours, because the sender wrote it.
+    """
+    trusted = trusted or Trusted()
     suggestions, notes = [], []
     intel = {e.indicator.value: e for e in enrichment if e.verdict in ("malicious", "suspicious")}
-    own_domains = {address.rpartition("@")[2].lower() for address in email.to}
+    recipients = [address.rpartition("@")[2].lower() for address in email.to if "@" in address]
 
-    def is_own(domain):
-        return any(domain == own or domain.endswith("." + own) for own in own_domains if own)
+    def caution(text, domain):
+        if any(same_site(domain, recipient) for recipient in recipients):
+            return f"The recipient's address uses this domain too. If it is your own, don't block it. {text}"
+        return text
 
     def reason(text, value):
         found = intel.get(value)
         return f"{text}. Threat intel ({found.source}): {found.verdict}." if found else f"{text}."
 
-    _suggest_sender(email, is_own, reason, suggestions, notes)
+    _suggest_sender(email, trusted, caution, reason, suggestions, notes)
 
+    maybe_real = {"link text": "as link text", "inside another link": "inside another link",
+                  "second address": "as the second address of a link"}
     # Image hosts are left out: phishing emails often load a real company's logo.
-    targets = dict.fromkeys(u.domain for u in email.urls if u.source not in ("image", "link text"))
-    for domain in dict.fromkeys(u.domain for u in email.urls if u.source == "link text"):
-        if domain not in targets:
-            notes.append(f"No URL entry for {domain}: it appears only as link text and may be "
+    targets = dict.fromkeys(u.domain for u in email.urls
+                            if u.source not in ("image", *maybe_real))
+    for domain, source in dict.fromkeys((u.domain, u.source) for u in email.urls):
+        if domain not in targets and source in maybe_real:
+            notes.append(f"No URL entry for {domain}: it appears only {maybe_real[source]} and may be "
                          "the real site of an impersonated company.")
     for domain in targets:
         entry = _url_entry(domain)
-        if is_own(domain):
-            notes.append(f"No URL entry for {domain}: it is the recipient's own domain.")
+        if is_trusted(domain, trusted):
+            notes.append(f"No URL entry for {domain}: it is on your trusted list. If the page itself is harmful, "
+                         "report it to them.")
         elif not entry:
             notes.append(f"No URL entry for {domain}: the block list doesn't accept this format.")
         else:
             suggestions.append(BlockSuggestion(
                 entry_type="URL", value=entry, expires=DEFAULT_EXPIRY,
                 reason=reason("Linked in the email", domain),
-                caution="Blocks the whole site and its subdomains. Check that it isn't a "
-                        "legitimate or shared service."))
+                caution=caution("Blocks the whole site and its subdomains. Check that it isn't a "
+                                "legitimate or shared service.", domain)))
 
     for attachment in email.attachments:
         if not attachment.size:
@@ -133,28 +146,26 @@ def suggest_blocks(email, enrichment):
     return suggestions, notes
 
 
-def _suggest_sender(email, is_own, reason, suggestions, notes):
+def _suggest_sender(email, trusted, caution, reason, suggestions, notes):
     if not email.from_domain:
         notes.append("No sender entry: the email has no valid From address.")
-    elif is_own(email.from_domain) and any(
-            a.content_type == "message/rfc822" for a in email.attachments):
-        # Mail inside a company often has no DMARC result, so don't call it forged.
-        notes.append("No sender entry: this may be a colleague's report. If it isn't, check that account.")
+    elif email.auth.dmarc == "missing" and caution("", email.from_domain):
+        notes.append("No sender entry: this may be mail from inside your own company, which often has no DMARC result.")
     elif email.auth.dmarc == "pass":
-        if is_own(email.from_domain):
-            notes.append("No sender entry: the email really came from the recipient's own domain. "
-                         "Check that account for compromise.")
-            return
         if email.is_attached:
             # Someone could attach a made-up email to get a real company blocked.
             notes.append(f"No sender entry: {email.from_address} is shown as passing DMARC, but an attached "
                          "email's headers can be edited. Confirm it in Defender before blocking it.")
             return
+        if is_trusted(email.from_domain, trusted):
+            notes.append(f"No sender entry: the email really came from {email.from_domain}, which is on your "
+                         "trusted list. Check that account for compromise.")
+            return
         suggestions.append(BlockSuggestion(
             entry_type="Email address", value=email.from_address, expires=DEFAULT_EXPIRY,
             reason=reason("Sent the email and passed DMARC", email.from_domain),
-            caution="Also stops your users from sending to this address. If it belongs to a real "
-                    "partner, their account may be compromised, so contact them first."))
+            caution=caution("Also stops your users from sending to this address. If it belongs to a real "
+                            "partner, their account may be compromised, so contact them first.", email.from_domain)))
     elif email.sender_ip and ":" not in email.sender_ip:
         # The sender may be forged. Blocking the address could block the real owner,
         # so block only this domain when it is sent from this network.
@@ -164,9 +175,9 @@ def _suggest_sender(email, is_own, reason, suggestions, notes):
             expires="never (Microsoft's fixed setting)",
             reason=reason(f"The sender was not verified (DMARC: {email.auth.dmarc})",
                           email.from_domain),
-            caution="Check that no legitimate service sends for this domain from this network."
-                    + (" An attached email's headers can be edited, so confirm them in Defender first."
-                       if email.is_attached else "")))
+            caution=caution("Check that no legitimate service sends for this domain from this network."
+                            + (" An attached email's headers can be edited, so confirm them in Defender first."
+                               if email.is_attached else ""), email.from_domain)))
     else:
         notes.append("No sender entry: the sender was not verified and may be forged, and the "
                      "email shows no IPv4 address to pair with it.")

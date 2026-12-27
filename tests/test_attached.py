@@ -1,6 +1,7 @@
 """Emails attached to other emails, as when someone reports phishing."""
 
 import base64
+import hashlib
 import quopri
 import random
 import re
@@ -71,10 +72,35 @@ def test_attached_email_is_read_however_it_is_sent(headers, body):
     assert email.urls == []  # and the two are never mixed up
 
 
+def test_files_inside_an_attached_email_are_only_hashed():
+    """Safety rule 6: only the attached email itself may be read."""
+    inner = EmailMessage()
+    inner["From"], inner["Subject"] = "b@two.example", "Inner"
+    inner.set_content("See the file for the details you asked for.")
+    inner.add_attachment(b"SECRET https://three.example/", maintype="application", subtype="pdf", filename="a.pdf")
+    outer = message_from_bytes(wrap(), policy=policy.default)
+    outer.add_attachment(inner)
+    result = triage(outer.as_bytes(), answer(evidence="Please check this"), answer(evidence="See the file"))
+    found = result.attached[0].email
+    assert [(a.name, a.sha256) for a in found.attachments] == [
+        ("a.pdf", hashlib.sha256(b"SECRET https://three.example/").hexdigest())]
+    assert "SECRET" not in result.model_dump_json() and "three.example" not in result.model_dump_json()
+
+
 def test_ordinary_attachments_are_not_read():
-    data = wrap((b'Content-Type: application/octet-stream; name="mail.txt"', INNER),
-                (b'Content-Type: application/pdf; name="x.eml.pdf"', INNER))
-    assert parse_report(data)[1:] == ([], [])
+    data = wrap((b'Content-Type: application/octet-stream; name="mail.txt"', b"Name: x\nTotal: 3\n\nhttps://two.example/"),
+                (b'Content-Type: application/pdf; name="x.eml.pdf"', b"%PDF Subject: x\nFrom: y\n\nz"))
+    email, attached, _ = parse_report(data)
+    assert (email.urls, attached) == ([], [])
+
+
+@pytest.mark.parametrize("headers", [
+    b'Content-Type: application/octet-stream; name="Is this real"', b"Content-Type: application/octet-stream",
+    b'Content-Type: application/octet-stream; name="a.eml"\nContent-Disposition: attachment; filename="a.txt"',
+    b'Content-Type: application/x-mimearchive; name="a.mht"', b"Content-Type: image/png"])
+def test_attached_email_is_found_whatever_it_is_called(headers):
+    attached, problems = parse_report(wrap((headers, INNER)))[1:]
+    assert [e.subject for e in attached] == ["Inner"] and problems == []
 
 
 @pytest.mark.parametrize("headers, body, words", [
@@ -144,7 +170,7 @@ def test_harmless_note_cannot_hide_an_attack():
                     answer("phishing", "Enter your PIN"))
     assert result.verdict.final_verdict == "benign" and result.overall_verdict == "phishing"
     assert [title for title, _ in result.parts()] == ["Attached email 1", "Cover message"]
-    assert result.queries == [] and result.attached[0].queries  # search for the attack, not the colleague
+    assert result.attached[0].queries and "only reporting" in result.notes[0]
     assert all("brindlecove" not in s.value for _, part in result.parts() for s in part.suggestions)
 
 

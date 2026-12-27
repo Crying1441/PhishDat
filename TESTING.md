@@ -1,0 +1,88 @@
+# Testing log
+
+PhishDat is under active development. This page records the custom tests behind each version: what we tried, what broke, and what changed. It includes the failures, because they are the reason most of the checks exist.
+
+The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real models are in the [README](README.md#results).
+
+**Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
+
+## Version 6: attacking our own tool
+
+We tried to get past version 5 with 86 attacks. For each one we assumed the worst case: a model that is completely fooled and always answers "benign". These attacks were picked to break the tool, so the numbers are not a detection rate.
+
+| | Version 5 | Version 6 |
+|---|---|---|
+| Stopped by code, even with a fooled model | 11 of 86 | 57 of 86 |
+| Link or message never shown to the model | 26 of 86 | **0 of 86** |
+| A 25 KB email built to freeze the tool | over 12 seconds | under 0.1 seconds |
+
+**What we found**
+
+- **One odd character could hide a whole message.** With `</style/>` instead of `</style>`, a browser shows the text that follows, but Python's HTML reader skips it. PhishDat then showed the model a harmless newsletter.
+- **Links could be hidden** with two addresses in one link, in buttons and redirects, or as file shares.
+- **Files that can hold a message were ignored**, such as calendar invitations and signed mail.
+- **Version 5 had a bug.** If an outsider sent an attack as an attachment, their address was left out of the queries.
+- **An attacker could stop block drafts** by putting their own domain in the "To" line.
+
+**What changed**
+
+- PhishDat has its own HTML reader that follows the rules browsers follow. Anything unclear is kept as hidden text instead of being dropped.
+- Unreadable files that can hold a message now mean "needs manual review".
+- PhishDat looks at the first lines of each attached file to see if it is an email, because reports don't always name them well. Other files are still only hashed.
+- Every attack we fixed is now a permanent test in [test_redteam.py](tests/test_redteam.py).
+
+**Comparing the reader with a real browser**
+
+We generated pieces of deliberately broken HTML, let Chrome's engine read them, and checked that PhishDat found every word and link that Chrome shows.
+
+| Round | Snippets | Snippets where something was missed |
+|---|---|---|
+| 1 | 30,000 | 9. Fixed |
+| 2 | 40,000 new ones | 1. Fixed |
+| 3 | 40,000 new ones | **0** |
+
+**What still gets past the code rules:** 29 of the 86. Examples are a hacked partner's account, a bank named only in the text, and instructions to the AI in another language or in polite wording. The model does see all of these, and has to catch them itself. That will be measured in the final model runs.
+
+**Not tested:** Outlook. It can show broken HTML differently than Chrome does.
+
+## Version 5: emails attached to reports, and safety rule 6
+
+People often report phishing by sending the original as an attachment. Reading it needed a narrow exception to safety rule 6, which says attachments are never opened: an attached email may be read as text, in memory only.
+
+| What we tested | Result |
+|---|---|
+| A harmless cover note around a phishing email | Both are judged, and the worst verdict counts |
+| Files inside the attached email (rule 6) | Only hashed, never read |
+| Reading a report while writing to disk is blocked (rule 6) | Works, so nothing is written |
+| A made-up "original" that claims to pass every check | Gets no good signs |
+| Too many attached emails, or emails inside emails | "Needs manual review" past 5 emails or 3 levels |
+| Damaged attached emails and Outlook `.msg` files | "Needs manual review", never "benign" |
+| About 26,000 randomly corrupted reports | No crashes. The slowest took 0.05 seconds |
+
+The tests are in [test_attached.py](tests/test_attached.py), and the example reports are in [samples/reports](samples/reports).
+
+## Version 4: are our own test emails fair?
+
+- **A bias audit.** In the newer emails, a hyphen in the sender's domain gave away 87% of the answers, because only attackers had one. We fixed that and similar shortcuts before any model saw the emails.
+- **A permanent check.** A test fails if one surface feature, such as a link or a DMARC result, guesses more than 70% right.
+- **Which defense does the work?** The evaluation can now score each defense separately. It hasn't been run with a model yet.
+
+## Versions 1 to 3: the basics
+
+- **170 made-up emails**, including 60 held back for a final check, legitimate mail that fails DMARC, and deliberately weird ones.
+- **Lookalike names and domains**, tested with foreign letters, typos and swapped characters.
+- **False alarms.** The code rules went from wrongly flagging 9% of legitimate test emails to 0%.
+- **Hostile values in queries.** Tests check that no email can change what a Defender query does.
+- **A hostile email on the web page.** Tests check that it shows only as text, with no scripts and no live links.
+
+## Still to do
+
+- Run the models on the new emails, with every version compared on the same set.
+- Run the queries in Azure Data Explorer.
+- Test with emails written by someone who hasn't seen the code.
+
+## Run the tests yourself
+
+```powershell
+.\.venv\Scripts\python -m pytest
+```

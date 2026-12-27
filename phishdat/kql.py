@@ -11,7 +11,7 @@ https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables
 
 from .models import KqlQuery
 
-MAX_VALUES = 50  # per list, so an email with thousands of links can't bloat a query
+MAX_VALUES = 200  # per list, so an email with thousands of links can't bloat a query
 
 # The columns used here, with their documented types.
 COLUMNS = {
@@ -67,8 +67,8 @@ def build_queries(email):
             notes.append(f"KQL covers only the first {MAX_VALUES} of {len(values)} {what}.")
         return values[:MAX_VALUES]
 
-    # Leave out link text: it may be the real site of an impersonated company.
-    links = [u for u in email.urls if u.source != "link text"]
+    # Leave out these: they may be the real site of an impersonated company.
+    links = [u for u in email.urls if u.source not in ("link text", "inside another link")]
     urls = limited((u.url for u in links), "URLs")
     domains = limited((u.domain for u in links), "URL domains")
     files = [a for a in email.attachments if a.size]

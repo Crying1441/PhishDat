@@ -60,6 +60,15 @@ Code rules for lookalike domains, foreign letters that look Latin, and known nam
 
 **Possible later change:** give good signs to an original that arrives in a report from inside your own organization, if that can be proven safely.
 
+## Extra step: fixes from attacking version 5 (built)
+
+- 86 attacks tried. Those that hid the link or message from the model went from 26 to 0. Details are in [TESTING.md](TESTING.md).
+- An own HTML reader that follows browser rules, every kind of link, and limits against freezing.
+- Unreadable files that could hold a message mean "needs manual review".
+- Trusted domains are never drafted for blocking, and the "To" line can't stop a draft.
+
+**Possible later change:** unwrap links rewritten by Safe Links and similar services. Until then, a rewritten link can look like it goes to a different site than its text shows.
+
 ## 6. Campaign view
 
 Load several reports at once, group those sharing senders, links or attachment hashes, and draft one set of KQL and one ticket note per campaign.

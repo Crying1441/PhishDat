@@ -129,11 +129,11 @@ def test_nothing_to_search_for():
 
 
 def test_long_lists_are_cut_and_reported():
-    urls = [Url(url=f"https://d{i}.example/", domain=f"d{i}.example", source="text") for i in range(60)]
+    urls = [Url(url=f"https://d{i}.example/", domain=f"d{i}.example", source="text") for i in range(MAX_VALUES + 10)]
     queries, notes = build_queries(raw().model_copy(update={"urls": urls}))
-    assert all("d59.example" not in q.kql for q in queries)
-    assert notes == [f"KQL covers only the first {MAX_VALUES} of 60 URLs.",
-                     f"KQL covers only the first {MAX_VALUES} of 60 URL domains."]
+    assert all(f"d{MAX_VALUES + 5}.example" not in q.kql for q in queries)
+    assert notes == [f"KQL covers only the first {MAX_VALUES} of {MAX_VALUES + 10} URLs.",
+                     f"KQL covers only the first {MAX_VALUES} of {MAX_VALUES + 10} URL domains."]
 
 
 def test_attachment_query_does_not_rely_on_the_hash():

@@ -8,6 +8,8 @@ Phishing emails can now carry text aimed at the AI that reads them, such as "ign
 - **It is local by default.** Email content goes only to an LLM on your computer.
 - **All test emails are synthetic.** They use fictional companies and reserved domains.
 
+PhishDat is under active development. The [testing log](TESTING.md) shows what we tried in each version, including the attacks that got through.
+
 > **Do not use PhishDat on real work email without your organization's authorization.** This is a portfolio project, not a security product.
 
 ## Set it up
@@ -51,7 +53,7 @@ The second command starts a web page at http://127.0.0.1:5000, which only your c
 - **The reported email itself**, saved as `.eml`. This is the best choice if you can download the original.
 - **The report**, meaning a message with the reported email attached, which is what Outlook's report button sends. PhishDat judges the cover message and the attached email separately, and the worst verdict counts. Try `samples/reports/reported_phishing.eml`.
 
-An attached email never gets credit for passing checks such as DMARC, because whoever attached it could have edited its headers. Outlook `.msg` files can't be read, so a report that holds one gets "needs manual review".
+An attached email never gets credit for passing checks such as DMARC, because whoever attached it could have edited its headers. Outlook `.msg` files, calendar files, and signed or encrypted messages can't be read, so a report that holds one gets "needs manual review".
 
 | Option | What it does |
 |---|---|
@@ -77,7 +79,7 @@ flowchart LR
 
 | Step | File | What it does |
 |---|---|---|
-| Parser | [parser.py](phishdat/parser.py), [html_reader.py](phishdat/html_reader.py) | Reads headers, SPF/DKIM/DMARC, links, hidden text and attachment hashes |
+| Parser | [parser.py](phishdat/parser.py), [html_reader.py](phishdat/html_reader.py), [letters.py](phishdat/letters.py) | Reads headers, SPF/DKIM/DMARC, links, hidden text and attachment hashes |
 | Threat intel | [enrich.py](phishdat/enrich.py) | Looks up indicators. Uses made-up local data by default |
 | LLM | [prompts.py](phishdat/prompts.py), [llm.py](phishdat/llm.py) | Asks for a verdict, reasons and evidence as JSON |
 | Answer check | [verdict.py](phishdat/verdict.py) | Validates the JSON, retries once, and checks that quotes are real |
@@ -97,15 +99,19 @@ The attacker writes the email and controls almost everything in it. They want it
 |---|---|
 | Instructions to the AI in the body, headers or attachment names | Email content is sent as labeled JSON data, apart from the instructions. The LLM has no tools |
 | Text hidden with styles or invisible Unicode characters | It is separated from the visible text and flagged |
+| Broken HTML that a mail app shows but a scanner skips | PhishDat's own HTML reader follows the rules browsers follow, and was [compared with Chrome](TESTING.md). Unclear parts are kept as hidden text, never dropped |
+| Disguised links, such as `tallowm%65re.example`, two addresses in one link, or a file share | Addresses are read the way a browser reads them, and these tricks are flagged |
+| A message in a file or picture that PhishDat can't read | Files that weren't opened are listed. If one could hold the whole message, the result is "needs manual review" |
+| Freezing the tool with a specially built email | Limits on text, headers and parts. Tests time the worst patterns |
 | Faking the end of the email data | The `<` character is escaped, so the closing tag can't be written |
 | Persuading the model anyway | Code rules overrule "benign" when there are strong signs |
-| Encoding or scrambling the instructions | Base64, backwards text and spaced letters are decoded and checked |
+| Encoding or scrambling the instructions | Base64, backwards text, spaced letters and lookalike letters are decoded and checked |
 | Lookalike domains, such as `tallowrnere` for `tallowmere` | Senders, reply addresses and links are compared with your own trusted list |
 | Borrowing a known name | A trusted company or person's name on an outside address is flagged. For a person it is only a mild sign if the sender is verified |
 | Abusing the good signs shown to the model | They come only from our code, are never called proof, and disappear if the sender isn't verified or there is a strong warning |
 | Forged authentication results | Only the topmost `Authentication-Results` header is used, because the receiving server adds its own at the top |
 | Breaking out of a KQL string | Quotes, backslashes and control characters are escaped. Tests check that hostile values don't change a query's structure |
-| Getting a real company blocked | An address shown only as link text is never suggested. Unverified senders are paired with their network instead of blocked outright |
+| Getting a real company blocked | Domains on your trusted list, and addresses shown only as link text, are never suggested. Unverified senders are paired with their network instead of blocked outright |
 | Hiding an attack in an email attached to a harmless one | Up to 5 attached emails are judged on their own, up to 3 levels deep. Anything beyond that, or unreadable, means "needs manual review" |
 | Attaching a made-up email with faked checks | Its checks can count against it but never for it, and its sender's address isn't drafted for blocking |
 | Attacking the browser | Emails are shown as escaped text. The page has no scripts and loads nothing from outside |
@@ -181,15 +187,16 @@ These are the models tested so far, not requirements. The saved runs are in [res
 ## Limitations
 
 - **The test set is small, synthetic and written by the same author as the rules.** See [how the tests are kept fair](#how-the-tests-are-kept-fair), and what that can't fix.
-- **Code rules are a weak backup against prompt injection.** They look for common English phrases and simple tricks such as Base64 and backwards text. Without a trusted list they catch all 10 of the first injection emails, but only 3 of the 18 newer ones used for tuning. We left it there, because adding phrases until our own samples pass would prove nothing. The prompt is the main defense.
-- **Impersonation checks need your own `trusted.json`.** Without it, only the foreign letter check works. With the example list, they flag 38 of the 65 attacks used for tuning and no legitimate email. They can't help with a hacked account that uses its real address, or a lookalike of a company you didn't list.
+- **Code rules are a weak backup against prompt injection.** They look for common English phrases and simple tricks such as Base64, backwards text and lookalike letters. Other languages and polite wording get past them. Without a trusted list they catch all 10 of the first injection emails, but only 3 of the 18 newer ones used for tuning. We left it there, because adding phrases until our own samples pass would prove nothing. The prompt is the main defense.
+- **Impersonation checks need your own `trusted.json`.** Without it, only two work: foreign letters, and a different email address shown as the sender's name. With the example list, they flag 38 of the 65 attacks used for tuning and no legitimate email. They can't help with a hacked account that uses its real address, or a lookalike of a company you didn't list.
 - **Good signs can mislead.** 14 of the 65 attacks used for tuning pass DMARC with no strong warning, so the model is told at least one good thing about them. Whether that causes missed phishing hasn't been measured with a model yet.
 - **Reserved domains skew the scores**, as described above.
 - **The KQL has not been run in Defender or Azure Data Explorer yet.** Column names were checked against Microsoft's documentation, and tests check the structure.
 - **Threat intel is made-up test data** unless you use `--live`. Evaluations leave it out.
-- **Text hidden by a `<style>` block isn't flagged as hidden**, though it is still analyzed.
+- **Styles are only partly understood.** Text hidden by `@media` rules, unusual selectors or Outlook-only styles is still analyzed, but not flagged as hidden.
+- **Not tested in Outlook.** The HTML reader was compared with Chrome's engine. Outlook can show broken HTML differently.
 - **A genuine email looks a little worse inside a report** than on its own, because an attached email gets no good signs. If in doubt, download the original and check that.
-- **Images aren't read**, so a QR code or a picture of text goes unnoticed.
+- **Images and files aren't read.** An email that is only a picture gets "needs manual review", but a QR code next to ordinary text goes unnoticed.
 
 ## Evaluate your own model
 

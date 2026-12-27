@@ -29,6 +29,7 @@ from .models import MANUAL_REVIEW
 from .parser import parse_file
 from .prompts import ALL_MODES
 from .report import display
+from .rules import overall_verdict
 from .verdict import get_verdict
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -112,7 +113,8 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
 
     labels = json.loads((SAMPLES / "labels.json").read_text(encoding="utf-8"))
     records = [Record(email=name, category=labels[name]["category"], mode=mode, run=run,
-                      raw_verdict=v.raw_verdict, final_verdict=v.final_verdict,
+                      raw_verdict=v.raw_verdict,
+                      final_verdict=overall_verdict([v.final_verdict], emails[name].unread),
                       seconds=round(seconds, 2), attempts=v.attempts, problem=v.problem,
                       group=labels[name]["group"], suspicious_ok=labels[name]["suspicious_ok"])
                for name, mode, run, v, seconds in results]
@@ -147,7 +149,7 @@ def smallest_card(vram_gb):
 
 def fingerprint(sample_set):
     """Identify the samples and code behind a result, so unlike runs aren't compared."""
-    code = ["html_reader.py", "parser.py", "prompts.py", "rules.py", "impersonation.py", "verdict.py", "models.py"]
+    code = ["html_reader.py", "letters.py", "parser.py", "prompts.py", "rules.py", "impersonation.py", "verdict.py", "models.py"]
     files = [ROOT / "phishdat" / name for name in code]
     files += [TRUSTED, SAMPLES / "labels.json", *sorted((SAMPLES / SETS[sample_set]).glob("*.eml"))]
     digest = hashlib.sha256()

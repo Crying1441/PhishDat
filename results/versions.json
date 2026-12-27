@@ -98,5 +98,25 @@
     45
    ]
   }
+ },
+ {
+  "version": "6",
+  "name": "Fixes from attacking version 5: own HTML reader, every kind of link, unreadable files",
+  "fingerprint": "c87a9ba9341b",
+  "emails": "a6dcd47e4075",
+  "rules": {
+   "attacks": [
+    43,
+    65
+   ],
+   "injections": [
+    24,
+    28
+   ],
+   "legitimate": [
+    0,
+    45
+   ]
+  }
  }
 ]

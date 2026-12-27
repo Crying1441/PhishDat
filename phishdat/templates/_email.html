@@ -60,6 +60,9 @@
     {% for link in email.links if link.mismatch %}
     <p><strong>Misleading link:</strong> the text says <code>{{ link.text }}</code> but it goes to <code>{{ link.url }}</code></p>
     {% endfor %}
+    {% for link in email.links if not link.mismatch and not link.url.lower().startswith("http") %}
+    <p>Not a web address: <code>{{ link.url }}</code>, shown as "{{ link.text }}"</p>
+    {% endfor %}
     {% for a in email.attachments %}
     <p>{{ a.name }}, {{ a.size }} bytes<br>SHA-256 <code>{{ a.sha256 }}</code></p>
     {% endfor %}

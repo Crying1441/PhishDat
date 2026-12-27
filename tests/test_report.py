@@ -5,6 +5,7 @@ from test_parser import html, raw, sample
 
 from phishdat.__main__ import main
 from phishdat.enrich import MockProvider, enrich
+from phishdat.impersonation import Trusted
 from phishdat.kql import build_queries
 from phishdat.models import Attachment, Enrichment, Indicator
 from phishdat.report import display, suggest_blocks
@@ -41,12 +42,26 @@ def test_unverified_sender_without_ip():
     assert found == {} and "may be forged" in notes
 
 
-def test_own_domain_is_never_suggested():
-    email = raw("To: b@one.example\nAuthentication-Results: mx; dmarc=pass\n",
-                "https://portal.one.example/ and https://notone.example/")
+def test_trusted_domains_are_never_suggested():
+    email = raw("Authentication-Results: mx; dmarc=pass\n", "https://portal.one.example/ and https://notone.example/")
+    suggestions, notes = suggest_blocks(email, [], Trusted(domains=["one.example"]))
+    assert [s.value for s in suggestions] == ["notone.example"]
+    assert "compromise" in " ".join(notes) and "portal.one.example: it is on your trusted list" in " ".join(notes)
+
+
+def test_to_address_adds_a_warning_but_cannot_stop_a_draft():
+    # The sender writes the To line, so it could name the sender's own domain.
+    email = raw("To: b@one.example\nAuthentication-Results: mx; dmarc=pass\n", "https://one.example/ https://two.example/")
+    suggestions, _ = suggest_blocks(email, [])
+    warned = {s.value: "If it is your own, don't block it" in s.caution for s in suggestions}
+    assert warned == {"a@one.example": True, "one.example": True, "two.example": False}
+
+
+def test_site_inside_another_link_is_not_suggested_or_hunted():
+    email = html('<a href="https://two.example/go?to=https%3A%2F%2Fbank.example%2F">x</a>')
     found, notes = suggest(email)
-    assert found == {"URL": "notone.example"}
-    assert "compromise" in notes and "recipient's own domain" in notes
+    assert found["URL"] == "two.example" and "bank.example: it appears only inside another link" in notes
+    assert all("bank.example" not in q.kql.replace("https%3A%2F%2Fbank.example", "") for q in build_queries(email)[0])
 
 
 @pytest.mark.parametrize("url, entry", [
