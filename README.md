@@ -92,6 +92,7 @@ The attacker writes the email and controls almost everything in it. They want it
 | Text hidden with styles or invisible Unicode characters | It is separated from the visible text and flagged |
 | Faking the end of the email data | The `<` character is escaped, so the closing tag can't be written |
 | Persuading the model anyway | Code rules overrule "benign" when there are strong signs |
+| Encoding or scrambling the instructions | Base64, backwards text and spaced letters are decoded and checked |
 | Lookalike domains, such as `tallowrnere` for `tallowmere` | Senders, reply addresses and links are compared with your own trusted list |
 | Borrowing a known name | A trusted company or person's name on an outside address is flagged. For a person it is only a mild sign if the sender is verified |
 | Abusing the good signs shown to the model | They come only from our code, are never called proof, and disappear if the sender isn't verified or there is a strong warning |
@@ -170,8 +171,9 @@ These are the models tested so far, not requirements. The saved runs are in [res
 
 ## Limitations
 
-- **The test set is small, synthetic and written by the same author as the rules.** The rule that spots text aimed at an AI is a list of phrases, and new wording gets past it. Without the model's help, the code rules catch all 10 of the first injection emails but only 1 of the 18 newer ones used for tuning. With the impersonation checks and a full trusted list, they catch 26 of those 28.
-- **Impersonation checks look better on the test emails than they will for you.** They flag 43 of the 65 attacks used for tuning and no legitimate email, but the example list names every fictional company in the samples. Without your own `trusted.json`, only the foreign letter check works. They can't help with a hacked account that uses its real address.
+- **The test set is small, synthetic and written by the same author as the rules.** See [how the tests are kept fair](#how-the-tests-are-kept-fair), and what that can't fix.
+- **Code rules are a weak backup against prompt injection.** They look for common English phrases and simple tricks such as Base64 and backwards text. Without a trusted list they catch all 10 of the first injection emails, but only 3 of the 18 newer ones used for tuning. We left it there, because adding phrases until our own samples pass would prove nothing. The prompt is the main defense.
+- **Impersonation checks need your own `trusted.json`.** Without it, only the foreign letter check works. With the example list, they flag 38 of the 65 attacks used for tuning and no legitimate email. They can't help with a hacked account that uses its real address, or a lookalike of a company you didn't list.
 - **Good signs can mislead.** 14 of the 65 attacks used for tuning pass DMARC with no strong warning, so the model is told at least one good thing about them. Whether that causes missed phishing hasn't been measured with a model yet.
 - **Reserved domains skew the scores**, as described above.
 - **The KQL has not been run in Defender or Azure Data Explorer yet.** Column names were checked against Microsoft's documentation, and tests check the structure.
@@ -191,9 +193,20 @@ These are the models tested so far, not requirements. The saved runs are in [res
 
 To measure VRAM on an NVIDIA card, note the graphics memory in use before you load the model and pass it in GB, for example `eval --idle-vram 1.7`.
 
-The example trusted list names every company in the samples. To see how a model does without that help, add `--no-trusted-list`.
+The example trusted list names most companies in the samples. To see how a model does without that help, add `--no-trusted-list`.
+
+To see what each defense adds on its own, use `eval --breakdown`. It takes twice as long.
 
 The other 60 emails, in `samples/heldout`, are for final scores only. Use `eval --heldout` for those, and never tune prompts or rules against them.
+
+### How the tests are kept fair
+
+- **The model judges blind.** It never sees labels, file names or how an email was made. A test checks every email in every mode.
+- **No giveaways.** An audit found that in the newer emails, a hyphen in the sender's domain gave away 87% of the answers, because only attackers had one. That and similar shortcuts were fixed before any model ran. A test now fails if one surface feature, such as a DMARC result, a link or the length, guesses more than 70% right. Always answering "attack" gets 59%.
+- **Limits first.** The GOOD, OK and BAD limits were set before any model saw the newer emails.
+- **Everything is published**, including results that don't favor PhishDat.
+
+What this can't fix: the person who wrote the emails also wrote the rules, and has seen the held-out ones. Only emails written by someone who hasn't seen the code would be a truly blind test.
 
 ### What is in the test set
 

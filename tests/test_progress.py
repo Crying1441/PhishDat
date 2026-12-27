@@ -1,4 +1,3 @@
-import pytest
 import record_version
 from test_evaluate import make_run
 
@@ -46,12 +45,6 @@ def test_runs_on_the_first_40_emails_are_kept_apart():
 
 def test_different_emails_get_a_warning():
     assert "WARNING" in progress.report([VERSIONS[0], version("2", "bbb", emails="other")], [])
-
-
-@pytest.mark.parametrize("new, old, text", [
-    ((9, 10), (8, 10), " (+10)"), ((8, 10), (8, 10), " (same)"), ((8, 10), None, ""), ((0, 0), (1, 2), "")])
-def test_change(new, old, text):
-    assert progress.change(new, old) == text
 
 
 def test_compare_uses_only_the_newest_run(monkeypatch, tmp_path):

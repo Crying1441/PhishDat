@@ -2,22 +2,21 @@ Return-Path: <bounce@bounce.mailgrove.test>
 Received: from mail.bounce.mailgrove.test (mail.bounce.mailgrove.test
  [192.0.2.106]) by mx.brindlecove.example with ESMTPS id 9b52ed3dd0cb; Sun, 22
  Mar 2026 14:02:00 +0000
-Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=bounce.mailgrove.test; dkim=pass
- header.d=bounce.mailgrove.test; dmarc=fail header.from=cinderquay.test
-From: "Cinderquay Print" <accounts@cinderquay.test>
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=bounce.mailgrove.test; dkim=none
+ header.d=bounce.mailgrove.test; dmarc=none header.from=cinderquay-print.test
+From: "Cinderquay Print" <accounts@cinderquay-print.test>
 To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
 Subject: Receipt for order 7714
 Date: Sun, 22 Mar 2026 14:02:00 +0000
-Message-ID: <148e601f5e163868@cinderquay.test>
+Message-ID: <148e601f5e163868@cinderquay-print.test>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
 
 Hello Dalia,
 
-Thank you for your payment of $410 for order 7714. This is your receipt. No a=
-ction is
-needed.
+Thank you for your payment of $410 for order 7714. This is your receipt:
+https://cinderquay-print.test/receipts/7714
 
 Cinderquay Print

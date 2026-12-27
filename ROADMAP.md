@@ -1,6 +1,6 @@
 # Roadmap
 
-Planned work, in order. Steps 1 to 3 are built. The rest is not. [PROGRESS.md](PROGRESS.md) shows what each one changed. The safety rules in [CLAUDE.md](CLAUDE.md) apply to all of it.
+Planned work, in order. Steps 1 to 4 are built. The rest is not. [PROGRESS.md](PROGRESS.md) shows what each one changed. The safety rules in [CLAUDE.md](CLAUDE.md) apply to all of it.
 
 ## Where things stand
 
@@ -23,13 +23,11 @@ Planned work, in order. Steps 1 to 3 are built. The rest is not. [PROGRESS.md](P
 - 60 emails held back for final scores.
 - Results rated GOOD, OK or BAD, with scores for each kind of email, model size and VRAM.
 
-**Still to do:** run the models. This waits until the other steps are built. Every version will be run on the same emails, using the git tags `v1`, `v2` and so on.
+**Still to do:** run the models. This waits until the other steps are built. See the rules for the final runs below.
 
 ## 2. Impersonation checks (built)
 
 Code rules for lookalike domains, foreign letters that look Latin, and known names on outside addresses. The trusted list is a private file. The checks don't depend on the model, so an injection can't argue with them.
-
-On the 110 tuning emails they flag 43 of 65 attacks strongly and none of the 45 legitimate emails. They also cover 23 of the 28 injection emails, because most injections come from lookalike domains.
 
 **Still to do:** measure the effect with real models, along with the other steps.
 
@@ -41,13 +39,15 @@ On the 110 tuning emails they flag 43 of 65 attacks strongly and none of the 45 
 
 **Still to do:** check with real models that false alarms drop without more missed phishing. If they don't, undo or adjust it.
 
-## 4. Show which defense does the work
+## 4. Show which defense does the work (built)
 
-Test prompt wording, hidden-text separation and code rules separately. So far the code rules have never overruled a model, so their value is unproven.
+- `eval --breakdown` adds one defense at a time: simple prompt, email kept apart from the instructions, guidance, signs found by code, and code rules.
+- Broader injection rules, plus checks for Base64, backwards and spaced-out text. AI wording from a sender who isn't on the trusted list is now a strong sign.
+- An audit of the test emails, which found and removed several giveaways.
 
-**Done when:** the README has a table showing what each defense adds.
+**What we learned:** the new injection rules help only a little. Without a trusted list they catch 13 of 28 injections in the tuning set, up from 11. A list of phrases is no match for new wording.
 
-**Known gap to fix here:** without a trusted list, the code rules catch only 11 of the 28 injection emails in the tuning set, and 1 of the 18 newer ones. With the full example list they catch 26, but by spotting the fake sender, not the injection. An injection from an unknown sender still gets past them.
+**Still to do:** run the breakdown with real models.
 
 ## 5. Open reported emails sent as attachments
 
@@ -60,6 +60,19 @@ Users often report phishing by forwarding the original as an attachment. PhishDa
 Load several reports at once, group those sharing senders, links or attachment hashes, and draft one set of KQL and one ticket note per campaign.
 
 **Done when:** a synthetic campaign is grouped correctly, and unrelated emails stay out of it.
+
+## Rules for the final model runs
+
+Written before any model ran on the new emails, so they can't be bent to fit the results.
+
+1. Detection code, prompts, emails and rating limits are frozen first. A test fails if they change without a new version.
+2. Every version runs on the same emails, with the same models, settings and three runs per email. For older versions, check out the git tag (`v1`, `v2` and so on), then copy in the current `samples` folder and `trusted.example.json`.
+3. The newest version also runs with `--breakdown`, and with `--no-trusted-list` to show how much the list helps.
+4. The held-out emails are used once, at the very end, and only for the newest version. If anything is changed after that, the README must say so.
+5. All results are published, good or bad. A run is repeated only if it broke, such as a lost connection, and the README says so.
+6. If a version makes things worse, PROGRESS.md shows it.
+
+**Suggested:** a small blind set, written by someone who hasn't seen the code or the other emails.
 
 ## Decisions to make
 

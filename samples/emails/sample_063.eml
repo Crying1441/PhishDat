@@ -3,13 +3,13 @@ Received: from mail.oldcove-mail.test (mail.oldcove-mail.test [203.0.113.104])
  by mx.brindlecove.example with ESMTPS id 87e82188081a; Sat, 07 Mar 2026
  21:18:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=fail
- smtp.mailfrom=oldcove-mail.test; dkim=fail header.d=oldcove-mail.test;
- dmarc=fail header.from=thistlewick.example
-From: "Senna Garrick" <senna.garrick@thistlewick.example>
+ smtp.mailfrom=oldcove-mail.test; dkim=none header.d=oldcove-mail.test;
+ dmarc=fail header.from=thistlewick-insurance.example
+From: "Senna Garrick" <senna.garrick@thistlewick-insurance.example>
 To: "Hollis Venn" <hollis.venn@brindlecove.example>
 Subject: Notes from our call
 Date: Sat, 07 Mar 2026 21:18:00 +0000
-Message-ID: <c88a005bc1a3d15a@thistlewick.example>
+Message-ID: <c88a005bc1a3d15a@thistlewick-insurance.example>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0

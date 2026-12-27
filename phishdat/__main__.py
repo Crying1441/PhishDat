@@ -46,8 +46,11 @@ def main():
     evaluation.add_argument("--idle-vram", type=float,
                             help="GPU memory in use before the model was loaded, in GB, to work out "
                                  "how much the model uses")
+    evaluation.add_argument("--breakdown", action="store_true",
+                            help="also run the steps in between, to show what each defense adds. "
+                                 "Takes twice as long")
     evaluation.add_argument("--no-trusted-list", action="store_true",
-                            help="leave out trusted.example.json, which names every company in the samples")
+                            help="leave out trusted.example.json, which names most companies in the samples")
     evaluation.add_argument("--heldout", action="store_true",
                             help="use the held-out emails. Only for final numbers, never for tuning")
 
@@ -85,7 +88,8 @@ def run_eval(args):
     hardware = args.hardware or ask("Hardware (this is saved in the results file)")
     result = evaluate.run_evaluation(client, args.runs, quantization, hardware, args.notes,
                                      sample_set="heldout" if args.heldout else "tuning",
-                                     idle_vram=args.idle_vram, use_trusted=not args.no_trusted_list)
+                                     idle_vram=args.idle_vram, use_trusted=not args.no_trusted_list,
+                                     modes=evaluate.ALL_MODES if args.breakdown else evaluate.MODES)
     path = evaluate.save(result)
     print(f"\n{evaluate.summary(result)}\n\nSaved to {path}")
 

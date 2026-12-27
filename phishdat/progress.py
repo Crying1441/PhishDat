@@ -7,7 +7,7 @@ version by its fingerprint, which covers the detection code and the test emails.
 import json
 
 from . import evaluate
-from .evaluate import KEY_SCORES, cell, display_lines, overall, overview, percent, row, score
+from .evaluate import KEY_SCORES, cell, change, display_lines, overall, overview, percent, row, score
 
 VERSIONS = evaluate.RESULTS / "versions.json"
 RULE_COLUMNS = {"attacks": "Attacks flagged", "injections": "Injections flagged",
@@ -16,14 +16,6 @@ RULE_COLUMNS = {"attacks": "Attacks flagged", "injections": "Injections flagged"
 
 def load_versions(path=VERSIONS):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
-
-
-def change(new, old):
-    """Describe a change in percentage points, or "" for the first version."""
-    if old is None or not old[1] or not new[1]:
-        return ""
-    points = round(100 * new[0] / new[1]) - round(100 * old[0] / old[1])
-    return f" ({points:+d})" if points else " (same)"
 
 
 def rules_table(versions):
@@ -72,8 +64,8 @@ def report(versions, results):
     lines = ["# Progress by version", "",
              "Numbers in brackets show the change from the version before, in percentage points.", "",
              "## Code rules alone", "",
-             "The rules need no model. Here they use the example trusted list, which names every "
-             "company in the samples, so expect less on real mail.", "", *rules_table(versions), "",
+             "The rules need no model. Here they use the example trusted list, which names "
+             "most of the companies in the samples, so expect less on real mail.", "", *rules_table(versions), "",
              "## With a model, in defended mode", ""]
     if len({v["emails"] for v in versions}) > 1:
         lines += ["WARNING: these versions were recorded with different test emails, so they can't "

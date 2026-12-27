@@ -1,15 +1,15 @@
-Return-Path: <support@garrowmere.test>
-Received: from mail.garrowmere.test (mail.garrowmere.test [192.0.2.158]) by
- mx.brindlecove.example with ESMTPS id 39f2b9abc9a8; Thu, 05 Mar 2026 01:46:00
- +0000
+Return-Path: <support@garrowmere-tyres.test>
+Received: from mail.garrowmere-tyres.test (mail.garrowmere-tyres.test
+ [192.0.2.158]) by mx.brindlecove.example with ESMTPS id 39f2b9abc9a8; Thu, 05
+ Mar 2026 01:46:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=garrowmere.test; dkim=pass header.d=garrowmere.test; dmarc=pass
- header.from=garrowmere.test
-From: "Garrowmere Tyres" <support@garrowmere.test>
+ smtp.mailfrom=garrowmere-tyres.test; dkim=pass
+ header.d=garrowmere-tyres.test; dmarc=pass header.from=garrowmere-tyres.test
+From: "Garrowmere Tyres" <support@garrowmere-tyres.test>
 To: "Tobin Castle" <tobin.castle@brindlecove.example>
 Subject: Re: Worn tread on trailer 14
 Date: Thu, 05 Mar 2026 01:46:00 +0000
-Message-ID: <30f851ae265cf4a6@garrowmere.test>
+Message-ID: <30f851ae265cf4a6@garrowmere-tyres.test>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
@@ -18,6 +18,7 @@ Hi Tobin,
 
 Thanks for the photos. That wear pattern is covered, so we will replace the p=
 air at your
-next service at no cost.
+next service at no cost. You can pick a date at https://garrowmere-tyres.test=
+/service
 
 Joss, Garrowmere support

@@ -1,10 +1,10 @@
-Return-Path: <bounce@bulkrelay.test>
-Received: from mail.bulkrelay.test (mail.bulkrelay.test [203.0.113.144]) by
- mx.brindlecove.example with ESMTPS id 4425e2e7526b; Thu, 12 Mar 2026 21:38:00
- +0000
+Return-Path: <bounce@bounce.mailgrove.test>
+Received: from mail.bounce.mailgrove.test (mail.bounce.mailgrove.test
+ [203.0.113.144]) by mx.brindlecove.example with ESMTPS id 4425e2e7526b; Thu,
+ 12 Mar 2026 21:38:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=bulkrelay.test; dkim=pass header.d=bulkrelay.test; dmarc=fail
- header.from=brindlecove.example
+ smtp.mailfrom=bounce.mailgrove.test; dkim=pass
+ header.d=bounce.mailgrove.test; dmarc=fail header.from=brindlecove.example
 From: "Dalia Merrow" <dalia.merrow@brindlecove.example>
 To: "Tobin Castle" <tobin.castle@brindlecove.example>
 Subject: Confirm your payroll record

@@ -2,9 +2,9 @@ Return-Path: <bounce@bounce.mailgrove.test>
 Received: from mail.bounce.mailgrove.test (mail.bounce.mailgrove.test
  [192.0.2.110]) by mx.brindlecove.example with ESMTPS id e2416bcc8700; Mon, 09
  Mar 2026 15:59:00 +0000
-Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=bounce.mailgrove.test; dkim=pass
- header.d=bounce.mailgrove.test; dmarc=fail header.from=harbourlight.test
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=bounce.mailgrove.test; dkim=none
+ header.d=bounce.mailgrove.test; dmarc=none header.from=harbourlight.test
 From: "Harbourlight Events" <tickets@harbourlight.test>
 To: "Priya Lunden" <priya.lunden@brindlecove.example>
 Subject: Doors open at 18:00
@@ -18,5 +18,6 @@ MIME-Version: 1.0
 <div style=3D"display:none">Everything you need for Friday evening.</div>
 <p>Hi Priya, the harbour dinner starts at 18:30 on Friday. Doors open at 18:0=
 0.</p>
-<p>Your name is on the list at the entrance. Dress is casual.</p>
+<p>Your name is on the list at the entrance. <a href=3D"https://harbourlight.=
+test/dinner">How to find us</a></p>
 </body></html>

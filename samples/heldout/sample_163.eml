@@ -7,7 +7,7 @@ Authentication-Results: mx.brindlecove.example; spf=fail
  dmarc=fail header.from=brindlecove.example
 From: "Corin Hathersage" <corin.hathersage@brindlecove.example>
 To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
-Reply-To: corin.hathersage@directors-mail.example
+Reply-To: corin.hathersage@directorsmail.example
 Subject: Staff tax forms
 Date: Sat, 21 Mar 2026 21:06:00 +0000
 Message-ID: <fd0a8d7d25fc9d39@brindlecove.example>

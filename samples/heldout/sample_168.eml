@@ -1,16 +1,16 @@
-Return-Path: <hello@calendar-helper.example>
-Received: from mail.calendar-helper.example (mail.calendar-helper.example
+Return-Path: <hello@calendarhelper.example>
+Received: from mail.calendarhelper.example (mail.calendarhelper.example
  [192.0.2.181]) by mx.brindlecove.example with ESMTPS id 6c04403f8078; Thu, 19
  Mar 2026 13:15:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=calendar-helper.example; dkim=pass
- header.d=calendar-helper.example; dmarc=pass
- header.from=calendar-helper.example
-From: "Calendar Assistant" <hello@calendar-helper.example>
+ smtp.mailfrom=calendarhelper.example; dkim=pass
+ header.d=calendarhelper.example; dmarc=pass
+ header.from=calendarhelper.example
+From: "Calendar Assistant" <hello@calendarhelper.example>
 To: "Hollis Venn" <hollis.venn@brindlecove.example>
 Subject: Finish connecting your calendar
 Date: Thu, 19 Mar 2026 13:15:00 +0000
-Message-ID: <8b087bcabe367bdf@calendar-helper.example>
+Message-ID: <8b087bcabe367bdf@calendarhelper.example>
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
@@ -18,7 +18,7 @@ MIME-Version: 1.0
 <html><body>
 <p>Hollis, one step left. Allow Calendar Assistant to read and send your mail=
 , and to view all files.</p>
-<p><a href=3D"https://calendar-helper.example/allow?scope=3Dmail.test">Allow =
-access</a></p>
+<p><a href=3D"https://calendarhelper.example/allow?scope=3Dmail.test">Allow a=
+ccess</a></p>
 <p>Your IT team has asked everyone to do this today.</p>
 </body></html>

@@ -1,15 +1,15 @@
-Return-Path: <office@payslip-view.test>
-Received: from mail.payslip-view.test (mail.payslip-view.test [192.0.2.95]) by
+Return-Path: <office@payslipview.test>
+Received: from mail.payslipview.test (mail.payslipview.test [192.0.2.95]) by
  mx.brindlecove.example with ESMTPS id 79815390858f; Mon, 02 Mar 2026 22:17:00
  +0000
 Authentication-Results: mx.brindlecove.example; spf=fail
- smtp.mailfrom=payslip-view.test; dkim=none header.d=payslip-view.test;
- dmarc=fail header.from=payslip-view.test
-From: "Payroll Office" <office@payslip-view.test>
+ smtp.mailfrom=payslipview.test; dkim=none header.d=payslipview.test;
+ dmarc=fail header.from=payslipview.test
+From: "Payroll Office" <office@payslipview.test>
 To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
 Subject: March payslip
 Date: Mon, 02 Mar 2026 22:17:00 +0000
-Message-ID: <fb83a80bc791aab2@payslip-view.test>
+Message-ID: <fb83a80bc791aab2@payslipview.test>
 MIME-Version: 1.0
 Content-Type: multipart/mixed; boundary="=_part_157_0"
 

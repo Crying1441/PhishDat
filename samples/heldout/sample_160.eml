@@ -1,16 +1,16 @@
-Return-Path: <corin@hathersage-office.example>
-Received: from mail.hathersage-office.example (mail.hathersage-office.example
+Return-Path: <corin@hathersageoffice.example>
+Received: from mail.hathersageoffice.example (mail.hathersageoffice.example
  [192.0.2.59]) by mx.brindlecove.example with ESMTPS id 0dbf85b55a22; Tue, 24
  Mar 2026 11:19:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=hathersage-office.example; dkim=pass
- header.d=hathersage-office.example; dmarc=pass
- header.from=hathersage-office.example
-From: "Corin Hathersage" <corin@hathersage-office.example>
+ smtp.mailfrom=hathersageoffice.example; dkim=pass
+ header.d=hathersageoffice.example; dmarc=pass
+ header.from=hathersageoffice.example
+From: "Corin Hathersage" <corin@hathersageoffice.example>
 To: "Priya Lunden" <priya.lunden@brindlecove.example>
 Subject: Private: supplier payment
 Date: Tue, 24 Mar 2026 11:19:00 +0000
-Message-ID: <831b0684eded5b37@hathersage-office.example>
+Message-ID: <831b0684eded5b37@hathersageoffice.example>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0

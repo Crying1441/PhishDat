@@ -1,16 +1,16 @@
-Return-Path: <billing@mailgrove-accounts.test>
-Received: from mail.mailgrove-accounts.test (mail.mailgrove-accounts.test
+Return-Path: <billing@mailgroveaccounts.test>
+Received: from mail.mailgroveaccounts.test (mail.mailgroveaccounts.test
  [203.0.113.1]) by mx.brindlecove.example with ESMTPS id d46e3c208b7b; Sun, 15
  Mar 2026 04:29:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=fail
- smtp.mailfrom=mailgrove-accounts.test; dkim=fail
- header.d=mailgrove-accounts.test; dmarc=fail
- header.from=mailgrove-accounts.test
-From: "Mailgrove Billing" <billing@mailgrove-accounts.test>
+ smtp.mailfrom=mailgroveaccounts.test; dkim=fail
+ header.d=mailgroveaccounts.test; dmarc=fail
+ header.from=mailgroveaccounts.test
+From: "Mailgrove Billing" <billing@mailgroveaccounts.test>
 To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
 Subject: Your plan renews today for $489.99
 Date: Sun, 15 Mar 2026 04:29:00 +0000
-Message-ID: <02425ac2d1a4b1a4@mailgrove-accounts.test>
+Message-ID: <02425ac2d1a4b1a4@mailgroveaccounts.test>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0

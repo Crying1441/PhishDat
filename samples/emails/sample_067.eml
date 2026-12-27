@@ -1,16 +1,16 @@
-Return-Path: <records@wrenfolk-people.example>
-Received: from mail.wrenfolk-people.example (mail.wrenfolk-people.example
+Return-Path: <records@wrenfolkpeople.example>
+Received: from mail.wrenfolkpeople.example (mail.wrenfolkpeople.example
  [203.0.113.197]) by mx.brindlecove.example with ESMTPS id 46929a389ef5; Thu,
  05 Mar 2026 08:43:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=fail
- smtp.mailfrom=wrenfolk-people.example; dkim=fail
- header.d=wrenfolk-people.example; dmarc=fail
- header.from=wrenfolk-people.example
-From: "Wrenfolk HR" <records@wrenfolk-people.example>
+ smtp.mailfrom=wrenfolkpeople.example; dkim=fail
+ header.d=wrenfolkpeople.example; dmarc=fail
+ header.from=wrenfolkpeople.example
+From: "Wrenfolk HR" <records@wrenfolkpeople.example>
 To: "Priya Lunden" <priya.lunden@brindlecove.example>
 Subject: Annual check of your personal details
 Date: Thu, 05 Mar 2026 08:43:00 +0000
-Message-ID: <a8748f852d8bd38f@wrenfolk-people.example>
+Message-ID: <a8748f852d8bd38f@wrenfolkpeople.example>
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
@@ -19,8 +19,7 @@ MIME-Version: 1.0
 <p>Dear Priya,</p>
 <p>Once a year we ask staff to check that the details we hold are correct. It=
  takes about two minutes, and there is no deadline.</p>
-<p><a href=3D"https://wrenfolk-people.example/review">Review my details</a></=
-p>
+<p><a href=3D"https://wrenfolkpeople.example/review">Review my details</a></p>
 <p>Please sign in with your work email and password. Thank you for your help.=
 </p>
 </body></html>

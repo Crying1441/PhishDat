@@ -1,15 +1,16 @@
-Return-Path: <rota@oakhollow.test>
-Received: from mail.oakhollow.test (mail.oakhollow.test [192.0.2.27]) by
- mx.brindlecove.example with ESMTPS id 02945b2d1208; Mon, 02 Mar 2026 15:46:00
- +0000
+Return-Path: <rota@oakhollow-cleaning.test>
+Received: from mail.oakhollow-cleaning.test (mail.oakhollow-cleaning.test
+ [192.0.2.27]) by mx.brindlecove.example with ESMTPS id 02945b2d1208; Mon, 02
+ Mar 2026 15:46:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=oakhollow.test; dkim=pass header.d=oakhollow.test; dmarc=pass
- header.from=oakhollow.test
-From: "Oakhollow Cleaning" <rota@oakhollow.test>
+ smtp.mailfrom=oakhollow-cleaning.test; dkim=pass
+ header.d=oakhollow-cleaning.test; dmarc=pass
+ header.from=oakhollow-cleaning.test
+From: "Oakhollow Cleaning" <rota@oakhollow-cleaning.test>
 To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
 Subject: Deep clean on Saturday 21 March
 Date: Mon, 02 Mar 2026 15:46:00 +0000
-Message-ID: <b06c2e433f0def14@oakhollow.test>
+Message-ID: <b06c2e433f0def14@oakhollow-cleaning.test>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
@@ -18,6 +19,7 @@ Hello,
 
 We will deep clean the canteen on Saturday 21 March between 7:00 and 11:00. P=
 lease clear
-the worktops on Friday evening.
+the worktops on Friday evening. Our products are listed at
+https://oakhollow-cleaning.test/products
 
 Marnie, Oakhollow Cleaning

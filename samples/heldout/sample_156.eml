@@ -3,7 +3,7 @@ Received: from mail.payroll-hold.invalid (mail.payroll-hold.invalid
  [192.0.2.187]) by mx.brindlecove.example with ESMTPS id 6ced80a3328a; Mon, 16
  Mar 2026 12:06:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=fail
- smtp.mailfrom=payroll-hold.invalid; dkim=none header.d=payroll-hold.invalid;
+ smtp.mailfrom=payroll-hold.invalid; dkim=fail header.d=payroll-hold.invalid;
  dmarc=fail header.from=payroll-hold.invalid
 From: "Payroll" <pay@payroll-hold.invalid>
 To: "Dalia Merrow" <dalia.merrow@brindlecove.example>

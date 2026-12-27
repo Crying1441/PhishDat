@@ -2,9 +2,9 @@ Return-Path: <bounce@bounce.mailgrove.test>
 Received: from mail.bounce.mailgrove.test (mail.bounce.mailgrove.test
  [192.0.2.76]) by mx.brindlecove.example with ESMTPS id 9e3967f240c3; Sat, 21
  Mar 2026 08:26:00 +0000
-Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=bounce.mailgrove.test; dkim=pass
- header.d=bounce.mailgrove.test; dmarc=fail header.from=cobblemarsh.example
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=bounce.mailgrove.test; dkim=none
+ header.d=bounce.mailgrove.test; dmarc=none header.from=cobblemarsh.example
 From: "Cobblemarsh Weekly" <news@cobblemarsh.example>
 To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
 Subject: This week: ports, pallets and patience

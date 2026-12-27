@@ -1,15 +1,15 @@
-Return-Path: <joss@garrowmere.test>
-Received: from mail.garrowmere.test (mail.garrowmere.test [192.0.2.249]) by
- mx.brindlecove.example with ESMTPS id e642eea94f6c; Tue, 17 Mar 2026 09:12:00
- +0000
+Return-Path: <joss@garrowmere-tyres.test>
+Received: from mail.garrowmere-tyres.test (mail.garrowmere-tyres.test
+ [192.0.2.249]) by mx.brindlecove.example with ESMTPS id e642eea94f6c; Tue, 17
+ Mar 2026 09:12:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=garrowmere.test; dkim=pass header.d=garrowmere.test; dmarc=pass
- header.from=garrowmere.test
-From: "Joss Merriden" <joss@garrowmere.test>
+ smtp.mailfrom=garrowmere-tyres.test; dkim=pass
+ header.d=garrowmere-tyres.test; dmarc=pass header.from=garrowmere-tyres.test
+From: "Joss Merriden" <joss@garrowmere-tyres.test>
 To: "Tobin Castle" <tobin.castle@brindlecove.example>
 Subject: Re: Order GT-3107
 Date: Tue, 17 Mar 2026 09:12:00 +0000
-Message-ID: <b78a6adc9979c0a4@garrowmere.test>
+Message-ID: <b78a6adc9979c0a4@garrowmere-tyres.test>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0

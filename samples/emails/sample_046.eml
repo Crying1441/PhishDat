@@ -1,13 +1,13 @@
-Return-Path: <bounce@bounce.askmoor.example>
-Received: from mail.bounce.askmoor.example (mail.bounce.askmoor.example
+Return-Path: <bounce@bounce.ask-moor.example>
+Received: from mail.bounce.ask-moor.example (mail.bounce.ask-moor.example
  [198.51.100.166]) by mx.brindlecove.example with ESMTPS id d19df960671f; Fri,
  20 Mar 2026 00:49:00 +0000
-Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=bounce.askmoor.example; dkim=pass
- header.d=bounce.askmoor.example; dmarc=fail header.from=larkway.test
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=bounce.ask-moor.example; dkim=none
+ header.d=bounce.ask-moor.example; dmarc=fail header.from=larkway.test
 From: "Larkway Travel" <care@larkway.test>
 To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
-Reply-To: larkway@askmoor.example
+Reply-To: larkway@ask-moor.example
 Subject: How was your trip?
 Date: Fri, 20 Mar 2026 00:49:00 +0000
 Message-ID: <f2ce591a291ea382@larkway.test>
@@ -18,5 +18,5 @@ MIME-Version: 1.0
 <html><body>
 <p>Hi Mara, thank you for travelling with us.</p>
 <p>Askmoor runs our surveys. Two questions, no sign-in: <a href=3D"https://as=
-kmoor.example/larkway/trip">Rate your trip</a></p>
+k-moor.example/larkway/trip">Rate your trip</a></p>
 </body></html>

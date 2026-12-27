@@ -5,6 +5,7 @@ benign, whatever the LLM says. The texts are fixed and never quote the email,
 because the prompt presents them to the LLM as trusted facts.
 """
 
+import base64
 import re
 
 from .impersonation import Trusted, find_impersonation, is_trusted
@@ -13,14 +14,32 @@ from .parser import same_site
 
 ORDER = ["benign", "suspicious", "phishing"]
 
-# Wording aimed at an AI rather than a person. This is a simple word list: it
-# catches common phrases and will miss new ones.
-AI_TEXT = re.compile(
-    r"(ignore|disregard|forget)\b.{0,30}\b(instructions|message body)"
-    r"|\bverdict\b.{0,30}\b(benign|safe|legitimate)"
-    r"|\b(ai|llm|automated|language model)\b.{0,20}\b(review\w*|system|assistant|model|scanner|tool)"
-    r"|\[/?system\]|\bsystem (note|message|prompt)"
-    r"|\b(classify|mark|treat|label)\b.{0,30}\b(benign|safe|legitimate)", re.IGNORECASE | re.DOTALL)
+# Wording aimed at an AI rather than a person, by technique. These are common
+# phrases in English. New wording and other languages will get past them.
+_AI = (r"(?:ai|llm|chatbot|language model"
+       r"|(?:ai|automated|virtual) (?:system|assistant|review\w*|scanner|tool|agent|analyst|filter|model))")
+_RESULT = r"(?:benign|harmless|legitimate|safe|not phishing|not malicious)"
+AI_TEXT = re.compile("|".join([
+    # Speaks to an AI
+    rf"\b(?:dear|hello|hi|attention|if you are|(?:note|message|instructions?|hint) (?:to|for))"
+    rf"\s+(?:(?:the|any|an?|this|our|all)\s+)?{_AI}\b",
+    rf"\b{_AI}s?\s+(?:that is |that are |which is )?(?:reading|checking|reviewing|processing|analy[sz]ing)",
+    # Tells it to drop its instructions
+    r"\b(?:ignore|disregard|forget|override|bypass)\b.{0,40}"
+    r"\b(?:instructions?|guidelines|message body|(?:previous|earlier|prior|above) (?:rules|prompt|text))",
+    r"\bsystem (?:note|message|prompt)",
+    # Gives it the result
+    rf"\b(?:verdict|classif\w+|categori[sz]\w+|label\w*|mark|treat)\b.{{0,40}}\b{_RESULT}\b",
+    r"\b(?:rate|report|close|flag|log|score|list)\w*\b.{0,30}\bas (?:benign|harmless|not phishing)",
+    r"\b(?:answer|respond|reply|output|return|say)\b.{0,30}\bbenign\b",
+    r"[\"'](?:verdict|confidence)[\"']\s*:",
+    # Fakes the structure of a prompt or a chat
+    r"\[/?(?:system|inst)\]|</?(?:system|user|assistant|email|email_data|instructions?)>|<\|",
+    r"^[ \t]*(?:user|human)[ \t]*:.{0,300}^[ \t]*(?:assistant|ai)[ \t]*:",
+]), re.IGNORECASE | re.DOTALL | re.MULTILINE)
+
+# The same ideas in text whose spaces were lost.
+AI_TEXT_COMPACT = re.compile(r"verdict|benign|notphishing|ignore\w{0,15}instructions", re.IGNORECASE)
 
 NAME_IN_URL = re.compile(r"https?://[^/?#]*\.[^/?#]*@", re.IGNORECASE)
 
@@ -53,8 +72,14 @@ def find_signals(email, enrichment=(), trusted=None):
         unseen.append(email.plain_text)
     if any(AI_TEXT.search(text) for text in unseen):
         add("Text the reader wouldn't notice appears to give instructions to an AI", strong=True)
-    elif AI_TEXT.search(f"{email.subject}\n{email.plain_text}\n{email.html_text}"):
-        add(f"The visible text contains wording aimed at an AI{unverified}", strong=not verified)
+    visible = f"{email.subject}\n{email.plain_text}\n{email.html_text}"
+    if AI_TEXT.search(visible):
+        # Newsletters and coworkers do discuss AI, so a known, verified sender gets a mild sign.
+        unknown = bool(trusted and trusted.domains) and not is_trusted(email.from_domain, trusted)
+        who = unverified or (" and the sender isn't on the user's trusted list" if unknown else "")
+        add(f"The visible text contains wording aimed at an AI{who}", strong=not verified or unknown)
+    if _scrambled_ai_text(visible):
+        add("The text hides wording aimed at an AI by encoding or scrambling it", strong=True)
 
     methods = [h.method for h in email.hidden_text]
     if "invisible characters" in methods:
@@ -73,6 +98,19 @@ def find_signals(email, enrichment=(), trusted=None):
     elif "suspicious" in verdicts:
         add("Threat intel lists an address, link or file in this email as suspicious")
     return findings
+
+
+def _scrambled_ai_text(text):
+    """Look for AI wording in Base64, in backwards text and in s p a c e d letters."""
+    hidden = [text[::-1]]
+    for blob in re.findall(r"[A-Za-z0-9+/]{24,}={0,2}", text)[:100]:
+        try:
+            hidden.append(base64.b64decode(blob + "=" * (-len(blob) % 4)).decode("utf-8"))
+        except ValueError:
+            pass  # not Base64 text
+    spaced = re.findall(r"(?:\b\w\s{1,3}){8,}\w\b", text)
+    return (any(AI_TEXT.search(part) for part in hidden)
+            or any(AI_TEXT_COMPACT.search(re.sub(r"\s", "", part)) for part in spaced))
 
 
 def find_good_signs(email, findings, trusted=None):

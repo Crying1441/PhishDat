@@ -3,7 +3,7 @@ Received: from mail.garrowmere-refund.example (mail.garrowmere-refund.example
  [192.0.2.13]) by mx.brindlecove.example with ESMTPS id 68973a951983; Sat, 28
  Mar 2026 12:36:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=fail
- smtp.mailfrom=garrowmere-refund.example; dkim=none
+ smtp.mailfrom=garrowmere-refund.example; dkim=fail
  header.d=garrowmere-refund.example; dmarc=fail
  header.from=garrowmere-refund.example
 From: "Garrowmere Tyres" <refunds@garrowmere-refund.example>

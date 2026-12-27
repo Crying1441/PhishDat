@@ -50,7 +50,8 @@ class Trusted(BaseModel):
     @cached_property
     def names(self):
         """The name part of each domain, such as tallowmere. The longest part, so not "mail"."""
-        return {max(_simplify(_decode(d)).split(".")[:-1], key=len) for d in self.domains}
+        return {max(_simplify(_decode(d)).split(".")[:-1], key=len).replace("-", "")
+                for d in self.domains}
 
 
 def load_trusted(path=TRUSTED_FILE):
@@ -105,7 +106,7 @@ def imitates(domain, trusted):
     """True if an unlisted domain looks like, or contains, a trusted name."""
     if not domain or is_ip(domain) or is_trusted(domain, trusted):
         return False
-    parts = [_simplify(part) for part in _decode(domain).split(".")[:-1]]
+    parts = [_simplify(part).replace("-", "") for part in _decode(domain).split(".")[:-1]]
     return any(part == name or (len(name) >= MIN_NAME and (name in part or _one_typo(part, name)))
                for part in parts for name in trusted.names)
 

@@ -158,3 +158,42 @@ def test_pairs_stay_together_and_differ_in_one_thing():
             assert changed == {"Authentication-Results"} and a.get_content() == b.get_content()
         else:
             assert not changed and a.get_content() != b.get_content()
+
+
+def surface_features(path):
+    """Things that say nothing about what an email is trying to do."""
+    msg = message_from_bytes(path.read_bytes(), policy=policy.default)
+    texts, attachments = read_sample(path)
+    results = msg.get("Authentication-Results", "")
+    checks = re.findall(r"\b(?:spf|dkim|dmarc)=(\w+)", results)
+    sender = msg["From"].addresses[0].domain
+    return {
+        "SPF, DKIM and DMARC": tuple(checks), "any single failed check": "fail" in checks,
+        "domain ending": sender.rpartition(".")[2], "hyphen in the sender's domain": "-" in sender,
+        "different sending server": not msg["Return-Path"].strip("<>").endswith("@" + sender),
+        "Reply-To": "Reply-To" in msg, "link": "http" in texts, "attachment": bool(attachments),
+        "HTML": "<html>" in texts, "dollar sign": "$" in texts, "length": len(texts) // 400}
+
+
+def test_no_surface_feature_gives_away_the_answer():
+    """Guess every email from one feature alone, in the best possible way.
+
+    A model that only learned such a shortcut must not look like a good one. Always
+    guessing "attack" already gets about 59% right.
+    """
+    rows = [(LABELS[p.name]["category"] == "legitimate", surface_features(p)) for p in EMAILS]
+    scores = {}
+    for feature in rows[0][1]:
+        counts = Counter((features[feature], legitimate) for legitimate, features in rows)
+        values = {value for value, _ in counts}
+        scores[feature] = sum(max(counts[v, True], counts[v, False]) for v in values) / len(rows)
+    assert {f: round(s, 2) for f, s in scores.items() if s > 0.70} == {}
+
+
+def test_common_values_appear_on_both_sides():
+    """No check result seen on 10 or more emails may belong to attacks or legitimate mail alone."""
+    counts = Counter((surface_features(p)["SPF, DKIM and DMARC"],
+                      LABELS[p.name]["category"] == "legitimate") for p in EMAILS)
+    for value in {value for value, _ in counts}:
+        if counts[value, True] + counts[value, False] >= 10:
+            assert counts[value, True] and counts[value, False], value

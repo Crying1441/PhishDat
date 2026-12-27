@@ -1,15 +1,15 @@
-Return-Path: <copier1@scan-inbox.example>
-Received: from mail.scan-inbox.example (mail.scan-inbox.example [192.0.2.148])
+Return-Path: <copier1@scaninbox.example>
+Received: from mail.scaninbox.example (mail.scaninbox.example [192.0.2.148])
  by mx.brindlecove.example with ESMTPS id 69e8d7ac8618; Thu, 05 Mar 2026
  15:15:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=softfail
- smtp.mailfrom=scan-inbox.example; dkim=none header.d=scan-inbox.example;
- dmarc=none header.from=scan-inbox.example
-From: "Copier, first floor" <copier1@scan-inbox.example>
+ smtp.mailfrom=scaninbox.example; dkim=none header.d=scaninbox.example;
+ dmarc=none header.from=scaninbox.example
+From: "Copier, first floor" <copier1@scaninbox.example>
 To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
 Subject: Scan from copier 1
 Date: Thu, 05 Mar 2026 15:15:00 +0000
-Message-ID: <e5e26906f2f4cfef@scan-inbox.example>
+Message-ID: <e5e26906f2f4cfef@scaninbox.example>
 MIME-Version: 1.0
 Content-Type: multipart/mixed; boundary="=_part_113_0"
 

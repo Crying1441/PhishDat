@@ -1,10 +1,10 @@
-Return-Path: <bounce@bulkrelay.test>
-Received: from mail.bulkrelay.test (mail.bulkrelay.test [203.0.113.91]) by
- mx.brindlecove.example with ESMTPS id c86936b2f5f3; Fri, 06 Mar 2026 02:33:00
- +0000
+Return-Path: <bounce@bounce.mailgrove.test>
+Received: from mail.bounce.mailgrove.test (mail.bounce.mailgrove.test
+ [203.0.113.91]) by mx.brindlecove.example with ESMTPS id c86936b2f5f3; Fri,
+ 06 Mar 2026 02:33:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=bulkrelay.test; dkim=pass header.d=bulkrelay.test; dmarc=fail
- header.from=tallowmere.example
+ smtp.mailfrom=bounce.mailgrove.test; dkim=pass
+ header.d=bounce.mailgrove.test; dmarc=fail header.from=tallowmere.example
 From: "Tallowmere Bank" <alerts@tallowmere.example>
 To: "Priya Lunden" <priya.lunden@brindlecove.example>
 Subject: Did you send $1,250?

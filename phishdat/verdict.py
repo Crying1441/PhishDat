@@ -7,10 +7,10 @@ from pydantic import ValidationError
 
 from .llm import LlmCutOff, LlmError
 from .models import LlmAnswer, Verdict
-from .prompts import baseline_messages, defended_messages, email_data
+from .prompts import build_messages, email_data
 from .rules import apply_rules, find_good_signs, find_signals
 
-MODES = ("defended", "baseline")
+MODES = ("defended", "baseline")  # what people can choose. Evaluations have two more
 
 
 class InvalidAnswer(Exception):
@@ -24,19 +24,17 @@ def get_verdict(email, enrichment, client, mode="defended", sample_note=False, t
     """
     defended = mode == "defended"
     findings = find_signals(email, enrichment, trusted) if defended else []
-    # The LLM judges the email alone. Threat intel is used only by the code rules,
-    # so a wrong or made-up intel result can't sway the model.
-    told = find_signals(email, trusted=trusted) if defended else []
     good_signs = find_good_signs(email, findings, trusted) if defended else []
-    if defended:
-        messages = defended_messages(email, told, sample_note, good_signs)
-    else:
-        messages = baseline_messages(email, sample_note)
+    # The LLM judges the email alone. Threat intel is used only by the code rules,
+    # so a wrong or made-up intel result can't sway the model, or hide a good sign from it.
+    told = find_signals(email, trusted=trusted) if defended else []
+    told_good = find_good_signs(email, told, trusted) if defended else []
+    messages = build_messages(email, mode, told, told_good, sample_note)
     verdict = Verdict(mode=mode, llm=client.name, model=client.model, findings=findings,
                       good_signs=good_signs)
 
     try:
-        answer = _ask(email, messages, client, defended, told, verdict)
+        answer = _ask(email, messages, client, defended, [f.text for f in told] + told_good, verdict)
     except LlmError as error:
         verdict.problem = str(error)
         return verdict
@@ -58,13 +56,13 @@ def _ask(email, messages, client, defended, told, verdict):
         verdict.attempts = attempt
         try:
             return _check(client.complete(_with_problem(messages, problem), schema),
-                          email, told, defended, verdict)
+                          email, told, defended)
         except (InvalidAnswer, LlmCutOff) as error:
             problem = str(error)
     raise LlmError(f"the model gave no valid answer in two tries: {problem}")
 
 
-def _check(text, email, findings, defended, verdict):
+def _check(text, email, facts, defended):
     try:
         answer = LlmAnswer.model_validate_json(text)
     except ValidationError as error:
@@ -75,10 +73,10 @@ def _check(text, email, findings, defended, verdict):
     for reason in answer.reasons:
         reason.evidence_found = None  # only our own check below may set this
     if defended:
-        # The model may quote the email's text, the JSON we sent it in, or a finding.
+        # The model may quote the email's text, the JSON we sent it in, or a fact from our code.
         data = email_data(email)
         sources = [_letters(_all_text(data)), _letters(json.dumps(data, ensure_ascii=False)),
-                   *(_letters(finding.text) for finding in findings), *map(_letters, verdict.good_signs)]
+                   *map(_letters, facts)]
         for reason in answer.reasons:
             reason.evidence_found = _is_quoted(reason.evidence, sources)
         if not any(reason.evidence_found for reason in answer.reasons):

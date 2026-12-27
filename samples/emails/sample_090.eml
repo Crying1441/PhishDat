@@ -1,16 +1,16 @@
-Return-Path: <digest@wrenfolk-digest.example>
-Received: from mail.wrenfolk-digest.example (mail.wrenfolk-digest.example
+Return-Path: <digest@wrenfolkdigest.example>
+Received: from mail.wrenfolkdigest.example (mail.wrenfolkdigest.example
  [192.0.2.22]) by mx.brindlecove.example with ESMTPS id ab48d05a211d; Mon, 23
  Mar 2026 09:07:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=wrenfolk-digest.example; dkim=pass
- header.d=wrenfolk-digest.example; dmarc=pass
- header.from=wrenfolk-digest.example
-From: "Wrenfolk HR" <digest@wrenfolk-digest.example>
+ smtp.mailfrom=wrenfolkdigest.example; dkim=pass
+ header.d=wrenfolkdigest.example; dmarc=pass
+ header.from=wrenfolkdigest.example
+From: "Wrenfolk HR" <digest@wrenfolkdigest.example>
 To: "Priya Lunden" <priya.lunden@brindlecove.example>
 Subject: Staff handbook: minor wording changes
 Date: Mon, 23 Mar 2026 09:07:00 +0000
-Message-ID: <b2e83f2922233f45@wrenfolk-digest.example>
+Message-ID: <b2e83f2922233f45@wrenfolkdigest.example>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0

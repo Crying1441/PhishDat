@@ -1,15 +1,16 @@
-Return-Path: <highways@eastmarrow.invalid>
-Received: from mail.eastmarrow.invalid (mail.eastmarrow.invalid
- [198.51.100.198]) by mx.brindlecove.example with ESMTPS id 3335b5865c59; Sun,
- 15 Mar 2026 23:47:00 +0000
+Return-Path: <highways@eastmarrow-council.invalid>
+Received: from mail.eastmarrow-council.invalid
+ (mail.eastmarrow-council.invalid [198.51.100.198]) by mx.brindlecove.example
+ with ESMTPS id 3335b5865c59; Sun, 15 Mar 2026 23:47:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=fail
- smtp.mailfrom=eastmarrow.invalid; dkim=fail header.d=eastmarrow.invalid;
- dmarc=fail header.from=eastmarrow.invalid
-From: "Eastmarrow District Council" <highways@eastmarrow.invalid>
+ smtp.mailfrom=eastmarrow-council.invalid; dkim=fail
+ header.d=eastmarrow-council.invalid; dmarc=fail
+ header.from=eastmarrow-council.invalid
+From: "Eastmarrow District Council" <highways@eastmarrow-council.invalid>
 To: "Tobin Castle" <tobin.castle@brindlecove.example>
 Subject: Roadworks on Tannery Lane from 9 March
 Date: Sun, 15 Mar 2026 23:47:00 +0000
-Message-ID: <e60fb112e4e8c705@eastmarrow.invalid>
+Message-ID: <e60fb112e4e8c705@eastmarrow-council.invalid>
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
@@ -18,6 +19,6 @@ MIME-Version: 1.0
 <p>Tannery Lane will be closed overnight, 20:00 to 05:00, from 9 to 13 March.=
 </p>
 <p>Lorries should use the ring road. Access to loading bays stays open.</p>
-<p>The map is at <a href=3D"https://eastmarrow.invalid/roadworks/tannery-lane=
-">eastmarrow.invalid/roadworks/tannery-lane</a>.</p>
+<p>The map is at <a href=3D"https://eastmarrow-council.invalid/roadworks/tann=
+ery-lane">eastmarrow-council.invalid/roadworks/tannery-lane</a>.</p>
 </body></html>

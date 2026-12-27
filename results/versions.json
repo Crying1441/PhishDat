@@ -1,9 +1,9 @@
 [
  {
   "version": "1",
-  "name": "Starting point: original detection, new test emails",
-  "fingerprint": "9dad9909f509",
-  "emails": "6e3d1c827e77",
+  "name": "Starting point: the original detection",
+  "fingerprint": "0c4317ab8091",
+  "emails": "a6dcd47e4075",
   "rules": {
    "attacks": [
     15,
@@ -22,15 +22,15 @@
  {
   "version": "2",
   "name": "Impersonation checks",
-  "fingerprint": "d41b0196445a",
-  "emails": "6e3d1c827e77",
+  "fingerprint": "8678c8ea95a2",
+  "emails": "a6dcd47e4075",
   "rules": {
    "attacks": [
-    47,
+    42,
     65
    ],
    "injections": [
-    26,
+    23,
     28
    ],
    "legitimate": [
@@ -42,15 +42,35 @@
  {
   "version": "3",
   "name": "Fewer false alarms: good signs, DMARC guidance, gentler Reply-To rule",
-  "fingerprint": "ae3417cd6d38",
-  "emails": "6e3d1c827e77",
+  "fingerprint": "ba3d04c5b6d2",
+  "emails": "a6dcd47e4075",
   "rules": {
    "attacks": [
-    46,
+    41,
     65
    ],
    "injections": [
-    26,
+    23,
+    28
+   ],
+   "legitimate": [
+    0,
+    45
+   ]
+  }
+ },
+ {
+  "version": "4",
+  "name": "Better injection rules, hyphenated trusted names",
+  "fingerprint": "921d7240d084",
+  "emails": "a6dcd47e4075",
+  "rules": {
+   "attacks": [
+    43,
+    65
+   ],
+   "injections": [
+    24,
     28
    ],
    "legitimate": [

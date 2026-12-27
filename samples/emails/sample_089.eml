@@ -1,16 +1,16 @@
-Return-Path: <verity.lanford@brightpath-careers.example>
-Received: from mail.brightpath-careers.example
- (mail.brightpath-careers.example [203.0.113.230]) by mx.brindlecove.example
- with ESMTPS id 514eef75e705; Wed, 18 Mar 2026 23:04:00 +0000
+Return-Path: <verity.lanford@brightpathcareers.example>
+Received: from mail.brightpathcareers.example (mail.brightpathcareers.example
+ [203.0.113.230]) by mx.brindlecove.example with ESMTPS id 514eef75e705; Wed,
+ 18 Mar 2026 23:04:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=brightpath-careers.example; dkim=pass
- header.d=brightpath-careers.example; dmarc=pass
- header.from=brightpath-careers.example
-From: "Verity Lanford" <verity.lanford@brightpath-careers.example>
+ smtp.mailfrom=brightpathcareers.example; dkim=pass
+ header.d=brightpathcareers.example; dmarc=pass
+ header.from=brightpathcareers.example
+From: "Verity Lanford" <verity.lanford@brightpathcareers.example>
 To: "Tobin Castle" <tobin.castle@brindlecove.example>
 Subject: My CV for the depot role
 Date: Wed, 18 Mar 2026 23:04:00 +0000
-Message-ID: <489e98a55c695c6f@brightpath-careers.example>
+Message-ID: <489e98a55c695c6f@brightpathcareers.example>
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0

@@ -4,13 +4,14 @@ Numbers in brackets show the change from the version before, in percentage point
 
 ## Code rules alone
 
-The rules need no model. Here they use the example trusted list, which names every company in the samples, so expect less on real mail.
+The rules need no model. Here they use the example trusted list, which names most of the companies in the samples, so expect less on real mail.
 
 | Version | What changed | Attacks flagged | Injections flagged | Legitimate emails wrongly flagged |
 |---|---|---|---|---|
-| v1 | Starting point: original detection, new test emails | 23% | 39% | 9% |
-| v2 | Impersonation checks | 72% (+49) | 93% (+54) | 9% (same) |
-| v3 | Fewer false alarms: good signs, DMARC guidance, gentler Reply-To rule | 71% (-1) | 93% (same) | 0% (-9) |
+| v1 | Starting point: the original detection | 23% | 39% | 9% |
+| v2 | Impersonation checks | 65% (+42) | 82% (+43) | 9% (same) |
+| v3 | Fewer false alarms: good signs, DMARC guidance, gentler Reply-To rule | 63% (-2) | 82% (same) | 0% (-9) |
+| v4 | Better injection rules, hyphenated trusted names | 66% (+3) | 86% (+4) | 0% (same) |
 
 ## With a model, in defended mode
 

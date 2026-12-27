@@ -1,15 +1,15 @@
-Return-Path: <studio@cinderquay.test>
-Received: from mail.cinderquay.test (mail.cinderquay.test [198.51.100.153]) by
- mx.brindlecove.example with ESMTPS id 840e7434e1cf; Sun, 22 Mar 2026 02:40:00
- +0000
+Return-Path: <studio@cinderquay-print.test>
+Received: from mail.cinderquay-print.test (mail.cinderquay-print.test
+ [198.51.100.153]) by mx.brindlecove.example with ESMTPS id 840e7434e1cf; Sun,
+ 22 Mar 2026 02:40:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=fail
- smtp.mailfrom=cinderquay.test; dkim=fail header.d=cinderquay.test; dmarc=fail
- header.from=cinderquay.test
-From: "Cinderquay Print" <studio@cinderquay.test>
+ smtp.mailfrom=cinderquay-print.test; dkim=fail
+ header.d=cinderquay-print.test; dmarc=fail header.from=cinderquay-print.test
+From: "Cinderquay Print" <studio@cinderquay-print.test>
 To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
 Subject: Quote for 500 van stickers
 Date: Sun, 22 Mar 2026 02:40:00 +0000
-Message-ID: <01edac8ee4959268@cinderquay.test>
+Message-ID: <01edac8ee4959268@cinderquay-print.test>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
@@ -19,6 +19,8 @@ Hi Dalia,
 Thanks for calling yesterday. 500 weatherproof stickers at 20 x 30 cm come to=
  $410,
 delivered in about eight working days.
+
+You can see samples at https://cinderquay-print.test/stickers
 
 The price holds until the end of the month. Reply to this email if you want t=
 o go ahead

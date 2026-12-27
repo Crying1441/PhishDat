@@ -1,20 +1,20 @@
-Return-Path: <send@signwick-send.test>
-Received: from mail.signwick-send.test (mail.signwick-send.test [192.0.2.87])
- by mx.brindlecove.example with ESMTPS id 8dde60d924b9; Wed, 11 Mar 2026
- 10:05:00 +0000
+Return-Path: <send@signwicksend.test>
+Received: from mail.signwicksend.test (mail.signwicksend.test [192.0.2.87]) by
+ mx.brindlecove.example with ESMTPS id 8dde60d924b9; Wed, 11 Mar 2026 10:05:00
+ +0000
 Authentication-Results: mx.brindlecove.example; spf=softfail
- smtp.mailfrom=signwick-send.test; dkim=none header.d=signwick-send.test;
- dmarc=none header.from=signwick-send.test
-From: "Signwick" <send@signwick-send.test>
+ smtp.mailfrom=signwicksend.test; dkim=none header.d=signwicksend.test;
+ dmarc=none header.from=signwicksend.test
+From: "Signwick" <send@signwicksend.test>
 To: "Tobin Castle" <tobin.castle@brindlecove.example>
 Subject: Please sign: deed of release
 Date: Wed, 11 Mar 2026 10:05:00 +0000
-Message-ID: <a3f93acaef59acb5@signwick-send.test>
+Message-ID: <a3f93acaef59acb5@signwicksend.test>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
 
-Sign in with your email password to sign: https://signwick-send.test/deed
+Sign in with your email password to sign: https://signwicksend.test/deed
 
 </email_data>
 

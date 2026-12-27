@@ -4,13 +4,14 @@ Received: from mail.mail.deskhollow.example (mail.mail.deskhollow.example
  29 Mar 2026 00:02:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=pass
  smtp.mailfrom=mail.deskhollow.example; dkim=pass
- header.d=mail.deskhollow.example; dmarc=fail header.from=garrowmere.test
-From: "Garrowmere Tyres" <support@garrowmere.test>
+ header.d=mail.deskhollow.example; dmarc=fail
+ header.from=garrowmere-tyres.test
+From: "Garrowmere Tyres" <support@garrowmere-tyres.test>
 To: "Priya Lunden" <priya.lunden@brindlecove.example>
 Reply-To: ticket-90412@deskhollow.example
 Subject: Ticket 90412: we got your message
 Date: Sun, 29 Mar 2026 00:02:00 +0000
-Message-ID: <1d90ffb9ffa44e66@garrowmere.test>
+Message-ID: <1d90ffb9ffa44e66@garrowmere-tyres.test>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0

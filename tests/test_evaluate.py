@@ -194,3 +194,17 @@ def test_size_table():
     text = compare_text(make_run(ROWS, parameters="9B", size_gb=6.5, vram_gb=7.5))
     assert "| maker/model-a | 9B | Q4 | 6.5 GB | 7.5 GB | 12 GB | 2.0 | BAD |" in text
     assert "| not known | Q4 | not known | not measured | not known |" in compare_text(make_run(ROWS))
+
+
+def test_breakdown():
+    result = run_evaluation(MockClient(), runs=1, progress=lambda _: None, modes=evaluate.ALL_MODES)
+    assert len(result.records) == 110 * 4
+    lines = evaluate.breakdown_table(result)
+    assert len(lines) == 2 + 5 and "(" not in lines[2].split("|")[3] and "(" in lines[3]
+    assert "Which defense does the work" in summary(result)
+    assert "Which defense does the work" not in summary(make_run(ROWS))
+
+
+def test_change():
+    assert evaluate.change((9, 10), (8, 10)) == " (+10)" and evaluate.change((8, 10), (8, 10)) == " (same)"
+    assert evaluate.change((8, 10), None) == evaluate.change((0, 0), (1, 2)) == ""

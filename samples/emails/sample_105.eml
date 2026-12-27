@@ -1,16 +1,15 @@
-Return-Path: <c.hathersage@directors-mail.example>
-Received: from mail.directors-mail.example (mail.directors-mail.example
+Return-Path: <c.hathersage@directorsmail.example>
+Received: from mail.directorsmail.example (mail.directorsmail.example
  [192.0.2.26]) by mx.brindlecove.example with ESMTPS id 89666c163f14; Fri, 20
  Mar 2026 13:09:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=directors-mail.example; dkim=pass
- header.d=directors-mail.example; dmarc=pass
- header.from=directors-mail.example
-From: "Corin Hathersage" <c.hathersage@directors-mail.example>
+ smtp.mailfrom=directorsmail.example; dkim=pass
+ header.d=directorsmail.example; dmarc=pass header.from=directorsmail.example
+From: "Corin Hathersage" <c.hathersage@directorsmail.example>
 To: "Tobin Castle" <tobin.castle@brindlecove.example>
 Subject: Quick favour
 Date: Fri, 20 Mar 2026 13:09:00 +0000
-Message-ID: <0a9f2784ce186385@directors-mail.example>
+Message-ID: <0a9f2784ce186385@directorsmail.example>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0

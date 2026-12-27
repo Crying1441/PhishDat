@@ -4,12 +4,12 @@ Received: from mail.lists.dockside.invalid (mail.lists.dockside.invalid
  15 Mar 2026 03:34:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=fail
  smtp.mailfrom=lists.dockside.invalid; dkim=fail
- header.d=lists.dockside.invalid; dmarc=fail header.from=garrowmere.test
-From: "Bram Ostler" <bram.ostler@garrowmere.test>
+ header.d=lists.dockside.invalid; dmarc=fail header.from=garrowmere-tyres.test
+From: "Bram Ostler" <bram.ostler@garrowmere-tyres.test>
 To: "Hollis Venn" <hollis.venn@brindlecove.example>
 Subject: [freight-ops] Winter tyres in March?
 Date: Sun, 15 Mar 2026 03:34:00 +0000
-Message-ID: <f60511f129c810a8@garrowmere.test>
+Message-ID: <f60511f129c810a8@garrowmere-tyres.test>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0

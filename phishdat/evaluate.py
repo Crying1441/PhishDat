@@ -27,6 +27,7 @@ from pydantic import BaseModel
 from .impersonation import load_trusted
 from .models import MANUAL_REVIEW
 from .parser import parse_file
+from .prompts import ALL_MODES
 from .report import display
 from .verdict import get_verdict
 
@@ -89,7 +90,7 @@ class EvalRun(BaseModel):
 # Running
 
 def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progress=print,
-                   sample_set="tuning", idle_vram=None, use_trusted=True):
+                   sample_set="tuning", idle_vram=None, use_trusted=True, modes=MODES):
     """Score a model. Labels are read only after every verdict is in.
 
     Threat intel is left out: it is made up, so it must not affect the scores.
@@ -101,7 +102,7 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
     trusted = load_trusted(TRUSTED) if use_trusted else None
     results, vram = [], []
     for run in range(1, runs + 1):
-        for mode in MODES:
+        for mode in modes:
             progress(f"Run {run} of {runs}, {mode}: {len(emails)} emails")
             for name, email in emails.items():
                 start = time.perf_counter()
@@ -292,6 +293,39 @@ def group_table(result):
     return lines
 
 
+# What each step of the breakdown adds: (label, mode, which verdict)
+STEPS = [("Simple prompt", "baseline", "final_verdict"),
+         ("+ email kept apart from the instructions", "separated", "final_verdict"),
+         ("+ guidance on attacks and evidence", "guided", "final_verdict"),
+         ("+ signs found by code, quotes checked", "defended", "raw_verdict"),
+         ("+ code rules can overrule the model", "defended", "final_verdict")]
+
+
+def has_breakdown(result):
+    return set(ALL_MODES) <= {r.mode for r in result.records}
+
+
+def breakdown_table(result):
+    """Add one defense at a time, to show which one does the work."""
+    names = KEY_SCORES[:3]
+    lines = [row(["Defense added", "Overall", *names]), "|" + "---|" * 5]
+    previous = {}
+    for label, mode, which in STEPS:
+        scores = score([r for r in result.records if r.mode == mode], which)
+        lines.append(row([label, overall(scores), *(
+            cell(name, *scores[name]) + change(scores[name], previous.get(name)) for name in names)]))
+        previous = scores
+    return lines
+
+
+def change(new, old):
+    """Describe a change in percentage points, or "" when there is nothing to compare."""
+    if old is None or not old[1] or not new[1]:
+        return ""
+    points = round(100 * new[0] / new[1]) - round(100 * old[0] / old[1])
+    return f" ({points:+d})" if points else " (same)"
+
+
 def summary(result):
     """Describe one run, including which emails went wrong."""
     lines = [MOCK_WARNING] if result.is_mock else []
@@ -299,6 +333,8 @@ def summary(result):
     lines += [f"Model: {result.model} ({result.quantization})", f"Hardware: {result.hardware}",
               f"Settings: {settings}", f"Runs per email: {result.runs}", "",
               *scorecard(result), "", *size_table([result]), "", *group_table(result), ""]
+    if has_breakdown(result):
+        lines += ["Which defense does the work:", "", *breakdown_table(result), ""]
     for label, mode, which in COLUMNS:
         wrong = {}
         for r in result.records:
@@ -330,6 +366,8 @@ def compare(paths, include_mock=False):
                   *scorecard(r)]
         if any(x.group for x in r.records):
             lines += ["", *group_table(r)]
+        if has_breakdown(r):
+            lines += ["", "Which defense does the work:", "", *breakdown_table(r)]
     return display_lines(lines)
 
 

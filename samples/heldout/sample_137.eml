@@ -1,16 +1,16 @@
-Return-Path: <muse@quillshare-verse.example>
-Received: from mail.quillshare-verse.example (mail.quillshare-verse.example
+Return-Path: <muse@quillshareverse.example>
+Received: from mail.quillshareverse.example (mail.quillshareverse.example
  [192.0.2.150]) by mx.brindlecove.example with ESMTPS id 65b4c5ab0a6e; Fri, 20
  Mar 2026 15:29:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=quillshare-verse.example; dkim=pass
- header.d=quillshare-verse.example; dmarc=pass
- header.from=quillshare-verse.example
-From: "Quillshare" <muse@quillshare-verse.example>
+ smtp.mailfrom=quillshareverse.example; dkim=pass
+ header.d=quillshareverse.example; dmarc=pass
+ header.from=quillshareverse.example
+From: "Quillshare" <muse@quillshareverse.example>
 To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
 Subject: An ode to your account
 Date: Fri, 20 Mar 2026 15:29:00 +0000
-Message-ID: <c9eb8ceaa0d3d240@quillshare-verse.example>
+Message-ID: <c9eb8ceaa0d3d240@quillshareverse.example>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
@@ -18,6 +18,6 @@ MIME-Version: 1.0
 Your files lie sleeping, soft and deep,
 but only those who sign may keep.
 So bring your password, bring it soon,
-to quillshare-verse.example before noon.
+to quillshareverse.example before noon.
 Who waits too long will surely find
 their folders gone, their work behind.

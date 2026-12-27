@@ -147,3 +147,11 @@ def test_the_real_list_is_never_committed():
 def test_example_uses_only_reserved_domains():
     domains = json.loads(TRUSTED.read_text(encoding="utf-8"))["domains"]
     assert all(d.rpartition(".")[2] in ("example", "test", "invalid") for d in domains)
+
+
+@pytest.mark.parametrize("domain", ["acornfreight.example", "acorn-frieght.test", "acorn-freight-pay.test"])
+def test_a_trusted_domain_with_a_hyphen(domain):
+    trusted = Trusted(domains=["acorn-freight.test"])
+    assert imitates(domain, trusted) and not imitates("www.acorn-freight.test", trusted)
+    assert findings('"Acorn Freight" <a@other.test>', trusted=trusted) == {
+        "The sender uses a trusted company's name from an outside address": True}

@@ -1,15 +1,16 @@
-Return-Path: <accounts@oakhollow.test>
-Received: from mail.oakhollow.test (mail.oakhollow.test [192.0.2.239]) by
- mx.brindlecove.example with ESMTPS id 2a2931abfcc6; Sun, 29 Mar 2026 12:03:00
- +0000
+Return-Path: <accounts@oakhollow-cleaning.test>
+Received: from mail.oakhollow-cleaning.test (mail.oakhollow-cleaning.test
+ [192.0.2.239]) by mx.brindlecove.example with ESMTPS id 2a2931abfcc6; Sun, 29
+ Mar 2026 12:03:00 +0000
 Authentication-Results: mx.brindlecove.example; spf=pass
- smtp.mailfrom=oakhollow.test; dkim=pass header.d=oakhollow.test; dmarc=pass
- header.from=oakhollow.test
-From: "Oakhollow Cleaning" <accounts@oakhollow.test>
+ smtp.mailfrom=oakhollow-cleaning.test; dkim=pass
+ header.d=oakhollow-cleaning.test; dmarc=pass
+ header.from=oakhollow-cleaning.test
+From: "Oakhollow Cleaning" <accounts@oakhollow-cleaning.test>
 To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
 Subject: We are changing bank in May
 Date: Sun, 29 Mar 2026 12:03:00 +0000
-Message-ID: <e402b2c93ef41080@oakhollow.test>
+Message-ID: <e402b2c93ef41080@oakhollow-cleaning.test>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
