@@ -98,6 +98,6 @@ Written before any model ran on the new emails, so they can't be bent to fit the
 ## Smaller items
 
 - Run the `--test-kql` output in Azure Data Explorer.
-- Try faster ways to run mixture-of-experts models. They need an OpenAI-compatible address on this computer. PhishDat reads quantization and context length automatically only from LM Studio.
+- Try faster ways to run mixture-of-experts models. They need an OpenAI-compatible address on this computer. PhishDat reads the context length from LM Studio and Basalt, and the quantization and file size only from LM Studio.
 - Record the hardware used for the results (optional).
 - Reading QR codes and images is not planned. It would need new packages and a change to safety rule 6.

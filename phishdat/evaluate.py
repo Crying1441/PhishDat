@@ -13,11 +13,13 @@ RATINGS below turns each score into GOOD, OK or BAD. The limits were set before
 any model was run on these samples.
 """
 
+import ctypes
 import hashlib
 import json
 import re
 import statistics
 import subprocess
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -86,22 +88,25 @@ class EvalRun(BaseModel):
     parameters: str = ""
     size_gb: float = 0  # model file. 0 means not known, here and below
     vram_gb: float = 0  # GPU memory the model added
+    ram_gb: float = 0  # system memory the model added
 
 
 # Running
 
 def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progress=print,
-                   sample_set="tuning", idle_vram=None, use_trusted=True, modes=MODES):
+                   sample_set="tuning", idle_vram=None, idle_ram=None, use_trusted=True, modes=MODES,
+                   parameters="", size_gb=0):
     """Score a model. Labels are read only after every verdict is in.
 
     Threat intel is left out: it is made up, so it must not affect the scores.
     Both prompts say that the samples' reserved domains are stand-ins.
-    idle_vram is the GPU memory in use, in GB, before the model was loaded.
+    idle_vram and idle_ram are the memory in use, in GB, before the model was loaded.
+    parameters and size_gb are used if the server doesn't report them.
     """
     paths = sorted((SAMPLES / SETS[sample_set]).glob("*.eml"))
     emails = {path.name: parse_file(path) for path in paths}
     trusted = load_trusted(TRUSTED) if use_trusted else None
-    results, vram = [], []
+    results, vram, ram = [], [], []
     for run in range(1, runs + 1):
         for mode in modes:
             progress(f"Run {run} of {runs}, {mode}: {len(emails)} emails")
@@ -110,6 +115,7 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
                 verdict = get_verdict(email, [], client, mode, sample_note=True, trusted=trusted)
                 results.append((name, mode, run, verdict, time.perf_counter() - start))
             vram.append(gpu_memory_used())
+            ram.append(system_memory_used())
 
     labels = json.loads((SAMPLES / "labels.json").read_text(encoding="utf-8"))
     records = [Record(email=name, category=labels[name]["category"], mode=mode, run=run,
@@ -128,8 +134,14 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
                    model=client.model, quantization=quantization or "not entered",
                    hardware=hardware or "not entered", notes=notes, settings=settings,
                    runs=runs, fingerprint=fingerprint(sample_set), records=records,
-                   parameters=getattr(client, "parameters", ""), size_gb=getattr(client, "size_gb", 0),
-                   vram_gb=max(0, round(max(vram) - idle_vram, 1)) if idle_vram is not None and max(vram) else 0)
+                   parameters=getattr(client, "parameters", "") or parameters,
+                   size_gb=getattr(client, "size_gb", 0) or size_gb,
+                   vram_gb=memory_added(vram, idle_vram), ram_gb=memory_added(ram, idle_ram))
+
+
+def memory_added(samples, idle):
+    """The most memory in use during the run, minus what was in use before. 0 if not measured."""
+    return max(0, round(max(samples) - idle, 1)) if idle is not None and max(samples) else 0
 
 
 def gpu_memory_used():
@@ -142,8 +154,26 @@ def gpu_memory_used():
         return 0
 
 
+def system_memory_used():
+    """System memory in use by everything, in GB, as Task Manager shows it. 0 if it can't be read."""
+    try:
+        if sys.platform == "win32":
+            class Status(ctypes.Structure):  # MEMORYSTATUSEX in Microsoft's documentation
+                _fields_ = [("size", ctypes.c_uint32), ("load", ctypes.c_uint32), ("total", ctypes.c_uint64),
+                            ("available", ctypes.c_uint64), ("rest", ctypes.c_uint64 * 5)]
+            status = Status(size=ctypes.sizeof(Status))
+            if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+                return 0
+            return (status.total - status.available) / 1024**3
+        lines = Path("/proc/meminfo").read_text().splitlines()  # Linux
+        kilobytes = {name: int(rest.split()[0]) for name, rest in (line.split(":") for line in lines)}
+        return (kilobytes["MemTotal"] - kilobytes["MemAvailable"]) / 1024**2
+    except (OSError, ValueError, KeyError, IndexError):
+        return 0
+
+
 def smallest_card(vram_gb):
-    """The smallest common card that holds the model and leaves 1 GB for the desktop."""
+    """The smallest common card that holds what the model used and leaves 1 GB for the desktop."""
     return next((f"{size} GB" for size in CARD_SIZES if vram_gb + 1 <= size), "over 48 GB")
 
 
@@ -254,14 +284,15 @@ def overview(results):
 
 def size_table(results):
     """What each model needs to run, next to how well it did."""
-    lines = [row(["Model", "Parameters", "Quantization", "File size", "VRAM used", "Smallest card",
-                  "Seconds per email", "Overall, defended"]), "|" + "---|" * 8]
+    lines = [row(["Model", "Parameters", "Quantization", "File size", "VRAM used", "System RAM used",
+                  "Card for this setup", "Seconds per email", "Overall, defended"]), "|" + "---|" * 9]
     for r in results:
         records = [x for x in r.records if x.mode == "defended"]
         lines.append(row([
             model_name(r), r.parameters or "not known", r.quantization,
             f"{r.size_gb:.1f} GB" if r.size_gb else "not known",
             f"{r.vram_gb:.1f} GB" if r.vram_gb else "not measured",
+            f"{r.ram_gb:.1f} GB" if r.ram_gb else "not measured",
             smallest_card(r.vram_gb) if r.vram_gb else "not known",
             f"{statistics.median(x.seconds for x in records):.1f}" if records else "n/a",
             overall(score(records, "final_verdict"))]))

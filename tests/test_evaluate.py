@@ -185,15 +185,35 @@ def test_vram_is_what_the_model_added(monkeypatch):
     assert run_evaluation(MockClient(), idle_vram=2.0, **quiet).vram_gb == 0
 
 
+def test_system_ram_is_measured_the_same_way(monkeypatch):
+    monkeypatch.setattr(evaluate, "system_memory_used", iter([40.0, 45.5]).__next__)  # after each mode
+    quiet = dict(runs=1, progress=lambda _: None)
+    result = run_evaluation(MockClient(), idle_ram=21.4, parameters="35B", size_gb=46.2, **quiet)
+    assert (result.ram_gb, result.parameters, result.size_gb) == (24.1, "35B", 46.2)
+    monkeypatch.setattr(evaluate, "system_memory_used", lambda: 40.0)
+    assert run_evaluation(MockClient(), **quiet).ram_gb == 0  # not measured, so don't guess
+
+
+def test_system_memory_can_be_read():
+    assert 0.1 < evaluate.system_memory_used() < 4096
+
+
+def test_what_the_server_reports_wins():
+    client = MockClient()
+    client.parameters, client.size_gb = "9B", 6.5
+    result = run_evaluation(client, runs=1, progress=lambda _: None, parameters="35B", size_gb=46.2)
+    assert (result.parameters, result.size_gb) == ("9B", 6.5)
+
+
 @pytest.mark.parametrize("vram, card", [(4.9, "6 GB"), (7, "8 GB"), (7.1, "12 GB"), (11.8, "16 GB"), (60, "over 48 GB")])
 def test_smallest_card(vram, card):
     assert evaluate.smallest_card(vram) == card
 
 
 def test_size_table():
-    text = compare_text(make_run(ROWS, parameters="9B", size_gb=6.5, vram_gb=7.5))
-    assert "| maker/model-a | 9B | Q4 | 6.5 GB | 7.5 GB | 12 GB | 2.0 | BAD |" in text
-    assert "| not known | Q4 | not known | not measured | not known |" in compare_text(make_run(ROWS))
+    text = compare_text(make_run(ROWS, parameters="9B", size_gb=6.5, vram_gb=7.5, ram_gb=3.2))
+    assert "| maker/model-a | 9B | Q4 | 6.5 GB | 7.5 GB | 3.2 GB | 12 GB | 2.0 | BAD |" in text
+    assert "| not known | Q4 | not known | not measured | not measured | not known |" in compare_text(make_run(ROWS))
 
 
 def test_breakdown():

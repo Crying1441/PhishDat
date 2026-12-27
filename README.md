@@ -37,6 +37,8 @@ To spot lookalikes of companies and people you know, copy `trusted.example.json`
 
 Git ignores `trusted.json`, so your contacts stay private. The names in it are never sent to the LLM.
 
+Another server can take LM Studio's place if it runs on this computer, has an OpenAI-compatible API and can hold answers to a JSON schema. Set `LLM_BASE_URL` to its address. [Basalt](https://github.com/jesdga95/basalt) connects this way, but no model has been scored on it yet.
+
 If your model "thinks" before answering, it may be slow or run out of tokens. `LLM_REASONING` in `.env` controls this.
 
 ## Use it
@@ -164,12 +166,12 @@ The limits were chosen for this project, not taken from a standard. They were se
 
 ### Size and speed
 
-| Model | Parameters | File size | VRAM used | Smallest card | Seconds per email |
-|---|---|---|---|---|---|
-| gpt-oss-20b | 20B | 12.1 GB | about 11.8 GB | 16 GB | 1.6 |
-| qwen3.5-9b | 9B | 6.5 GB | not measured yet | not known | 3.6 |
+| Model | Parameters | File size | VRAM used | System RAM used | Card for this setup | Seconds per email |
+|---|---|---|---|---|---|---|
+| gpt-oss-20b | 20B | 12.1 GB | about 11.8 GB | not measured yet | 16 GB | 1.6 |
+| qwen3.5-9b | 9B | 6.5 GB | not measured yet | not measured yet | not known | 3.6 |
 
-VRAM is the graphics memory the model added when loaded with a 32,768-token context. "Smallest card" leaves 1 GB for the desktop.
+VRAM is the graphics memory the model added when loaded with a 32,768-token context. "Card for this setup" leaves 1 GB for the desktop. System RAM matters because some servers keep the part of a model that doesn't fit on the graphics card there, so a large model can look small if you only compare VRAM.
 
 ### What we learned
 
@@ -219,7 +221,9 @@ These are the models tested so far, not requirements. The saved runs are in [res
 
 `eval` judges 110 emails three times in both modes, which is 660 verdicts, and saves a file in `results/`. It asks for your hardware, which you can skip; anything you enter is saved in that file. `compare` puts the saved runs side by side with GOOD, OK and BAD ratings, and warns if they used different emails or code. The scoring is explained at the top of [evaluate.py](phishdat/evaluate.py).
 
-To measure VRAM on an NVIDIA card, note the graphics memory in use before you load the model and pass it in GB, for example `eval --idle-vram 1.7`.
+To measure what a model needs, note the memory in use before you load it and pass both numbers in GB, for example `eval --idle-vram 1.7 --idle-ram 18.5`. Task Manager shows them under Performance. VRAM needs an NVIDIA card. Other programs count too, so don't open or close any during the run.
+
+If your server doesn't report a model's details, add them with `--quantization`, `--parameters` and `--file-size`.
 
 The example trusted list names most companies in the samples. To see how a model does without that help, add `--no-trusted-list`.
 

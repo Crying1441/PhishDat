@@ -16,8 +16,9 @@ MODELS = [
 
 
 class FakeServer:
-    def __init__(self, status=200, content="{}", finish="stop", details=True):
+    def __init__(self, status=200, content="{}", finish="stop", details=True, listed=None):
         self.requests = []
+        self.listed = listed or {}  # extra fields in the model list, as Basalt adds
         self.status, self.content, self.finish, self.details = status, content, finish, details
 
     def __call__(self, request):
@@ -25,7 +26,8 @@ class FakeServer:
         path = request.url.path
         if path == "/v1/models":
             return httpx2.Response(200, json={"object": "list", "data": [
-                {"id": m["id"], "object": "model", "created": 0, "owned_by": "x"} for m in MODELS]})
+                {"id": m["id"], "object": "model", "created": 0, "owned_by": "x", **self.listed}
+                for m in MODELS]})
         if path == "/api/v0/models":
             return httpx2.Response(200, json={"data": MODELS}) if self.details else httpx2.Response(404)
         if path == "/api/v1/models" and self.details:
@@ -89,6 +91,19 @@ def test_unknown_or_unloaded_model():
     with pytest.raises(SetupError, match="Load the model"):
         client(FakeServer(), LLM_MODEL="model-b")
     assert client(FakeServer(details=False), LLM_CONTEXT="4000").context_length == 4000
+
+
+def test_context_length_from_the_model_list():
+    basalt = FakeServer(details=False, listed={"context_length": 131072, "status": {"value": "unloaded"}})
+    assert client(basalt).context_length == 131072
+    assert client(basalt, LLM_CONTEXT="4000").context_length == 4000  # your own setting wins
+    assert client(FakeServer(listed={"context_length": 131072})).context_length == 8192  # so does the loaded length
+
+
+@pytest.mark.parametrize("value", [None, "131072", {}, 0])
+def test_odd_context_length_is_not_used(value):
+    with pytest.raises(SetupError, match="LLM_CONTEXT"):
+        client(FakeServer(details=False, listed={"context_length": value}))
 
 
 @pytest.mark.parametrize("status", [302, 400, 401, 500])

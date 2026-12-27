@@ -89,23 +89,27 @@ class LocalClient:
                                     http_client=self.http, max_retries=0, timeout=300)
 
         details = self._server_details()
-        available = [name for name in self._list_models()
-                     if details.get(name, {}).get("type") != "embeddings"]
-        if not available:
+        listed = {model.id: model for model in self._list_models()
+                  if details.get(model.id, {}).get("type") != "embeddings"}
+        if not listed:
             raise SetupError("The LLM server has no models. Download one in LM Studio first.")
-        self.model = pick_model(settings.model, available, choose_model, "LLM_MODEL")
+        self.model = pick_model(settings.model, list(listed), choose_model, "LLM_MODEL")
 
         info = details.get(self.model, {})
         self.quantization = info.get("quantization", "")
         self.size_gb, self.parameters = self._model_size()
-        self.context_length = info.get("loaded_context_length") or settings.context
+        # LM Studio reports the loaded length. Basalt and some others add theirs to the model
+        # list, where it could also be the model's limit, so LLM_CONTEXT wins over that.
+        reported = getattr(listed[self.model], "context_length", 0)
+        self.context_length = (info.get("loaded_context_length") or settings.context
+                               or (reported if isinstance(reported, int) else 0))
         if not self.context_length:
             raise SetupError(f"The context length of {self.model} is unknown. Load the model in "
                              "LM Studio first, or set LLM_CONTEXT.")
 
     def _list_models(self):
         try:
-            return [model.id for model in self.client.models.list()]
+            return list(self.client.models.list())
         except openai.APIStatusError as error:
             raise SetupError(f"The LLM server refused the request (HTTP {error.status_code}).") from None
         except openai.APIError:

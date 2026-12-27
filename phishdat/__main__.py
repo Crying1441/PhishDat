@@ -49,6 +49,11 @@ def main():
     evaluation.add_argument("--idle-vram", type=float,
                             help="GPU memory in use before the model was loaded, in GB, to work out "
                                  "how much the model uses")
+    evaluation.add_argument("--idle-ram", type=float,
+                            help="the same for system memory. Task Manager shows both numbers")
+    evaluation.add_argument("--parameters", default="", help='if the server doesn\'t report it, for example "35B"')
+    evaluation.add_argument("--file-size", type=float, default=0,
+                            help="size of the model file in GB, if the server doesn't report it")
     evaluation.add_argument("--breakdown", action="store_true",
                             help="also run the steps in between, to show what each defense adds. "
                                  "Takes twice as long")
@@ -91,7 +96,9 @@ def run_eval(args):
     hardware = args.hardware or ask("Hardware (this is saved in the results file)")
     result = evaluate.run_evaluation(client, args.runs, quantization, hardware, args.notes,
                                      sample_set="heldout" if args.heldout else "tuning",
-                                     idle_vram=args.idle_vram, use_trusted=not args.no_trusted_list,
+                                     idle_vram=args.idle_vram, idle_ram=args.idle_ram,
+                                     parameters=args.parameters, size_gb=args.file_size,
+                                     use_trusted=not args.no_trusted_list,
                                      modes=evaluate.ALL_MODES if args.breakdown else evaluate.MODES)
     path = evaluate.save(result)
     print(f"\n{evaluate.summary(result)}\n\nSaved to {path}")
