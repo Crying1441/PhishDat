@@ -20,7 +20,7 @@ from .config import SetupError, load_cloud_settings, load_settings, load_virusto
 from .enrich import MockProvider
 from .llm import CloudClient, LocalClient, MockClient
 from .parser import EmailParseError
-from .report import display, overall_lines, verdict_lines
+from .report import display, held_back_text, overall_lines, split_drafts, verdict_lines
 from .impersonation import TRUSTED_FILE, load_trusted
 from .triage import triage_file
 from .verdict import MODES
@@ -39,6 +39,9 @@ def main():
     triage.add_argument("files", nargs="+", help="one or more .eml files, or a folder of them")
     triage.add_argument("--test-kql", action="store_true",
                         help="print only the KQL, with fake rows for Azure Data Explorer")
+    triage.add_argument("--show-held-back", action="store_true",
+                        help="also print the block drafts that were held back. Use this once you have "
+                             "confirmed that the email is phishing")
     triage.add_argument("--mode", choices=MODES, default="defended",
                         help="baseline has no prompt injection defenses, for comparison")
 
@@ -195,6 +198,10 @@ def run_campaigns(args, paths):
         print(f"\n{'=' * 10} {number}. {kind} {'=' * 10}\n{campaign.ticket_note}")
         for note in campaign.notes:
             print(f"Note: {display(note)}")
+        held_back = split_drafts(campaign.suggestions)[1]
+        if held_back:
+            print("\nHELD-BACK BLOCK DRAFTS")
+            print_held_back(held_back, args.show_held_back)
         if campaign.queries:
             print("\nDEFENDER KQL (not run)")
         for query in campaign.queries:
@@ -216,7 +223,7 @@ def run_triage(args):
     if args.test_kql:
         print("\n\n".join(q.test_kql for _, part in result.parts() for q in part.queries))
     else:
-        print_result(result)
+        print_result(result, args.show_held_back)
 
 
 def get_trusted():
@@ -261,17 +268,31 @@ def choose_model(models):
             return models[int(answer) - 1]
 
 
-def print_result(result):
+def print_result(result, show_held_back):
     for line in overall_lines(result):
         print(line)
     for title, part in result.parts():
         if title:
             print(f"\n{'=' * 10} {title.upper()} {'=' * 10}")
-        print_part(part)
+        print_part(part, show_held_back)
     print(f"\nTICKET NOTE\n{result.ticket_note}")
 
 
-def print_part(result):
+def print_drafts(drafts):
+    for item in drafts:
+        print(f"  {item.entry_type}: {display(item.value)}  [{item.status}]")
+        print(f"    Why:     {display(item.reason)}\n    Caution: {item.caution}"
+              f"\n    Expires: {item.expires}")
+
+
+def print_held_back(held_back, show):
+    if show:
+        print_drafts(held_back)
+    elif held_back:
+        print("  To see what was held back, add --show-held-back.")
+
+
+def print_part(result, show_held_back):
     email = result.email
 
     def show(label, value):
@@ -304,10 +325,11 @@ def print_part(result):
               f"  [{item.source}] {display(item.detail)}")
 
     print("\nBLOCK LIST SUGGESTIONS (drafts, nothing has been blocked)")
-    for item in result.suggestions:
-        print(f"  {item.entry_type}: {display(item.value)}  [{item.status}]")
-        print(f"    Why:     {display(item.reason)}\n    Caution: {item.caution}"
-              f"\n    Expires: {item.expires}")
+    ready, held_back = split_drafts(result.suggestions)
+    print_drafts(ready)
+    if held_back:
+        print(f"  {held_back_text(held_back)}")
+    print_held_back(held_back, show_held_back)
 
     if result.notes:
         print("\nNOTES")

@@ -6,6 +6,32 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## Safer block drafts
+
+This is step 1 of [roadmap 2](ROADMAP.md). A wrong block can cut off an honest company. So PhishDat now holds back its block drafts unless an email is called "phishing". The web page and the ticket say how many were held back, and you can open them once you've confirmed that it is phishing.
+
+To measure it, we sent the saved verdicts through the old code and the new code. No model had to run again.
+
+| Saved verdicts from | Legitimate emails with a ready block draft, before | Now | Attacks whose drafts are now held back |
+|---|---|---|---|
+| Qwen4 35B | 9 of 45 | **0** | 1 of 65 |
+| Qwen4 35B, without the trusted list | 11 of 45 | **0** | 4 of 65 |
+| gpt-oss-20b, first 40 emails | 5 of 15 | **3** | 1 of 25 |
+| qwen3.5-9b, first 40 emails | 10 of 15 | **3** | 0 of 25 |
+
+Every email was judged three times. It counts here if this happened at least once. The two smaller models used version 1, without a trusted list.
+
+**What this doesn't fix:** a model that wrongly says "phishing". Each of the two smaller models did that to 3 legitimate emails, so those still come with a draft. With the defenses on, Qwen4 35B never did.
+
+| What we tested | Result |
+|---|---|
+| A phishing campaign that also holds an honest email called "suspicious" | The honest sender stays held back |
+| An attack attached to a harmless cover message | The cover message's sender counts as part of the attack, unless they're on the trusted list |
+| A model that is completely fooled and says "benign" | The code rules raise the verdict to "suspicious". The drafts are held back but still counted, so nobody overlooks them |
+| A hostile email on the web page | Still only text, also in the part you open yourself |
+
+We then broke the rule on purpose in five ways, and the new tests noticed every time. They are in [test_held_back.py](tests/test_held_back.py).
+
 ## First real model on the newer emails
 
 We ran Qwen4 35B on the 110 tuning emails, 1,980 verdicts in all.
@@ -59,7 +85,7 @@ A verdict is only the start of a ticket. So we checked what else PhishDat gives 
 | Do the next steps in the ticket fit the attack? | Often not. They are always about clicks and passwords, but at least 11 of 65 attacks are about money or a phone call |
 | Does our code react to newer tricks? | No. We tried one made-up example each of a QR code, a code to enter on a real sign-in page, a command to paste, an app that wants access and a calendar invitation. None set off a warning. No model has judged them yet |
 
-PhishDat only drafts blocks and never makes them, so an analyst can still catch a wrong one. Fixing all four is now part of [roadmap 2](ROADMAP.md).
+PhishDat only drafts blocks and never makes them, so an analyst can still catch a wrong one. The first gap is now [fixed](#safer-block-drafts). The other three are part of [roadmap 2](ROADMAP.md).
 
 ## Version 7: grouping reports into campaigns
 

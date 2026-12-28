@@ -44,6 +44,15 @@ If anything goes wrong, the result is "needs manual review", never "benign".
 - Add services your company uses, such as a file-sharing site, to `trusted.json`. Otherwise two unrelated emails that link to it look connected.
 - If an attacker changes everything in each email, they can't be grouped. They are still judged one by one.
 
+## Block drafts
+
+A wrong block can cut off an honest company. So an email only gets its block drafts right away if it is called "phishing". Otherwise they are held back, and the web page and the ticket say how many.
+
+**Once you've confirmed that it is phishing,** open "Show what was held back" on the web page, or add `--show-held-back` on the command line. The ticket note never lists these drafts, so add them yourself.
+
+- **Campaigns:** a draft is ready if at least one of the emails it comes from was called phishing.
+- **Attached emails:** each one counts on its own. The sender of the cover message counts as part of the attack, unless they're on your trusted list.
+
 ## Attacks it defends against
 
 The attacker writes the email, so everything in it is treated as hostile.
@@ -80,7 +89,7 @@ The attacker writes the email, so everything in it is treated as hostile.
 | Attack | Defense |
 |---|---|
 | Changing a Defender query | Special characters are escaped. Tests check the query's structure |
-| Getting a real company blocked | Trusted domains, and sites shown only as link text, are never drafted for blocking |
+| Getting a real company blocked | Trusted domains, and sites shown only as link text, are never drafted for blocking. Other drafts are held back unless an email is called phishing |
 | Attacking the web page | Emails are shown as plain text. The page has no scripts and loads nothing from outside |
 | Leaking email content | Only AI servers on this computer are accepted |
 
@@ -102,6 +111,7 @@ Both are off by default and need a key in `.env`. They have only been tested wit
 | `--llm mock` | Fake answers, to try the tool without a model |
 | `--model NAME` | Uses this model instead of the one in `.env` |
 | `--mode baseline` | `triage` only: turns the prompt injection defenses off, for comparison |
+| `--show-held-back` | `triage` only: also prints the block drafts that were held back |
 | `--test-kql` | `triage` only, one file: prints the queries with fake rows, for a free Azure Data Explorer cluster |
 
 If your model "thinks" before it answers, it can be slow or run out of tokens. `LLM_REASONING` in `.env` controls this.

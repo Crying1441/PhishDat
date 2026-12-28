@@ -12,7 +12,7 @@ Give it a reported email. It returns a verdict with evidence, plus drafts of the
 
 - **Verdict:** phishing, suspicious, benign or "needs manual review"
 - **Microsoft Defender queries** to find who else got the email and who clicked
-- **Block list entries** to review
+- **Block list entries** to review, held back unless the verdict is phishing
 - **A ticket note** to paste
 
 Here is a fake bank email with a hidden note to the AI (simplified):

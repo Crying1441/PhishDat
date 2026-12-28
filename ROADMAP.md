@@ -9,7 +9,7 @@ With Qwen4 35B, PhishDat judged 103 of 110 emails right. The same model with a s
 - **The gap is too small to prove anything.** Luck alone would give a gap like this 29% of the time.
 - **All 7 mistakes were legitimate emails called "suspicious".** No attack was missed.
 - **Two of them came from our own warnings.** The model had both right until our code added them.
-- **There are gaps after the verdict too,** in the block drafts, the queries and the ticket.
+- **There are gaps after the verdict too,** in the queries and the ticket. The block drafts are already fixed (step 1).
 
 A strong model already reads well. So PhishDat has to give it what the email alone doesn't show: who normally writes to you, why a sender check failed, and a second look when the answer is unsure. It also has to help the analyst more after the verdict.
 
@@ -34,11 +34,11 @@ One step at a time. **A step stays only if it helps.** Otherwise we take it out,
 
 ### Can start now
 
-These steps don't change how an email is judged, so they need no model run.
+These steps don't change how an email is judged, so they need no model run. ✅ means it's built.
 
 | Step | What it adds | Why |
 |---|---|---|
-| 1. Safer block drafts | Holds back block drafts while the verdict is only "suspicious" | 9 legitimate emails came with a draft to block the sender or its website. Only 1 of 65 attacks would lose its drafts |
+| ✅ 1. Safer block drafts | Holds back block drafts unless an email is called "phishing" | 9 legitimate emails came with a draft to block the sender or its website. [Now none do](TESTING.md#safer-block-drafts) |
 | 2. Better Defender queries | Shows who wrote back, who signed in after a click, and where the email is now | 14 of 65 attacks have no link or file, and no query looks for replies |
 | 3. A reply to the coworker | Drafts a short answer for the person who reported the email | PhishDat writes a ticket for the analyst, but nothing for them |
 | 4. A picture and automatic tests | Puts a screenshot on the main page, and runs the tests on GitHub after every change | The main page has no picture, and the tests only run on one PC |

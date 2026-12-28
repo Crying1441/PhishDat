@@ -13,7 +13,7 @@ from markupsafe import Markup
 from .campaign import MAX_REPORTS, overview, triage_many
 from .config import SetupError
 from .parser import MAX_BYTES, EmailParseError
-from .report import display
+from .report import display, held_back_text, split_drafts
 from .triage import triage_bytes
 from .verdict import MODES
 
@@ -61,8 +61,9 @@ def create_app(client, provider, port=5000, trusted=None):
         return response
 
     @app.context_processor
-    def llm_details():
-        return {"llm": client.name, "model": client.model}
+    def for_every_page():
+        return {"llm": client.name, "model": client.model,
+                "split_drafts": split_drafts, "held_back_text": held_back_text}
 
     def message(title, text, status):
         return render_template("message.html", title=title, text=text), status

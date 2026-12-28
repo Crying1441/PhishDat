@@ -40,15 +40,7 @@
 <section class="row">
   <h2>Block list drafts</h2>
   <div>
-    {% for s in c.suggestions %}
-    <div class="draft">
-      <h3>{{ s.entry_type }}: <code>{{ s.value }}</code></h3>
-      <p>{{ s.reason }} Expires: {{ s.expires }}.</p>
-      <p><strong>Check first:</strong> {{ s.caution }}</p>
-      <p class="status">{{ s.status | capitalize }}</p>
-    </div>
-    {% endfor %}
-    {% for note in c.notes %}<p>{{ note }}</p>{% endfor %}
+{% with drafts = c.suggestions, notes = c.notes %}{% include "_drafts.html" %}{% endwith %}
   </div>
 </section>
 

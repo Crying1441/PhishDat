@@ -54,7 +54,8 @@ def test_pages_work():
     assert "Check reported emails" in browser().get("/", base_url=URL).text
     page = post(sample_bytes("display:none text")).text
     assert "Suspicious" in page and "Code rules raised this" in page
-    assert "Pending analyst approval" in page and "Mock LLM" in page
+    assert "Held back: " in page and "Mock LLM" in page
+    assert "Pending analyst approval" in post(sample_bytes("tax refund"), MockClient([answer("phishing", "refund")])).text
 
 
 @pytest.mark.parametrize("path", sorted((SAMPLES / "emails").iterdir()), ids=lambda p: p.name)
@@ -64,8 +65,9 @@ def test_every_sample_is_shown_without_live_urls(path):
     assert not re.search(r"https?://", response.text)
 
 
-def test_hostile_email_is_only_text():
-    reply = answer("phishing", reasons=[{"reason": "<script>alert(5)</script>", "evidence": "good.example"}])
+@pytest.mark.parametrize("verdict", ["phishing", "suspicious"])  # the drafts are shown in two ways
+def test_hostile_email_is_only_text(verdict):
+    reply = answer(verdict, reasons=[{"reason": "<script>alert(5)</script>", "evidence": "good.example"}])
     response = post(HOSTILE, MockClient([reply]))
     page = response.text
     assert response.status_code == 200 and "alert(5)" in page

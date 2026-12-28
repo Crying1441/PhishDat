@@ -13,6 +13,7 @@ from .parser import same_site
 
 DEFAULT_EXPIRY = "30 days"
 MAX_URL_ENTRY = 250  # Microsoft's limit
+HELD_BACK = "held back until you confirm that it is phishing"  # a draft's status
 
 
 def display(text):
@@ -58,14 +59,22 @@ def ticket_note(result):
                   f"To: {display(', '.join(email.to))}",
                   f"Message-ID: {display(email.message_id)}",
                   *verdict_lines(part.verdict),
-                  "Suggested blocks (pending analyst approval):"]
-        lines += [f"  - {s.entry_type}: {display(s.value)}" for s in part.suggestions] or ["  - none"]
+                  *block_lines(part.suggestions)]
     if result.overall_verdict != "benign":
         lines += ["Suggested next steps:",
                   "  - Run the KQL to find other recipients and anyone who clicked.",
                   "  - If someone entered a password, follow the account compromise process."]
     lines.append("No action has been taken by PhishDat.")
     return "\n".join(lines)
+
+
+def block_lines(drafts):
+    """List the block drafts for a ticket note. Held-back ones are only counted, so nobody pastes them by mistake."""
+    ready, held_back = split_drafts(drafts)
+    lines = [f"  - {s.entry_type}: {display(s.value)}" for s in ready]
+    if held_back:
+        lines.append(f"  - {held_back_text(held_back)}")
+    return ["Suggested blocks (pending analyst approval):", *(lines or ["  - none"])]
 
 
 def overall_lines(result):
@@ -75,6 +84,30 @@ def overall_lines(result):
     lines = [f"OVERALL VERDICT: {result.overall_verdict.upper()} (the worst verdict in this file)"]
     lines += [f"  - {title or 'This email'}: {part.verdict.final_verdict}" for title, part in result.parts()]
     return lines + [f"  - Not judged: {problem}" for problem in result.problems]
+
+
+def hold_back(result):
+    """Hold back the block drafts of every email that isn't called phishing.
+
+    A wrong block can cut off an honest company, so an unsure verdict isn't enough.
+    An attached email is judged on its own. The email that brought it counts as the
+    worst one in the file, because whoever sends an attack is part of it.
+    """
+    verdicts = [(result, result.overall_verdict), *((r, r.verdict.final_verdict) for r in result.attached)]
+    for part, verdict in verdicts:
+        if verdict != "phishing":
+            for draft in part.suggestions:
+                draft.status = HELD_BACK
+
+
+def split_drafts(drafts):
+    """Return (ready, held back)."""
+    return [d for d in drafts if d.status != HELD_BACK], [d for d in drafts if d.status == HELD_BACK]
+
+
+def held_back_text(held_back):
+    return (f"Held back: {len(held_back)}, from email that wasn't called phishing. "
+            "A wrong block can cut off an honest company, so check first.")
 
 
 def suggest_blocks(email, enrichment, trusted=None):

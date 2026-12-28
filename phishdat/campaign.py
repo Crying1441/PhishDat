@@ -7,7 +7,8 @@ attacker from quietly pulling an honest email into a campaign, or hiding in one:
 - Things on your trusted list, link text, hidden links and pictures never connect emails.
   A sender address that failed DMARC only connects to the same address failing again.
 - Every campaign says what connects it, and shows each email's own verdict.
-- Queries and block drafts come only from emails that weren't called benign.
+- Queries and block drafts come only from emails that weren't called benign. A draft
+  is held back until one of the emails it comes from is called phishing.
 """
 
 import re
@@ -19,7 +20,7 @@ from .impersonation import Trusted, is_trusted
 from .kql import build_queries
 from .models import BlockSuggestion, KqlQuery, TriageResult
 from .parser import EmailParseError, domain_of, same_site
-from .report import display
+from .report import HELD_BACK, block_lines, display
 from .rules import overall_verdict
 from .triage import triage_bytes
 
@@ -146,7 +147,11 @@ def _build(members, trusted):
         reporters = sorted({c.email.from_address for c in covers.values() if _is_reporter(c.email, trusted)})
         parts = [m.result for m in bad] + outsiders
         campaign.queries, notes = build_queries(*(part.email for part in parts))
-        drafts = {(s.entry_type, s.value): s for part in parts for s in part.suggestions}
+        drafts = {}
+        for draft in (d for part in parts for d in part.suggestions):
+            same = drafts.get((draft.entry_type, draft.value))
+            if not same or same.status == HELD_BACK:  # one email called phishing is enough to hand it out
+                drafts[draft.entry_type, draft.value] = draft
         campaign.suggestions = list(drafts.values())
         if len(bad) < len(members):
             notes.insert(0, "Some emails here were called benign although they share something with the others. "
@@ -196,8 +201,7 @@ def _ticket_note(campaign):
         lines.append("Warning signs found by code:")
         lines += [f"  - {'STRONG: ' if strong else ''}{text}{f' ({count} emails)' if many else ''}"
                   for (strong, text), count in sorted(signs.items(), key=lambda s: (-s[0][0], -s[1], s[0][1]))]
-    lines.append("Suggested blocks (pending analyst approval):")
-    lines += [f"  - {s.entry_type}: {display(s.value)}" for s in campaign.suggestions] or ["  - none"]
+    lines += block_lines(campaign.suggestions)
     if campaign.verdict != "benign":
         lines += ["Suggested next steps:",
                   "  - Run the KQL to find other recipients and anyone who clicked.",

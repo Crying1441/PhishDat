@@ -7,7 +7,7 @@ from .impersonation import Trusted, is_trusted
 from .kql import build_queries
 from .models import TriageResult
 from .parser import parse_report
-from .report import suggest_blocks, ticket_note
+from .report import hold_back, suggest_blocks, ticket_note
 from .rules import overall_verdict
 from .verdict import get_verdict
 
@@ -34,6 +34,7 @@ def triage_bytes(data, provider, client, mode="defended", trusted=None):
             result.suggestions, notes = suggest_blocks(email, result.enrichment, trusted)
             result.notes = ["If this sender was only reporting the attached email, ignore their queries and block "
                             "drafts.", *notes]
+    hold_back(result)
     result.ticket_note = ticket_note(result)
     return result
 
