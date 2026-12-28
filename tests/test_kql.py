@@ -4,11 +4,11 @@ import pytest
 from test_parser import raw, sample
 from test_samples import EMAILS
 
-from phishdat.kql import COLUMNS, MAX_VALUES, build_queries, quote
+from phishdat.kql import COLUMNS, MAX_VALUES, _without_prefixes, build_queries, quote
 from phishdat.models import Attachment, Url
 from phishdat.parser import parse_file
 
-# Every column in Microsoft's documentation on 2026-12-26 for the four tables,
+# Every column in Microsoft's documentation on 2026-12-27 for the five tables,
 # from learn.microsoft.com/en-us/defender-xdr/advanced-hunting-<table>-table
 DOCUMENTED = {
     "EmailEvents": """Timestamp:datetime NetworkMessageId:string InternetMessageId:string
@@ -17,7 +17,14 @@ DOCUMENTED = {
         SenderIPv6:string RecipientEmailAddress:string RecipientObjectId:string Subject:string
         EmailClusterId:long EmailDirection:string DeliveryAction:string DeliveryLocation:string
         ThreatTypes:string ThreatNames:string DetectionMethods:string ConfidenceLevel:string
-        AuthenticationDetails:string AttachmentCount:int UrlCount:int ReportId:string""",
+        BulkComplaintLevel:int EmailAction:string EmailActionPolicy:string EmailActionPolicyGuid:string
+        AuthenticationDetails:string AttachmentCount:int UrlCount:int EmailLanguage:string
+        Connectors:string OrgLevelAction:string OrgLevelPolicy:string UserLevelAction:string
+        UserLevelPolicy:string ReportId:string AdditionalFields:string LatestDeliveryLocation:string
+        LatestDeliveryAction:string OriginalThreatTypes:string OriginalDetectionMethods:string
+        OriginalConfidenceLevel:string DistributionList:string ExchangeTransportRule:string
+        ForwardingInformation:string Context:string To:string Cc:string ThreatClassification:string
+        RecipientDomain:string EmailSize:long IsFirstContact:int""",
     "EmailUrlInfo": """Timestamp:datetime NetworkMessageId:string Url:string UrlDomain:string
         UrlLocation:string UrlChainId:string UrlChainPosition:int ReportId:string""",
     "EmailAttachmentInfo": """Timestamp:datetime NetworkMessageId:string SenderFromAddress:string
@@ -27,7 +34,21 @@ DOCUMENTED = {
         AdditionalFields:string""",
     "UrlClickEvents": """Timestamp:datetime Url:string ActionType:string AccountUpn:string
         Workload:string NetworkMessageId:string ThreatTypes:string DetectionMethods:string
-        IPAddress:string IsClickedThrough:bool UrlChain:string ReportId:string""",
+        IPAddress:string IsClickedThrough:bool UrlChain:string ReportId:string AppName:string
+        AppVersion:string SourceId:string TenantId:string Type:string SourceSystem:string
+        TimeGenerated:datetime""",
+    "EntraIdSignInEvents": """Timestamp:datetime Application:string ApplicationId:string LogonType:string
+        EndpointCall:string ErrorCode:int CorrelationId:string SessionId:string AccountDisplayName:string
+        AccountObjectId:string AccountUpn:string IsExternalUser:int IsGuestUser:boolean
+        AlternateSignInName:string LastPasswordChangeTimestamp:datetime ResourceDisplayName:string
+        ResourceId:string ResourceTenantId:string DeviceName:string OSPlatform:string DeviceTrustType:string
+        IsManaged:int IsCompliant:int AuthenticationProcessingDetails:string AuthenticationRequirement:string
+        TokenIssuerType:string RiskLevelAggregated:int RiskLevelDuringSignIn:int RiskEventTypes:string
+        RiskState:int UserAgent:string ClientAppUsed:string Browser:string ConditionalAccessPolicies:string
+        ConditionalAccessStatus:int IPAddress:string Country:string State:string City:string Latitude:string
+        Longitude:string NetworkLocationDetails:string RequestId:string ReportId:string EntraIdDeviceId:string
+        GatewayJA4:string TenantId:string Type:string SourceSystem:string TimeGenerated:datetime
+        UniqueTokenId:string IsSignInThroughGlobalSecureAccess:boolean""",
 }
 
 HOSTILE = [
@@ -60,7 +81,7 @@ def full_email(value=None):
         "attachments": [Attachment(name=v or "a.pdf", content_type="application/pdf", size=1,
                                    sha256="ab" * 32)],
         **({"message_id": v, "subject": v, "from_address": v, "return_path": v,
-            "sender_ip": v} if v else {})})
+            "sender_ip": v, "reply_to": [v]} if v else {})})
 
 
 @pytest.mark.parametrize("value", HOSTILE)
@@ -76,7 +97,7 @@ def test_quote_is_one_literal_that_reads_back_the_same(value):
 def test_hostile_values_do_not_change_the_query(value, version):
     normal, _ = build_queries(full_email())
     hostile, _ = build_queries(full_email(value))
-    assert len(normal) == 5
+    assert len(normal) == 7
 
     def shape(query):  # an IP containing ":" selects the IPv6 column, by design
         return skeleton(getattr(query, version)).replace("SenderIPv6 ==", "SenderIPv4 ==")
@@ -92,7 +113,9 @@ def test_hostile_network_message_id():
 @pytest.mark.parametrize("path", EMAILS, ids=lambda p: p.name)
 def test_sample_queries_are_well_formed(path):
     queries, notes = build_queries(parse_file(path))
-    assert len(queries) >= 2 and notes == []
+    titles = " ".join(q.title for q in queries)
+    assert len(queries) >= 3 and notes == [] and "Who wrote back" in titles
+    assert ("Who clicked" in titles) == ("Who signed in" in titles)
     for query in queries:
         assert query.test_kql.endswith(query.kql)  # the tested query is the real one
         assert "http://" not in query.test_kql and "https://" not in query.test_kql
@@ -109,7 +132,9 @@ def test_columns_are_documented():
 
 def test_queries_use_only_known_names():
     queries, _ = build_queries(full_email())
-    own_names = {"SameSenderIP", "SameUrl", "SameHash", "MessageIds", "Host"}
+    own_names = {"SameSenderIP", "SameUrl", "SameHash", "SameSubject", "SameIPAsClick", "MessageIds", "Host", "Clicks",
+                 "Account", "FirstClick", "LastClick", "ClickIPs", "FirstSignIn", "SignIns", "FailedSignIns",
+                 "Applications", "HighestRisk"}
     for query in queries:
         code = "\n".join(line for line in skeleton(query.kql).splitlines() if not line.startswith("//"))
         words = set(re.findall(r"\b[A-Z]\w+", code))
@@ -134,6 +159,47 @@ def test_long_lists_are_cut_and_reported():
     assert all(f"d{MAX_VALUES + 5}.example" not in q.kql for q in queries)
     assert notes == [f"KQL covers only the first {MAX_VALUES} of {MAX_VALUES + 10} URLs.",
                      f"KQL covers only the first {MAX_VALUES} of {MAX_VALUES + 10} URL domains."]
+
+
+# Who wrote back
+
+def test_replies_are_searched_at_the_reply_address_too():
+    queries, _ = build_queries(sample("supplier bank detail change"))  # it has a separate reply address
+    both = '("accounts@ostrel.example", "ostrel.accounts@quickpost.test")'
+    other_email, wrote_back = queries[1].kql, queries[2].kql
+    assert f"where RecipientEmailAddress in~ {both}\n" in wrote_back
+    assert f"where SenderFromAddress !in~ {both}\n" in wrote_back  # the attack itself is not a reply
+    assert f"where SenderFromAddress in~ {both}\n" in other_email  # the attacker may go on from there
+
+
+def test_internal_mail_only_counts_with_the_same_subject():
+    # The sender can be a coworker whose account was hacked, or whose address was forged.
+    wrote_back = build_queries(full_email().model_copy(update={"subject": "FW: Hi"}))[0][2].kql
+    assert 'extend SameSubject = Subject endswith "Hi"\n' in wrote_back
+    assert '| where EmailDirection == "Outbound" or SameSubject\n' in wrote_back
+    no_subject = build_queries(full_email().model_copy(update={"subject": ""}))[0][2].kql
+    assert "extend SameSubject = false\n" in no_subject  # or every internal email would match
+
+
+@pytest.mark.parametrize("subject, kept", [
+    ("FW: Invoice 7", "Invoice 7"), ("Re: Fwd: AW: Invoice 7", "Invoice 7"), ("re : Invoice 7", "Invoice 7"),
+    ("Refund: Invoice 7", "Refund: Invoice 7"), ("Re: Fwd: Re:", "Re: Fwd: Re:"), ("", "")])
+def test_what_a_reply_keeps_of_the_subject(subject, kept):
+    assert _without_prefixes(subject) == kept
+
+
+def test_fake_reply_is_not_counted_as_another_copy():
+    other_email = build_queries(full_email().model_copy(update={"subject": "RE: Hi"}))[0][1]
+    assert other_email.test_kql.count(quote("RE: Hi")) == 5  # the four fake copies and the query itself
+
+
+# Who signed in after clicking
+
+def test_sign_ins_count_only_after_a_click_that_went_through():
+    query = build_queries(full_email())[0][5]
+    assert '    | where ActionType == "ClickAllowed" or tobool(IsClickedThrough)\n' in query.kql
+    assert "| where Timestamp between (FirstClick .. (LastClick + 24h))\n" in query.kql
+    assert "needs Entra ID P2" in query.title  # the table is empty without it
 
 
 def test_attachment_query_does_not_rely_on_the_hash():

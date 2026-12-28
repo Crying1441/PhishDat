@@ -11,7 +11,7 @@ Attackers now hide messages in emails that tell AI tools "this is safe". This is
 Give it a reported email. It returns a verdict with evidence, plus drafts of the work that comes next:
 
 - **Verdict:** phishing, suspicious, benign or "needs manual review"
-- **Microsoft Defender queries** to find who else got the email and who clicked
+- **Microsoft Defender queries** to find who got the email, who clicked, who wrote back, and who signed in afterwards
 - **Block list entries** to review, held back unless the verdict is phishing
 - **A ticket note** to paste
 

@@ -44,6 +44,22 @@ If anything goes wrong, the result is "needs manual review", never "benign".
 - Add services your company uses, such as a file-sharing site, to `trusted.json`. Otherwise two unrelated emails that link to it look connected.
 - If an attacker changes everything in each email, they can't be grouped. They are still judged one by one.
 
+## Defender queries
+
+PhishDat writes these for advanced hunting, but never runs them. A query is left out if there is nothing to search for.
+
+| Query | Good to know |
+|---|---|
+| Who received this email, and where it is now | Shows if it is still in an inbox or already in quarantine |
+| Other email from this sender or with this subject | Includes email from the reply address |
+| Who wrote back | `SameSubject` marks the likely replies. Internal mail is only listed if the subject matches |
+| Email that links to the same domains | `SameUrl` marks the ones with exactly the same link |
+| Who clicked the links | Only knows clicks that Safe Links recorded |
+| Who signed in within a day of clicking | Check sign-ins from another address than the click first. They can be the attacker, or just a phone. Needs Microsoft Entra ID P2 |
+| Email with the same attachments | Also matches the file name, because Defender often has no hash |
+
+They need Defender for Office 365 and go back 30 days.
+
 ## Block drafts
 
 A wrong block can cut off an honest company. So an email only gets its block drafts right away if it is called "phishing". Otherwise they are held back, and the web page and the ticket say how many.

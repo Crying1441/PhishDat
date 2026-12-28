@@ -14,6 +14,9 @@ from .parser import same_site
 DEFAULT_EXPIRY = "30 days"
 MAX_URL_ENTRY = 250  # Microsoft's limit
 HELD_BACK = "held back until you confirm that it is phishing"  # a draft's status
+NEXT_STEPS = ["Suggested next steps:",
+              "  - Run the KQL to find other recipients, and anyone who clicked or wrote back.",
+              "  - If someone entered a password, follow the account compromise process."]
 
 
 def display(text):
@@ -61,9 +64,7 @@ def ticket_note(result):
                   *verdict_lines(part.verdict),
                   *block_lines(part.suggestions)]
     if result.overall_verdict != "benign":
-        lines += ["Suggested next steps:",
-                  "  - Run the KQL to find other recipients and anyone who clicked.",
-                  "  - If someone entered a password, follow the account compromise process."]
+        lines += NEXT_STEPS
     lines.append("No action has been taken by PhishDat.")
     return "\n".join(lines)
 

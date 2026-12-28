@@ -98,7 +98,7 @@ def test_example_campaign_matches_the_generator_and_the_safety_rules():
 def test_campaign_gets_one_set_of_queries():
     campaign = next(c for c in group(FILES, client=Fixed(*["phishing"] * 40))[1] if len(c.members) == 4)
     titles = [q.title for q in campaign.queries]
-    assert len(titles) == len(set(titles)) and titles[0] == "Who received these emails"
+    assert len(titles) == len(set(titles)) and titles[0] == "Who received these emails, and where they are now"
     kql = "\n".join(q.kql for q in campaign.queries)
     for sender in ("notice@hollowpost.example", "team@swiftcrate.test", "customs@borderline.invalid", "desk@mossgate.example"):
         assert sender in kql and sender in campaign.ticket_note
@@ -119,7 +119,7 @@ def test_hostile_values_do_not_change_campaign_queries(value):
     def shape(query):  # an IP containing ":" selects the IPv6 column, by design
         return skeleton(query.test_kql).replace("SenderIPv6", "SenderIPv4").replace(
             'SenderIPv4 == "" or SenderIPv4 == ""', 'SenderIPv4 in ("", "")')
-    assert len(normal) == 5 and [shape(q) for q in hostile] == [shape(q) for q in normal]
+    assert len(normal) == 7 and [shape(q) for q in hostile] == [shape(q) for q in normal]
 
 
 def test_benign_email_in_a_campaign_is_pointed_out_and_left_out():

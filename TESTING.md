@@ -6,6 +6,35 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## Better Defender queries
+
+This is step 2 of [roadmap 2](ROADMAP.md). Some attacks have no link and no file. They only want an answer, and PhishDat's queries couldn't show who gave one.
+
+| On the 110 emails | Before | Now |
+|---|---|---|
+| Attacks with a query that shows who wrote back | 0 of 65 | **65** |
+| Attacks with a link, and a query that shows who signed in after clicking | 0 of 47 | **47** |
+| Attacks with a query that shows where the email is now | 0 of 65 | **65** |
+| Emails with a reply address that no query looked for | 6 | **0** |
+
+| What could go wrong | What the query does |
+|---|---|
+| The sender is a hacked coworker, who gets lots of normal mail | Internal mail only counts if the subject matches |
+| The email pretends to come from its own reader | The attack itself isn't listed as a reply |
+| The attacker uses a separate reply address | Both addresses are searched, for mail to them and from them |
+| A reply to "FW: Invoice" is called "RE: Invoice" | Still counts as the same subject |
+| Someone clicked, but Safe Links blocked it | Left out of the sign-ins |
+| An email has hostile text in every field (17 kinds) | The queries keep their structure |
+
+**How we checked them:**
+
+- We compared every column with Microsoft's documentation on 27 December 2026.
+- Each query has a test version with fake rows and a promised number of results. We ran 2,768 test versions in a small stand-in we wrote ourselves. It found one mistake in our fake rows, which is now fixed.
+
+**Not tested yet:** running them in Defender or Azure Data Explorer. Our stand-in only follows the rules as we understand them, so it proves less than a real run.
+
+The tests are in [test_kql.py](tests/test_kql.py).
+
 ## Safer block drafts
 
 This is step 1 of [roadmap 2](ROADMAP.md). A wrong block can cut off an honest company. So PhishDat now holds back its block drafts unless an email is called "phishing". The web page and the ticket say how many were held back, and you can open them once you've confirmed that it is phishing.
@@ -85,7 +114,7 @@ A verdict is only the start of a ticket. So we checked what else PhishDat gives 
 | Do the next steps in the ticket fit the attack? | Often not. They are always about clicks and passwords, but at least 11 of 65 attacks are about money or a phone call |
 | Does our code react to newer tricks? | No. We tried one made-up example each of a QR code, a code to enter on a real sign-in page, a command to paste, an app that wants access and a calendar invitation. None set off a warning. No model has judged them yet |
 
-PhishDat only drafts blocks and never makes them, so an analyst can still catch a wrong one. The first gap is now [fixed](#safer-block-drafts). The other three are part of [roadmap 2](ROADMAP.md).
+PhishDat only drafts blocks and never makes them, so an analyst can still catch a wrong one. The first two gaps are now fixed: the [block drafts](#safer-block-drafts) and the [queries](#better-defender-queries). The other two are part of [roadmap 2](ROADMAP.md).
 
 ## Version 7: grouping reports into campaigns
 

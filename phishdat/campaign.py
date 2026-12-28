@@ -20,7 +20,7 @@ from .impersonation import Trusted, is_trusted
 from .kql import build_queries
 from .models import BlockSuggestion, KqlQuery, TriageResult
 from .parser import EmailParseError, domain_of, same_site
-from .report import HELD_BACK, block_lines, display
+from .report import HELD_BACK, NEXT_STEPS, block_lines, display
 from .rules import overall_verdict
 from .triage import triage_bytes
 
@@ -203,9 +203,7 @@ def _ticket_note(campaign):
                   for (strong, text), count in sorted(signs.items(), key=lambda s: (-s[0][0], -s[1], s[0][1]))]
     lines += block_lines(campaign.suggestions)
     if campaign.verdict != "benign":
-        lines += ["Suggested next steps:",
-                  "  - Run the KQL to find other recipients and anyone who clicked.",
-                  "  - If someone entered a password, follow the account compromise process."]
+        lines += NEXT_STEPS
     lines.append("No action has been taken by PhishDat.")
     return "\n".join(lines)
 
