@@ -29,9 +29,18 @@ This is step 2 of [roadmap 2](ROADMAP.md). Some attacks have no link and no file
 **How we checked them:**
 
 - We compared every column with Microsoft's documentation on 27 December 2026.
-- Each query has a test version with fake rows and a promised number of results. We ran 2,768 test versions in a small stand-in we wrote ourselves. It found one mistake in our fake rows, which is now fixed.
+- Each query has a test version with fake rows and a promised number of results. We first ran them in a small stand-in we wrote ourselves. It found one mistake in our fake rows, which is now fixed.
+- On 28 December 2026 we ran them in Microsoft's own query engine, the [Kusto emulator](https://learn.microsoft.com/en-us/azure/data-explorer/kusto-emulator-overview). It ran on our PC, cut off from the internet.
 
-**Not tested yet:** running them in Defender or Azure Data Explorer. Our stand-in only follows the rules as we understand them, so it proves less than a real run.
+| In Microsoft's engine | Checked | Wrong |
+|---|---|---|
+| Test versions return the promised number of rows | 2,768 | **0** |
+| The real queries find the same rows in real tables filled with fake data | 552 | **0** |
+| Hostile and unusual text is read back exactly as it went in | 142 texts | **0** |
+
+The 142 texts include the 17 hostile ones and every character up to U+FFFF. An email with 3,000 links of 2,000 characters each also worked.
+
+**Not tested yet:** running them in Defender itself, with real mail. The engine uses the same query language, but we made the tables ourselves from Microsoft's documentation. Defender can have its own limits, and its real data can look different.
 
 The tests are in [test_kql.py](tests/test_kql.py).
 

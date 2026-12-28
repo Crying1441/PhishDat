@@ -185,7 +185,7 @@ gpt-oss-20b can't turn its thinking off, so it ran at the lowest level. These ar
 
 **Not tested yet**
 
-- **The queries** haven't been run in Defender or Azure Data Explorer. Column names were checked against Microsoft's documentation.
+- **The queries** haven't been run in Defender. They [work in Microsoft's query engine](TESTING.md#better-defender-queries), but only with fake data.
 - **Outlook.** The HTML reader was only compared with Chrome, and Outlook can show broken HTML differently.
 - **Real threat intel.** PhishDat uses made-up data by default, and the scores leave it out. `--live` looks up file hashes on VirusTotal, but has only been tested with fake replies.
 

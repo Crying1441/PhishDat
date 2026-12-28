@@ -76,7 +76,7 @@ We publish the result either way.
 | Small model against big model | Can a small model with PhishDat match Qwen4 35B without it? |
 | A person with and without PhishDat | 20 reports each way, to compare time and mistakes |
 | The 60 held-back emails | One run, at the very end |
-| The drafted queries | A run in Azure Data Explorer. So far only their structure is tested |
+| The drafted queries | A run in Defender. They already [work in Microsoft's query engine](TESTING.md#better-defender-queries), but only with fake data |
 
 At today's gap, we'd need about 430 new emails. A bigger gap needs fewer.
 
