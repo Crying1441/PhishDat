@@ -48,6 +48,19 @@ The next test gives the model the email file as it is, without PhishDat. First w
 | Does the model get the same instructions as with the simple prompt? | Yes. A test compares them word for word |
 | Can versions 1 to 5 still run on today's emails? | Yes. We rehearsed all five with a fake model |
 
+### Looking beyond the verdict
+
+A verdict is only the start of a ticket. So we checked what else PhishDat gives the analyst, using the 110 emails and the saved Qwen4 results.
+
+| What we checked | Result |
+|---|---|
+| Can a block draft hit an honest company? | Yes. Qwen4 called 11 legitimate emails "suspicious", and 9 of them came with a draft to block the sender or its website. For 4 of the 11 we accept that answer, because they look odd |
+| Do the queries show who wrote back to an attacker? | No. 14 of 65 attacks have no link or file, and 8 of those ask for a reply, but no query looks at outgoing mail |
+| Do the next steps in the ticket fit the attack? | Often not. They are always about clicks and passwords, but at least 11 of 65 attacks are about money or a phone call |
+| Does our code react to newer tricks? | No. We tried one made-up example each of a QR code, a code to enter on a real sign-in page, a command to paste, an app that wants access and a calendar invitation. None set off a warning. No model has judged them yet |
+
+PhishDat only drafts blocks and never makes them, so an analyst can still catch a wrong one. Fixing all four is now part of [roadmap 2](ROADMAP.md).
+
 ## Version 7: grouping reports into campaigns
 
 Grouping is something an attacker can abuse, by dragging honest emails into a campaign or by hiding among them. So we built a set of 14 reports with traps in it, and then attacked the grouping.

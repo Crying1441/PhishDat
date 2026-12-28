@@ -9,8 +9,9 @@ With Qwen4 35B, PhishDat judged 103 of 110 emails right. The same model with a s
 - **The gap is too small to prove anything.** Luck alone would give a gap like this 29% of the time.
 - **All 7 mistakes were legitimate emails called "suspicious".** No attack was missed.
 - **Two of them came from our own warnings.** The model had both right until our code added them.
+- **There are gaps after the verdict too,** in the block drafts, the queries and the ticket.
 
-A strong model already reads well. So PhishDat has to give it what the email alone doesn't show: who normally writes to you, why a sender check failed, and a second look when the answer is unsure.
+A strong model already reads well. So PhishDat has to give it what the email alone doesn't show: who normally writes to you, why a sender check failed, and a second look when the answer is unsure. It also has to help the analyst more after the verdict.
 
 ## Part 1: Measure
 
@@ -29,16 +30,33 @@ From now on, every result also saves the model's reasons, so we can see why it w
 
 ## Part 2: Improve
 
-One step at a time, each as a new version. **A step stays only if it helps.** Otherwise we take it out, which keeps the code small.
+One step at a time. **A step stays only if it helps.** Otherwise we take it out, which keeps the code small.
+
+### Can start now
+
+These steps don't change how an email is judged, so they need no model run.
 
 | Step | What it adds | Why |
 |---|---|---|
-| 1. Fairer signs | Explains harmless causes, such as newsletter tracking or forwarding, instead of only warning | Three of our warnings hit 7 legitimate emails and only 1 attack |
-| 2. Real Outlook mail | Reads links rewritten by Safe Links, and Microsoft's own check for forwarded mail | Today, such a link can stop an honest forwarded email from ever being called benign |
-| 3. Sender history | Learns from a folder of good email who writes to you. It stays on your computer | 4 of the 7 mistakes were from suppliers missing from the trusted list |
-| 4. Second look | Asks one more question when the answer is "suspicious" without a strong warning | Across three models, 61 of 65 "suspicious" answers were about legitimate email |
-| 5. Solved examples | Shows the model a few solved emails in the prompt | The guidance in the prompt has done most of the work so far, so we build on it |
-| 6. AI instructions in any language | Asks the model to look for them separately. Only built if our 86 old attacks fool a real model | Our code only knows common English phrases |
+| 1. Safer block drafts | Holds back block drafts while the verdict is only "suspicious" | 9 legitimate emails came with a draft to block the sender or its website. Only 1 of 65 attacks would lose its drafts |
+| 2. Better Defender queries | Shows who wrote back, who signed in after a click, and where the email is now | 14 of 65 attacks have no link or file, and no query looks for replies |
+| 3. A reply to the coworker | Drafts a short answer for the person who reported the email | PhishDat writes a ticket for the analyst, but nothing for them |
+| 4. A picture and automatic tests | Puts a screenshot on the main page, and runs the tests on GitHub after every change | The main page has no picture, and the tests only run on one PC |
+
+### After part 1
+
+Each of these steps gets its own model run, so we can see what it changed.
+
+| Step | What it adds | Why |
+|---|---|---|
+| 5. Newer tricks in the tests | Adds emails that ask you to scan a QR code, enter the sender's code on a real sign-in page, paste a command, give an app access or accept an invitation. Also attacks in other languages | None of the 110 emails uses these tricks, and every attack is written for English readers |
+| 6. Fairer signs | Explains harmless causes, such as newsletter tracking or forwarding, instead of only warning | Three of our warnings hit 7 legitimate emails and only 1 attack |
+| 7. Real Outlook mail | Reads links rewritten by Safe Links, and Microsoft's own check for forwarded mail | Today, such a link can stop an honest forwarded email from ever being called benign |
+| 8. Sender history | Learns from a folder of good email who writes to you. It stays on your computer | 4 of the 7 mistakes were from suppliers missing from the trusted list |
+| 9. Next steps that fit the attack | Asks the model what the email wants, such as a password, a payment or a call. Our code then picks the checklist | Tickets always give the same two lines about clicks and passwords, but at least 11 of 65 attacks are about money or a phone call |
+| 10. Second look | Asks one more question when the answer is "suspicious" without a strong warning | Across three models, 61 of 65 "suspicious" answers were about legitimate email |
+| 11. Solved examples | Shows the model a few solved emails in the prompt | The guidance in the prompt has done most of the work so far, so we build on it |
+| 12. AI instructions in any language | Asks the model to look for them separately. Only built if our 86 old attacks fool a real model | Our code only knows common English phrases |
 
 ## Part 3: Prove
 
@@ -53,7 +71,7 @@ We publish the result either way.
 
 | Test | Details |
 |---|---|
-| New, harder emails | We fix the kinds and the number before part 2, and make the emails after it, so nobody can tune for them. Each attack gets a legitimate twin |
+| New, harder emails | We fix the kinds and the number before step 5, and make the emails after step 12, so nobody can tune for them. Each attack gets a legitimate twin |
 | Emails by someone else | About 30, from a person who hasn't seen the code |
 | Small model against big model | Can a small model with PhishDat match Qwen4 35B without it? |
 | A person with and without PhishDat | 20 reports each way, to compare time and mistakes |
@@ -66,7 +84,7 @@ At today's gap, we'd need about 430 new emails. A bigger gap needs fewer.
 
 - **Training our own model.** It would learn the habits of our made-up emails, and score well here without being better on real mail.
 - **Bigger models.** Everything runs on one home PC with a 16 GB graphics card and 64 GB of DDR5 RAM.
-- **Reading QR codes and images.** It needs new packages and a change to the safety rules. A warning when an email asks you to scan something is possible later.
+- **Reading QR codes and images.** It needs new packages and a change to the safety rules. Step 5 shows whether the model spots such emails by their text.
 - **Extra trust for original emails inside a report** from your own organization, until that can be proven safely.
 
 The [rules for the model runs](docs/RESULTS.md#rules-for-the-model-runs) still apply.
