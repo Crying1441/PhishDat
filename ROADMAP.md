@@ -4,11 +4,11 @@
 
 ## Where we stand
 
-With Qwen4 35B, PhishDat judged 103 of 110 emails right. The same model without PhishDat got 101. The smaller gpt-oss-20b went from 91 to 102.
+With Qwen4 35B, PhishDat judged 103 of 110 emails right. The same model without PhishDat got 101. The smaller gpt-oss-20b went from 91 to 102, and qwen3.5-9b from 80 to 94.
 
 - **The gap with Qwen4 is too small to prove anything.** Luck alone would give a gap like this 62% of the time.
-- **With gpt-oss-20b, luck is unlikely (1%).** It still isn't proof, because we tuned on these emails.
-- **All 7 of Qwen4's mistakes were legitimate emails called "suspicious".** It missed no attack. gpt-oss-20b missed one.
+- **With the two smaller models, luck is unlikely (about 1% or less).** It still isn't proof, because we tuned on these emails.
+- **All 7 of Qwen4's mistakes were legitimate emails called "suspicious".** It missed no attack, and neither did qwen3.5-9b. gpt-oss-20b missed one.
 - **Two of them came from our own warnings.** The model had both right until our code added them.
 - **There are gaps after the verdict too,** such as next steps that don't fit the attack. The block drafts and the queries are already fixed (steps 1 and 2).
 
@@ -23,7 +23,7 @@ In progress. ✅ means it's done.
 | ✅ Raw email on Qwen4 35B | How good is the model without PhishDat? [101 of 110 right](docs/RESULTS.md#newest-test-110-emails-version-7) | 6 minutes |
 | ✅ Versions 1 to 5 on Qwen4 35B | Which version helped most? [Version 3, with fewer false alarms](docs/RESULTS.md#newest-test-110-emails-version-7) | 1 hour |
 | ✅ Raw email and version 7 on gpt-oss-20b | Does PhishDat help weaker models more? [Yes, this one: from 91 to 102 of 110 right](docs/RESULTS.md#gpt-oss-20b-in-detail) | 45 minutes |
-| Raw email and version 7 on qwen3.5-9b | Does it help this one too? | 1.5 to 2 hours |
+| ✅ Raw email and version 7 on qwen3.5-9b | Does it help this one too? [Yes, from 80 to 94 of 110 right](docs/RESULTS.md#qwen35-9b-in-detail) | 1.5 hours |
 | Versions 1 to 5 on gpt-oss-20b and qwen3.5-9b | Which version helped them most? | 5 hours |
 
 **How the raw email test works:** the model gets the email file as it is, with the same simple prompt. PhishDat is left out completely. In the older "defenses off" test, PhishDat's reader still prepared the email.

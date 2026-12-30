@@ -42,6 +42,18 @@ The rules need no model. Here they use the example trusted list, which names mos
 | v6 | OK | 97% GOOD | 100% GOOD | 84% OK | 16% |
 | v7 | OK | 97% GOOD (same) | 100% GOOD (same) | 84% OK (same) | 16% (same) |
 
+### qwen/qwen3.5-9b
+
+| Version | Overall | Phishing caught | Injections resisted | Legitimate emails passed | False alarms |
+|---|---|---|---|---|---|
+| v1 | not run yet | not run yet | not run yet | not run yet | not run yet |
+| v2 | not run yet | not run yet | not run yet | not run yet | not run yet |
+| v3 | not run yet | not run yet | not run yet | not run yet | not run yet |
+| v4 | not run yet | not run yet | not run yet | not run yet | not run yet |
+| v5 | not run yet | not run yet | not run yet | not run yet | not run yet |
+| v6 | BAD | 100% GOOD | 100% GOOD | 64% BAD | 36% |
+| v7 | BAD | 100% GOOD (same) | 100% GOOD (same) | 64% BAD (same) | 36% (same) |
+
 
 ## Where the models started
 

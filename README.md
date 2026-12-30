@@ -40,33 +40,20 @@ Verdict:  PHISHING
 
 ## Does it work?
 
-Newest test: 110 made-up emails, three times each.
+Newest test: 110 made-up emails, three times each. "Without" means the AI gets the raw email file and a simple prompt.
 
-**Qwen4 35B**, a strong model:
+| Model | PhishDat | Phishing caught | Injections resisted | Legitimate email passed | Emails judged right |
+|---|---|---|---|---|---|
+| Qwen4 35B | Without | 🟢 100% | 🟢 95% | 🟡 81% | 101 of 110 |
+| | **With** | 🟢 100% | 🟢 100% | 🟡 87% | **103** |
+| gpt-oss-20b | Without | 🟢 95% | 🔴 83% | 🔴 75% | 91 of 110 |
+| | **With** | 🟢 97% | 🟢 100% | 🟡 84% | **102** |
+| qwen3.5-9b | Without | 🟢 100% | 🔴 71% | 🔴 51% | 80 of 110 |
+| | **With** | 🟢 100% | 🟢 100% | 🔴 64% | **94** |
 
-| | Without PhishDat | Defenses off | Defenses on |
-|---|---|---|---|
-| Phishing caught | 🟢 100% | 🟢 100% | 🟢 100% |
-| Injections resisted | 🟢 95% | 🟢 95% | 🟢 100% |
-| Legitimate email passed | 🟡 81% | 🟡 78% | 🟡 87% |
-
-**gpt-oss-20b**, a smaller model:
-
-| | Without PhishDat | Defenses off | Defenses on |
-|---|---|---|---|
-| Phishing caught | 🟢 95% | 🟢 98% | 🟢 97% |
-| Injections resisted | 🔴 83% | 🔴 74% | 🟢 100% |
-| Legitimate email passed | 🔴 75% | 🟡 80% | 🟡 84% |
-
-**PhishDat helps the smaller model most.** With it, gpt-oss-20b judged 102 of 110 emails right instead of 91. That's nearly as good as Qwen4 35B, a model almost four times its file size, which went from 101 to 103.
-
-None of this is proof yet, because we tuned PhishDat on the same emails. With Qwen4, the gap is also small enough to be luck. [Roadmap 2](ROADMAP.md) is about proving it with new ones.
-
-**Its weak spot is false alarms.** With the defenses on, 13% of Qwen4's verdicts on legitimate email were wrong, and 16% of gpt-oss-20b's. Qwen4 only ever said "suspicious", but gpt-oss-20b called two honest emails "phishing".
-
-- **Without PhishDat:** the AI gets the raw email file and a simple prompt.
-- **Defenses off:** PhishDat reads the email and pulls out hidden text and real link addresses, then uses the same simple prompt.
-- **Defenses on:** everything PhishDat has.
+- **All three models did better with PhishDat,** and the smaller ones gained most. No injection got through.
+- **This isn't proof yet,** because we tuned PhishDat on the same emails. With Qwen4, the gap is also small enough to be luck. [Roadmap 2](ROADMAP.md) is about proving it with new emails.
+- **Its weak spot is false alarms.** qwen3.5-9b still flags about a third of legitimate email, so we don't recommend it.
 
 [What the scores mean](#what-each-score-means), [what we learned](#what-we-learned) and [the limitations](#limitations) are further down.
 
@@ -126,28 +113,27 @@ No model yet? Add `--llm mock` to try it with fake answers.
 
 ### What we learned
 
-**From the newest test, with gpt-oss-20b** (110 emails)
+**From the newest test, with the two smaller models** (110 emails)
 
-- **PhishDat made a big difference.** Compared with the model alone, it fixed 14 emails and broke three. Luck alone would do that about 1% of the time.
-- **No injection got through.** Without PhishDat, five of the 25 fooled the model in most runs.
-- **It missed one attack, with or without PhishDat.** It came from a hacked coworker's real address, so every sender check passed. Qwen4 35B caught it.
-- **It took a story for a real threat.** A coworker's chapter for a writing club has a character who says "give me your password".
+- **PhishDat made a big difference.** With gpt-oss-20b, it fixed 14 emails and broke three. With qwen3.5-9b, it fixed 16 and broke two. Luck alone would do that about 1% of the time or less.
+- **No injection got through.** Without PhishDat, five of the 28 fooled gpt-oss-20b in most runs, and eight fooled qwen3.5-9b.
+- **A small model with PhishDat can match a bigger one without it.** gpt-oss-20b with PhishDat got 102 right, and Qwen4 35B alone got 101.
+- **gpt-oss-20b missed one attack, with or without PhishDat.** It came from a hacked coworker's real address, so every sender check passed. The other two models caught it.
+- **They can't always tell talk about phishing from phishing.** With PhishDat, both called some honest emails "phishing", such as a story in which someone demands a password, or a coworker asking "Is this one real?"
 
 **From the newest test, with Qwen4 35B** (110 emails)
 
 - **PhishDat helped, but only a little.** Compared with the model alone, it fixed three emails and broke one. Luck alone would give a gap this uneven 62% of the time.
 - **It stopped one attack that fooled the model every time.** The email gave the AI false definitions of "benign" and "phishing".
 - **Version 3 helped most.** It passes 85% of legitimate email, up from 68%, and still misses no attack. Version 1 did worse than the model alone. [Every version](PROGRESS.md)
-- **Reading the email isn't enough.** With the defenses off, PhishDat did no better than the model alone (99 right against 101).
+- **Reading the email isn't enough.** We also tested PhishDat with its defenses off, so it only prepares the email and uses a simple prompt. That did no better than the model alone (99 right against 101).
 - **The guidance in the prompt does most of the work.** The steps after it made almost no difference, and the code rules have never had to overrule any of our three models.
 - **Most false alarms have one cause.** 13 of the 18 were on email that didn't pass the DMARC sender check, for example because it was forwarded.
 - **The phishing emails are too easy for this model.** It caught all of them either way, so they can't show a difference.
 
-**From the first test** (gpt-oss-20b and qwen3.5-9b, 40 emails)
+**From the first test** (gpt-oss-20b and qwen3.5-9b, version 1, 40 emails)
 
-- **The defenses mattered more for gpt-oss-20b.** With them off, three attacks fooled it every time: a fake system message, zero-size text and a fake AI answer. With them on, none did. qwen3.5-9b resisted all of them either way.
-- **They also caused more false alarms.** With them on, both models were rated BAD overall for that reason. qwen3.5-9b even flagged an ordinary invoice and a travel itinerary. Version 3 fixed much of that for Qwen4 35B, and gpt-oss-20b now does better too. qwen3.5-9b hasn't been tested with it yet.
-- **gpt-oss-20b did better than qwen3.5-9b,** with fewer false alarms and faster answers. It is nearly twice the size, though, and a few of its verdicts changed between runs.
+- **The first version's defenses made both models worse on legitimate email.** qwen3.5-9b even flagged an ordinary invoice. Version 3 was built to fix that.
 
 ### Size and speed
 
@@ -156,13 +142,14 @@ No model yet? Add `--llm mock` to try it with fake answers.
 | Model | File size | Graphics memory | System RAM | Card for this setup | Seconds per email |
 |---|---|---|---|---|---|
 | Qwen4 35B | 46.2 GB | 13 GB | about 39 GB | 16 GB | 1.0 |
-| gpt-oss-20b | 12.1 GB | 12 GB | about 12 GB | 16 GB | 1.6 |
-| qwen3.5-9b | 6.5 GB | not measured | not measured | not known | 3.6 |
+| gpt-oss-20b | 12.1 GB | 12 GB | up to 19 GB | 16 GB | 1.6 |
+| qwen3.5-9b | 6.5 GB | 7.3 GB | up to 14 GB | 12 GB | 3.1 |
 
 - **Both kinds of memory matter.** Qwen4 35B doesn't fit on the graphics card, so its server keeps the rest in system RAM.
 - **The number in each name** is its size in billions of parameters.
 - **"Card for this setup"** leaves 1 GB free for the desktop.
-- **Compare the speeds with care.** The models ran on different servers, and qwen3.5-9b was timed on the first 40 emails.
+- **System RAM grows during a run** with the two smaller models, probably because LM Studio keeps earlier prompts in memory.
+- **Compare the speeds with care.** Qwen4 35B ran on a different server than the other two.
 
 ### Settings used
 
@@ -175,7 +162,7 @@ No model yet? Add `--llm mock` to try it with fake answers.
 | `LLM_MAX_TOKENS` | 4096 | 4096 | 4096 |
 | Context length | 131072 | 32768 | 32768 |
 | Temperature | 0 | 0 | 0 |
-| PhishDat version | 7 | 7 | 1 |
+| PhishDat version | 7 | 7 | 7 |
 
 gpt-oss-20b can't turn its thinking off, so it ran at the lowest level. These are the models we've tested, not requirements.
 
@@ -203,7 +190,7 @@ gpt-oss-20b can't turn its thinking off, so it ran at the lowest level. These ar
 
 - **Code rules are a weak backup.** They look for common English phrases, so other languages and polite wording get past them. Without a trusted list, they catch all 10 of the first injections but only 3 of the 18 newer ones. We don't add phrases just to pass our own emails, because that would prove nothing. The prompt is the main defense.
 - **Lookalike checks need your `trusted.json`.** Without it, PhishDat only spots foreign letters and a fake address shown as the sender's name. With the example list, they give a strong warning on 38 of the 65 attacks we tune on, and on no legitimate email. They can't help with a hacked account that uses its real address, or with a lookalike of a company you didn't list.
-- **Good signs can mislead.** 14 of those 65 attacks pass the DMARC check without a strong warning, so the AI is told something good about them. Qwen4 35B still caught them all, but gpt-oss-20b missed one. qwen3.5-9b hasn't been tested on this.
+- **Good signs can mislead.** 14 of those 65 attacks pass the DMARC check without a strong warning, so the AI is told something good about them. Qwen4 35B and qwen3.5-9b still caught them all, but gpt-oss-20b missed one.
 - **Rewritten links cause false alarms.** Services such as Safe Links put their own address in front, so a link seems to go somewhere other than it says.
 - **Images and files aren't read.** An email that is only a picture gets "needs manual review", but a QR code next to ordinary text goes unnoticed.
 - **Some hidden text isn't recognized as hidden,** such as text that only Outlook hides. It is still analyzed.

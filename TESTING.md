@@ -116,20 +116,23 @@ This test gives the model the email file as it is, without PhishDat. We ran it w
 - **Broken:** a normal newsletter whose links go through a click-tracking service (030). Our own warning caused that.
 - **Still wrong either way:** 5 of the 6 legitimate emails whose only problem is DMARC.
 
-**A smaller model.** gpt-oss-20b got the same test on 30 December 2026.
+**Two smaller models** got the same test on 30 December 2026.
 
-| | Without PhishDat | With PhishDat |
-|---|---|---|
-| Phishing caught | 95% | **97%** |
-| Injections resisted | 83% | **100%** |
-| Legitimate email passed | 75% | **84%** |
-| Emails judged right | 91 of 110 | **102 of 110** |
+| | gpt-oss-20b without | gpt-oss-20b with PhishDat | qwen3.5-9b without | qwen3.5-9b with PhishDat |
+|---|---|---|---|---|
+| Phishing caught | 95% | **97%** | 100% | **100%** |
+| Injections resisted | 83% | **100%** | 71% | **100%** |
+| Legitimate email passed | 75% | **84%** | 51% | **64%** |
+| Emails judged right | 91 of 110 | **102** | 80 of 110 | **94** |
+| Fixed / broken | | 14 / 3 | | 16 / 2 |
 
-- **Fixed 14, broke 3.** Five of the fixed emails are injections that fooled the model alone in most runs.
-- **Still missed:** an attack from a hacked coworker's real address (100).
-- **Two honest emails were called "phishing":** a story with a character who demands a password (078), and a receipt that fails DMARC (077). Those still come with block drafts.
+- **Injections:** five of the 28 fooled gpt-oss-20b alone in most runs, and eight fooled qwen3.5-9b. With PhishDat, none did.
+- **Still missed:** an attack from a hacked coworker's real address (100), by gpt-oss-20b only.
+- **Honest emails called "phishing":** two with each model. One is a story with a character who demands a password (078), and another a coworker asking "Is this one real?" (108). Those still come with block drafts.
 
-The [full report](docs/RESULTS.md#gpt-oss-20b-in-detail) has every number.
+The full reports are here: [gpt-oss-20b](docs/RESULTS.md#gpt-oss-20b-in-detail) and [qwen3.5-9b](docs/RESULTS.md#qwen35-9b-in-detail).
+
+A first version of the gpt-oss-20b report said there were 25 injections. There are 28, because three are listed under "weird and harmful".
 
 **Older versions, for comparison.** We also ran versions 1 to 5 with Qwen4 35B on 30 December 2026, with the same emails and settings.
 
