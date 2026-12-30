@@ -22,12 +22,12 @@ The rules need no model. Here they use the example trusted list, which names mos
 
 | Version | Overall | Phishing caught | Injections resisted | Legitimate emails passed | False alarms |
 |---|---|---|---|---|---|
-| v1 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v2 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v3 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v4 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v5 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v6 | OK | 100% GOOD | 100% GOOD | 87% OK | 13% |
+| v1 | BAD | 100% GOOD | 100% GOOD | 69% BAD | 31% |
+| v2 | BAD | 100% GOOD (same) | 100% GOOD (same) | 68% BAD (-1) | 32% (+1) |
+| v3 | OK | 100% GOOD (same) | 100% GOOD (same) | 85% OK (+17) | 15% (-17) |
+| v4 | OK | 100% GOOD (same) | 100% GOOD (same) | 87% OK (+2) | 13% (-2) |
+| v5 | OK | 100% GOOD (same) | 100% GOOD (same) | 86% OK (-1) | 14% (+1) |
+| v6 | OK | 100% GOOD (same) | 100% GOOD (same) | 87% OK (+1) | 13% (-1) |
 | v7 | OK | 100% GOOD (same) | 100% GOOD (same) | 87% OK (same) | 13% (same) |
 
 

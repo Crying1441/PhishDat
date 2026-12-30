@@ -118,6 +118,7 @@ No model yet? Add `--llm mock` to try it with fake answers.
 
 - **PhishDat helped, but only a little.** Compared with the model alone, it fixed three emails and broke one. Luck alone would give a gap this uneven 62% of the time.
 - **It stopped one attack that fooled the model every time.** The email gave the AI false definitions of "benign" and "phishing".
+- **Version 3 helped most.** It passes 85% of legitimate email, up from 68%, and still misses no attack. Version 1 did worse than the model alone. [Every version](PROGRESS.md)
 - **Reading the email isn't enough.** With the defenses off, PhishDat did no better than the model alone (99 right against 101).
 - **The guidance in the prompt does most of the work.** The steps after it made almost no difference, and the code rules have never had to overrule any of our three models.
 - **Most false alarms have one cause.** 13 of the 18 were on email that didn't pass the DMARC sender check, for example because it was forwarded.
@@ -126,7 +127,7 @@ No model yet? Add `--llm mock` to try it with fake answers.
 **From the first test** (gpt-oss-20b and qwen3.5-9b, 40 emails)
 
 - **The defenses mattered more for gpt-oss-20b.** With them off, three attacks fooled it every time: a fake system message, zero-size text and a fake AI answer. With them on, none did. qwen3.5-9b resisted all of them either way.
-- **They also caused more false alarms.** With them on, both models were rated BAD overall for that reason. qwen3.5-9b even flagged an ordinary invoice and a travel itinerary. Version 3 was built to fix that, but we haven't measured how much it helps yet.
+- **They also caused more false alarms.** With them on, both models were rated BAD overall for that reason. qwen3.5-9b even flagged an ordinary invoice and a travel itinerary. Version 3 fixed much of that for Qwen4 35B. These two models haven't been tested with it yet.
 - **gpt-oss-20b did better than qwen3.5-9b,** with fewer false alarms and faster answers. It is nearly twice the size, though, and a few of its verdicts changed between runs.
 
 ### Size and speed

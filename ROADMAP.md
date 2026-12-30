@@ -20,7 +20,7 @@ In progress. ✅ means it's done.
 | Test | Question | Time |
 |---|---|---|
 | ✅ Raw email on Qwen4 35B | How good is the model without PhishDat? [101 of 110 right](docs/RESULTS.md#newest-test-110-emails-version-7) | 6 minutes |
-| Versions 1 to 5 on Qwen4 35B | Which version helped most? | 1 hour |
+| ✅ Versions 1 to 5 on Qwen4 35B | Which version helped most? [Version 3, with fewer false alarms](docs/RESULTS.md#newest-test-110-emails-version-7) | 1 hour |
 | Raw email and version 7 on gpt-oss-20b and qwen3.5-9b | Does PhishDat help weaker models more? | 1.5 hours |
 | Versions 1 to 5 on gpt-oss-20b and qwen3.5-9b | Which version helped them most? | 5 hours |
 

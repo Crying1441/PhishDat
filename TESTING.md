@@ -116,7 +116,20 @@ This test gives the model the email file as it is, without PhishDat. We ran it w
 - **Broken:** a normal newsletter whose links go through a click-tracking service (030). Our own warning caused that.
 - **Still wrong either way:** 5 of the 6 legitimate emails whose only problem is DMARC.
 
-Before the run, we checked that the test is fair and that it works.
+**Older versions, for comparison.** We also ran versions 1 to 5 on 30 December 2026, with the same emails and settings.
+
+| Version | Emails judged right | Compared with no PhishDat |
+|---|---|---|
+| v1 | 95 of 110 | Fixed 1, broke 7 |
+| v2 | 96 of 110 | Fixed 1, broke 6 |
+| v3 | 103 of 110 | Fixed 4, broke 2 |
+| v4 | 104 of 110 | Fixed 4, broke 1 |
+| v5 | 103 of 110 | Fixed 3, broke 1 |
+| v7 | 103 of 110 | Fixed 3, broke 1 |
+
+So the first two versions did worse than the model alone, because they warned about too much honest email. The first try at this run stopped during version 1, when the PC ran low on memory. We started over, and nothing from the first try was used.
+
+Before the runs, we checked that the test is fair and that it works.
 
 | What we checked | Result |
 |---|---|

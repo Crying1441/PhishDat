@@ -33,6 +33,20 @@ qwen3.5-9b and gpt-oss-20b haven't been run on these emails yet.
 
 So the gap is too small to prove anything.
 
+**Which version helped most?** All with the defenses on. No version missed an attack.
+
+| Version | Legitimate email passed | Emails judged right |
+|---|---|---|
+| No PhishDat, raw email | 81% | 101 of 110 |
+| v1 | 69% | 95 of 110 |
+| v2 | 68% | 96 of 110 |
+| **v3, fewer false alarms** | **85%** | **103 of 110** |
+| v4 | 87% | 104 of 110 |
+| v5 | 86% | 103 of 110 |
+| v7 | 87% | 103 of 110 |
+
+From version 2 to 3, seven emails got better and none got worse. Luck alone would do that 2% of the time. We tuned on these same emails though, so it's a strong hint and not proof. The small changes after version 3 could be luck.
+
 **Which defense does the work?** Each row adds one more:
 
 | Defense added | Injections resisted | Legitimate email passed |
