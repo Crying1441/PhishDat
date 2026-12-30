@@ -4,10 +4,11 @@
 
 ## Where we stand
 
-With Qwen4 35B, PhishDat judged 103 of 110 emails right. The same model without PhishDat got 101.
+With Qwen4 35B, PhishDat judged 103 of 110 emails right. The same model without PhishDat got 101. The smaller gpt-oss-20b went from 91 to 102.
 
-- **The gap is too small to prove anything.** Luck alone would give a gap like this 62% of the time.
-- **All 7 mistakes were legitimate emails called "suspicious".** No attack was missed.
+- **The gap with Qwen4 is too small to prove anything.** Luck alone would give a gap like this 62% of the time.
+- **With gpt-oss-20b, luck is unlikely (1%).** It still isn't proof, because we tuned on these emails.
+- **All 7 of Qwen4's mistakes were legitimate emails called "suspicious".** It missed no attack. gpt-oss-20b missed one.
 - **Two of them came from our own warnings.** The model had both right until our code added them.
 - **There are gaps after the verdict too,** such as next steps that don't fit the attack. The block drafts and the queries are already fixed (steps 1 and 2).
 
@@ -21,7 +22,8 @@ In progress. ✅ means it's done.
 |---|---|---|
 | ✅ Raw email on Qwen4 35B | How good is the model without PhishDat? [101 of 110 right](docs/RESULTS.md#newest-test-110-emails-version-7) | 6 minutes |
 | ✅ Versions 1 to 5 on Qwen4 35B | Which version helped most? [Version 3, with fewer false alarms](docs/RESULTS.md#newest-test-110-emails-version-7) | 1 hour |
-| Raw email and version 7 on gpt-oss-20b and qwen3.5-9b | Does PhishDat help weaker models more? | 1.5 hours |
+| ✅ Raw email and version 7 on gpt-oss-20b | Does PhishDat help weaker models more? [Yes, this one: from 91 to 102 of 110 right](docs/RESULTS.md#gpt-oss-20b-in-detail) | 45 minutes |
+| Raw email and version 7 on qwen3.5-9b | Does it help this one too? | 1.5 to 2 hours |
 | Versions 1 to 5 on gpt-oss-20b and qwen3.5-9b | Which version helped them most? | 5 hours |
 
 **How the raw email test works:** the model gets the email file as it is, with the same simple prompt. PhishDat is left out completely. In the older "defenses off" test, PhishDat's reader still prepared the email.
@@ -78,7 +80,7 @@ We publish the result either way.
 | The 60 held-back emails | One run, at the very end |
 | The drafted queries | A run in Defender. They already [work in Microsoft's query engine](TESTING.md#better-defender-queries), but only with fake data |
 
-At today's gap to the raw email, we'd need about 900 new emails. A bigger gap needs fewer.
+At Qwen4's gap to the raw email, we'd need about 900 new emails. A bigger gap needs fewer.
 
 ## Not now
 
