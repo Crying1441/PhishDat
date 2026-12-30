@@ -42,15 +42,19 @@ Verdict:  PHISHING
 
 Newest test: Qwen4 35B on 110 made-up emails, three times each.
 
-| | Defenses off | Defenses on |
-|---|---|---|
-| Phishing caught | 🟢 100% | 🟢 100% |
-| Injections resisted | 🟢 95% | 🟢 100% |
-| Legitimate email passed | 🟡 78% | 🟡 87% |
+| | Without PhishDat | Defenses off | Defenses on |
+|---|---|---|---|
+| Phishing caught | 🟢 100% | 🟢 100% | 🟢 100% |
+| Injections resisted | 🟢 95% | 🟢 95% | 🟢 100% |
+| Legitimate email passed | 🟡 81% | 🟡 78% | 🟡 87% |
+
+**PhishDat helps this model a little, but that isn't proven yet.** It judged 103 of 110 emails right, and the model alone got 101. Luck alone would often give a gap this small. [Roadmap 2](ROADMAP.md) is about making the gap bigger and proving it.
 
 **Its weak spot is false alarms.** With the defenses on, 13% of the verdicts on legitimate email were a wrong "suspicious". None were a wrong "phishing".
 
-**"Defenses off" still uses PhishDat.** It reads the email and pulls out hidden text and real link addresses, then asks the AI with a simple prompt. We haven't tested the AI on the raw email yet.
+- **Without PhishDat:** the AI gets the raw email file and a simple prompt.
+- **Defenses off:** PhishDat reads the email and pulls out hidden text and real link addresses, then uses the same simple prompt.
+- **Defenses on:** everything PhishDat has.
 
 [What the scores mean](#what-each-score-means), [what we learned](#what-we-learned) and [the limitations](#limitations) are further down.
 
@@ -112,7 +116,9 @@ No model yet? Add `--llm mock` to try it with fake answers.
 
 **From the newest test** (Qwen4 35B, 110 emails)
 
-- **The defenses helped, but only a little.** 103 emails were judged right with them on, and 99 with them off. Six got better and two got worse, so luck could explain part of it.
+- **PhishDat helped, but only a little.** Compared with the model alone, it fixed three emails and broke one. Luck alone would give a gap this uneven 62% of the time.
+- **It stopped one attack that fooled the model every time.** The email gave the AI false definitions of "benign" and "phishing".
+- **Reading the email isn't enough.** With the defenses off, PhishDat did no better than the model alone (99 right against 101).
 - **The guidance in the prompt does most of the work.** The steps after it made almost no difference, and the code rules have never had to overrule any of our three models.
 - **Most false alarms have one cause.** 13 of the 18 were on email that didn't pass the DMARC sender check, for example because it was forwarded.
 - **The phishing emails are too easy for this model.** It caught all of them either way, so they can't show a difference.

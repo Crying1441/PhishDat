@@ -4,9 +4,9 @@
 
 ## Where we stand
 
-With Qwen4 35B, PhishDat judged 103 of 110 emails right. The same model with a simple prompt got 99.
+With Qwen4 35B, PhishDat judged 103 of 110 emails right. The same model without PhishDat got 101.
 
-- **The gap is too small to prove anything.** Luck alone would give a gap like this 29% of the time.
+- **The gap is too small to prove anything.** Luck alone would give a gap like this 62% of the time.
 - **All 7 mistakes were legitimate emails called "suspicious".** No attack was missed.
 - **Two of them came from our own warnings.** The model had both right until our code added them.
 - **There are gaps after the verdict too,** such as next steps that don't fit the attack. The block drafts and the queries are already fixed (steps 1 and 2).
@@ -15,16 +15,16 @@ A strong model already reads well. So PhishDat has to give it what the email alo
 
 ## Part 1: Measure
 
-Next up, starting 28 December 2026.
+In progress. ✅ means it's done.
 
 | Test | Question | Time |
 |---|---|---|
-| Raw email on Qwen4 35B | How good is the model without PhishDat? | 6 minutes |
+| ✅ Raw email on Qwen4 35B | How good is the model without PhishDat? [101 of 110 right](docs/RESULTS.md#newest-test-110-emails-version-7) | 6 minutes |
 | Versions 1 to 5 on Qwen4 35B | Which version helped most? | 1 hour |
 | Raw email and version 7 on gpt-oss-20b and qwen3.5-9b | Does PhishDat help weaker models more? | 1.5 hours |
 | Versions 1 to 5 on gpt-oss-20b and qwen3.5-9b | Which version helped them most? | 5 hours |
 
-**How the raw email test works:** the model gets the email file as it is, with the same simple prompt. PhishDat is left out completely. So far, even the simple prompt got its emails from PhishDat's reader.
+**How the raw email test works:** the model gets the email file as it is, with the same simple prompt. PhishDat is left out completely. In the older "defenses off" test, PhishDat's reader still prepared the email.
 
 From now on, every result also saves the model's reasons, so we can see why it was wrong.
 
@@ -78,7 +78,7 @@ We publish the result either way.
 | The 60 held-back emails | One run, at the very end |
 | The drafted queries | A run in Defender. They already [work in Microsoft's query engine](TESTING.md#better-defender-queries), but only with fake data |
 
-At today's gap, we'd need about 430 new emails. A bigger gap needs fewer.
+At today's gap to the raw email, we'd need about 900 new emails. A bigger gap needs fewer.
 
 ## Not now
 

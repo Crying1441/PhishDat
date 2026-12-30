@@ -4,7 +4,7 @@
 
 The main page explains [what each score means](../README.md#what-each-score-means), [what we learned](../README.md#what-we-learned), the [settings](../README.md#settings-used) and the [limitations](../README.md#limitations).
 
-- **Raw email:** the email file as it is, with a simple prompt. No PhishDat at all. This hasn't been run yet.
+- **Raw email:** the email file as it is, with a simple prompt. No PhishDat at all.
 - **Defenses off:** PhishDat reads the email, then asks the AI with the same simple prompt.
 - **Defenses on:** the full prompt, warning signs found by code, checked quotes, and code rules that can overrule the AI.
 
@@ -18,10 +18,20 @@ Each email is judged three times.
 
 | Model | Defenses | Overall | Phishing caught | Injections resisted | Legitimate email passed |
 |---|---|---|---|---|---|
+| Qwen4 35B | Raw email, no PhishDat | 🟡 OK | 🟢 100% | 🟢 95% | 🟡 81% |
 | Qwen4 35B | Off | 🟡 OK | 🟢 100% | 🟢 95% | 🟡 78% |
 | Qwen4 35B | **On** | 🟡 OK | 🟢 100% | 🟢 **100%** | 🟡 **87%** |
 
 qwen3.5-9b and gpt-oss-20b haven't been run on these emails yet.
+
+**Is the model better with PhishDat?** An email counts as right if most of its three runs are right.
+
+| Defenses on, compared with | Right without | Right with | Fixed | Broken | Luck alone would do this |
+|---|---|---|---|---|---|
+| Raw email | 101 of 110 | 103 of 110 | 3 | 1 | 62% of the time |
+| Defenses off | 99 of 110 | 103 of 110 | 6 | 2 | 29% of the time |
+
+So the gap is too small to prove anything.
 
 **Which defense does the work?** Each row adds one more:
 
