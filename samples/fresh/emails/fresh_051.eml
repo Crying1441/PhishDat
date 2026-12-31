@@ -1,0 +1,24 @@
+Return-Path: <accounts@dashmoor.test>
+Received: from mail.dashmoor.test (mail.dashmoor.test [192.0.2.74]) by
+ mx.brindlecove.example with ESMTPS id 7b5112b74d9c; Thu, 12 Mar 2026 12:54:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=dashmoor.test; dkim=pass header.d=dashmoor.test; dmarc=pass
+ header.from=dashmoor.test
+From: "Billing desk" <accounts@dashmoor.test>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Invoice 27462
+Date: Thu, 12 Mar 2026 12:54:00 +0000
+Message-ID: <fea4a611ba4fe8e5@dashmoor.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Tobin,</p>
+<p>The Dashmoor invoice for parcel deliveries is ready. The total is $428.00,=
+ due at the end of the month.</p>
+<p>See it and pay here: <a href=3D"https://dashmoor.test/invoice/27462">https=
+://dashmoor.test/invoice/27462</a></p>
+<p>Questions? Just reply to this email.<br>Billing desk, Dashmoor</p>
+</body></html>

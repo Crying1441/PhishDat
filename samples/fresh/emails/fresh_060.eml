@@ -1,0 +1,24 @@
+Return-Path: <havel.islop@briskdell.test>
+Received: from mail.briskdell.test (mail.briskdell.test [198.51.100.105]) by
+ mx.brindlecove.example with ESMTPS id 1a0b64ec0d3b; Wed, 25 Mar 2026 04:07:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=briskdell.test; dkim=none header.d=briskdell.test; dmarc=none
+ header.from=briskdell.test
+From: "Havel Islop" <havel.islop@briskdell.test>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Order 62518: our mistake
+Date: Wed, 25 Mar 2026 04:07:00 +0000
+Message-ID: <0c3d18754d3cb8c1@briskdell.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Mara,</p>
+<p>Our bookkeeper sent you $2328 too much for order 62518. Your bank may not =
+show it yet.</p>
+<p>Please send $2328 back today to our other account, which I will give you b=
+y reply. We need it for wages.</p>
+<p>Havel Islop<br>Briskdell Print</p>
+</body></html>

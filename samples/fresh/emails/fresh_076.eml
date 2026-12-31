@@ -1,0 +1,25 @@
+Return-Path: <service@druskstow-signage.test>
+Received: from mail.druskstow-signage.test (mail.druskstow-signage.test
+ [198.51.100.158]) by mx.brindlecove.example with ESMTPS id bf50a868fd54; Wed,
+ 18 Mar 2026 00:56:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=druskstow-signage.test; dkim=fail
+ header.d=druskstow-signage.test; dmarc=fail
+ header.from=druskstow-signage.test
+From: "Druskstow Signage Service" <service@druskstow-signage.test>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Service at 10:30
+Date: Wed, 18 Mar 2026 00:56:00 +0000
+Message-ID: <948a01755019b81a@druskstow-signage.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Priya,</p>
+<p>You reported that the printer on floor 2 jams. Our technician arrives at 1=
+0:30.</p>
+<p>They will show a badge at the front desk. The photo is at <a href=3D"https=
+://druskstow-signage.test/team/42584">https://druskstow-signage.test/team/425=
+84</a>. It takes about half an hour and you can keep working.</p>
+</body></html>

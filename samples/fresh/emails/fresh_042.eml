@@ -1,0 +1,25 @@
+Return-Path: <service@nimbholt-print.example>
+Received: from mail.nimbholt-print.example (mail.nimbholt-print.example
+ [192.0.2.56]) by mx.brindlecove.example with ESMTPS id a1cc53c4c3fb; Fri, 06
+ Mar 2026 17:06:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=nimbholt-print.example; dkim=pass
+ header.d=nimbholt-print.example; dmarc=pass
+ header.from=nimbholt-print.example
+From: "Nimbholt Print Service" <service@nimbholt-print.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Service at 15:15
+Date: Fri, 06 Mar 2026 17:06:00 +0000
+Message-ID: <431acc175b265af9@nimbholt-print.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Priya,
+
+It is time for the yearly check of your coffee machine. Our technician arrive=
+s at 15:15.
+
+They will show a badge at the front desk. The photo is at https://nimbholt-pr=
+int.example/team/90629. You don't have to be there, and we don't need your co=
+mputer.

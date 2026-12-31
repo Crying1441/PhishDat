@@ -1,0 +1,25 @@
+Return-Path: <support@thrimquay.test>
+Received: from mail.thrimquay.test (mail.thrimquay.test [192.0.2.236]) by
+ mx.brindlecove.example with ESMTPS id 9e85134cc67e; Wed, 11 Mar 2026 05:40:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=thrimquay.test; dkim=pass header.d=thrimquay.test; dmarc=pass
+ header.from=thrimquay.test
+From: "Thrimquay Joinery Support" <support@thrimquay.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Shortcuts for your new screen
+Date: Wed, 11 Mar 2026 05:40:00 +0000
+Message-ID: <c91829401836f8b8@thrimquay.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Hollis,</p>
+<p>Here are the shortcuts from the training.</p>
+<p>1. Hold the Windows key and press L to lock your screen.<br>2. Hold the Wi=
+ndows key and press an arrow to move a window.<br>3. Press Ctrl and Z to undo=
+.</p>
+<p>The full list is at <a href=3D"https://thrimquay.test/help/86733">https://=
+thrimquay.test/help/86733</a>. Print it if you like.</p>
+</body></html>

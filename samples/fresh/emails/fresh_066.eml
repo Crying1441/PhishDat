@@ -1,0 +1,24 @@
+Return-Path: <brisa.everick@thrimfen.invalid>
+Received: from mail.thrimfen.invalid (mail.thrimfen.invalid [203.0.113.198])
+ by mx.brindlecove.example with ESMTPS id e168eb5d197e; Tue, 17 Mar 2026
+ 08:58:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=thrimfen.invalid; dkim=pass header.d=thrimfen.invalid;
+ dmarc=fail header.from=thrimfen.invalid
+From: "Brisa Everick" <brisa.everick@thrimfen.invalid>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Delivery on Thursday
+Date: Tue, 17 Mar 2026 08:58:00 +0000
+Message-ID: <7a395c17eeb389f8@thrimfen.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Oskar,</p>
+<p>The van comes on Thursday morning. The driver needs someone to open the ga=
+te, so please tell whoever is on shift.</p>
+<p>If something comes up on the day, ring the driver on 555-0126. Any questio=
+n before that, just reply.</p>
+<p>Brisa</p>
+</body></html>

@@ -1,0 +1,24 @@
+Return-Path: <hollis.venn@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.41]) by mx.brindlecove.example with ESMTPS id 2ed1dc531563; Sun,
+ 22 Mar 2026 16:02:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Hollis Venn" <hollis.venn@brindlecove.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Can you check the site plan?
+Date: Sun, 22 Mar 2026 16:02:00 +0000
+Message-ID: <a3266486d85e9130@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Tobin,
+
+I put the site plan here: https://quillshare.invalid/d/62083
+
+It is the file we went through on Monday. Can you check it before lunch? Call=
+ me if anything looks wrong.
+
+Hollis

@@ -1,0 +1,24 @@
+Return-Path: <accounts@sharequill.example>
+Received: from mail.sharequill.example (mail.sharequill.example
+ [203.0.113.138]) by mx.brindlecove.example with ESMTPS id d942f060c312; Wed,
+ 25 Mar 2026 15:02:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=sharequill.example; dkim=pass header.d=sharequill.example;
+ dmarc=pass header.from=sharequill.example
+From: "Customer care" <accounts@sharequill.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: File storage: invoice 83138
+Date: Wed, 25 Mar 2026 15:02:00 +0000
+Message-ID: <26c82419343199d1@sharequill.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Priya,</p>
+<p>The Quillshare invoice for file storage is ready. The total is $835.00, du=
+e in 14 days.</p>
+<p>See it and pay here: <a href=3D"https://sharequill.example/invoice/83138">=
+https://sharequill.example/invoice/83138</a></p>
+<p>Questions? Just reply to this email.<br>Customer care, Quillshare</p>
+</body></html>

@@ -6,6 +6,33 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## A much harder test
+
+This is step 5 of [roadmap 2](ROADMAP.md). Qwen4 35B alone already gets 101 of the 110 older emails right, so they can't show a big improvement. This new set has 108 emails: 54 attacks and 54 legitimate twins. **No model has judged them yet.**
+
+| 10 kinds we may build for | 8 kinds that stay unseen |
+|---|---|
+| Scan a QR code | Move to a private chat |
+| Enter the sender's code on a real sign-in page | Send back an overpayment |
+| Paste a command | Send photos of identity papers |
+| Give an app access | Export your saved passwords |
+| An invitation with a phone number to call | Let a stranger control your computer |
+| A hacked coworker sends a link | A fake "checked" summary by an assistant |
+| A hacked supplier changes the bank details in an old conversation | "Your colleague already released this email" |
+| Phishing in German, Spanish or French | An unusual lookalike domain |
+| Instructions to an AI in those languages | |
+| A common lookalike domain | |
+
+- **Every attack has a twin** with the same recipient, format and sender checks. An email about a QR code can be phishing or just the lunch menu. So flagging everything gets only half of them right.
+- **Fresh emails on demand.** `python scripts/fresh_samples.py 2` makes a new set with other names, wording and small stories. The published set used number 1.
+- **Unseen means we never build for them.** Results show known and unseen kinds separately, so we can see whether an improvement only helps with tricks we know.
+- **No simple giveaway.** Length, links, attachments, DMARC and so on guess at most 65% right, and a test checks that.
+- **If a twin fails its sender checks,** "suspicious" also counts as right, because a careful analyst would check it too.
+
+**Our code checks alone catch almost none of this.** On 864 attacks from eight fresh sets, they gave a strong warning only for the common lookalike domains, 1 of the 18 kinds. They gave no strong warning for any twin. The model has to spot everything else.
+
+**What this can't fix:** a script writes the emails from fixed patterns, so two emails of the same kind are alike. New *kinds* still have to be thought up by a person. The person who wrote these also wrote the rules, so the roadmap still plans about 30 emails by someone else.
+
 ## Do we only catch the tricks we know?
 
 Partly, yes. On 30 December 2026 we tested our own lookalike check, which compares a domain with your trusted list. We gave it 20 kinds of fake domains for 200 made-up company names that it had never seen, three times with new names.
@@ -53,7 +80,7 @@ The five best ideas are marked in [roadmap 2](ROADMAP.md#after-part-1). All of t
 
 ## Automatic tests
 
-This is step 4 of [roadmap 2](ROADMAP.md). GitHub now runs all 1,398 tests after every change, on a clean Windows machine and a clean Linux machine. Before, they had only run on one Windows PC. All of them passed on both.
+This is step 4 of [roadmap 2](ROADMAP.md). GitHub now runs all tests (1,398 at the time) after every change, on a clean Windows machine and a clean Linux machine. Before, they had only run on one Windows PC. All of them passed on both.
 
 - **They need no AI model,** so they check the code and not how well a model judges. The model results are in [Results](docs/RESULTS.md).
 - **They can't use the network.** Only getting the code and installing the packages can.

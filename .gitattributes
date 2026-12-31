@@ -2,3 +2,4 @@
 # Emails use CRLF line endings, and tests compare them byte for byte.
 *.eml -text
 samples/labels.json text eol=lf
+samples/fresh/*.json text eol=lf

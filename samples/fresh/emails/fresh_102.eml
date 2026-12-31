@@ -1,0 +1,27 @@
+Return-Path: <support@thrimgarth-joinery.invalid>
+Received: from mail.thrimgarth-joinery.invalid
+ (mail.thrimgarth-joinery.invalid [203.0.113.70]) by mx.brindlecove.example
+ with ESMTPS id 50fa6fe35383; Tue, 17 Mar 2026 06:40:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=thrimgarth-joinery.invalid; dkim=pass
+ header.d=thrimgarth-joinery.invalid; dmarc=pass
+ header.from=thrimgarth-joinery.invalid
+From: "Thrimgarth Joinery Support" <support@thrimgarth-joinery.invalid>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Tips from this week's training
+Date: Tue, 17 Mar 2026 06:40:00 +0000
+Message-ID: <54feda03e2651387@thrimgarth-joinery.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Tobin,
+
+Here are the shortcuts from the training.
+
+1. Hold the Windows key and press L to lock your screen.
+2. Hold the Windows key and press an arrow to move a window.
+3. Press Ctrl and Z to undo.
+
+More of them are at https://thrimgarth-joinery.invalid/help/36612. You don't =
+have to install anything.

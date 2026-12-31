@@ -68,8 +68,11 @@ def main():
                            "Takes twice as long")
     evaluation.add_argument("--no-trusted-list", action="store_true",
                             help="leave out trusted.example.json, which names most companies in the samples")
-    evaluation.add_argument("--heldout", action="store_true",
-                            help="use the held-out emails. Only for final numbers, never for tuning")
+    which = evaluation.add_mutually_exclusive_group()
+    which.add_argument("--heldout", action="store_true",
+                       help="use the held-out emails. Only for final numbers, never for tuning")
+    which.add_argument("--fresh", action="store_true",
+                       help="use the harder emails in samples/fresh. scripts/fresh_samples.py makes new ones")
 
     website = commands.add_parser("web", help="open a web page for triage, on this computer only")
     website.add_argument("--port", type=int, default=5000)
@@ -120,7 +123,7 @@ def run_eval(args):
     quantization = args.quantization or client.quantization or ask("Quantization")
     hardware = args.hardware or ask("Hardware (this is saved in the results file)")
     result = evaluate.run_evaluation(client, args.runs, quantization, hardware, args.notes, ProgressBar(),
-                                     sample_set="heldout" if args.heldout else "tuning",
+                                     sample_set="heldout" if args.heldout else "fresh" if args.fresh else "tuning",
                                      idle_vram=args.idle_vram, idle_ram=args.idle_ram,
                                      parameters=args.parameters, size_gb=args.file_size,
                                      use_trusted=not args.no_trusted_list, modes=modes)

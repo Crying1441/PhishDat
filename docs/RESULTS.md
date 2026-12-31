@@ -190,6 +190,7 @@ Each saved result also holds the model's reasons, so you can see why it got an e
 | `--no-trusted-list` | Leaves out the example trusted list, which names most companies in the emails |
 | `--idle-vram 1.7 --idle-ram 18.5` | Measures the memory a model needs, as explained below |
 | `--quantization`, `--parameters`, `--file-size` | Adds model details your server doesn't report |
+| `--fresh` | Uses the 108 [harder emails](../TESTING.md#a-much-harder-test) instead |
 | `--heldout` | Uses the 60 held-back emails. Only for final scores, never for tuning |
 
 **Measuring memory:** before you load the model, note the memory in use in GB, from Task Manager's Performance tab. Graphics memory needs an NVIDIA card. Other programs count too, so don't open or close any during the run. That is why our saved Qwen4 35B runs say 41 to 42 GB of system RAM, although the server itself used 39 GB.
@@ -220,4 +221,4 @@ Version 6 needs no run of its own, because it judges emails exactly like version
 **Added for [roadmap 2](../ROADMAP.md),** after the first results with Qwen4 35B:
 
 7. The raw email test is new. It uses the same emails, settings and three runs per email.
-8. New features are tuned only on the 110 emails, never on the new or held-back ones.
+8. New features are tuned only on the 110 emails and on the known tricks in `samples/fresh`. Never on the unseen tricks, the emails for the final proof or the held-back ones. Known and unseen tricks are always reported separately.

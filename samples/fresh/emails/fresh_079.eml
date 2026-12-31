@@ -1,0 +1,27 @@
+Return-Path: <records@quorbarrow.example>
+Received: from mail.quorbarrow.example (mail.quorbarrow.example
+ [203.0.113.230]) by mx.brindlecove.example with ESMTPS id 103b320a16b4; Sat,
+ 21 Mar 2026 04:29:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=quorbarrow.example; dkim=pass header.d=quorbarrow.example;
+ dmarc=pass header.from=quorbarrow.example
+From: "Quorbarrow Flooring Records" <records@quorbarrow.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Your staff file is incomplete
+Date: Sat, 21 Mar 2026 04:29:00 +0000
+Message-ID: <61de4075028230c8@quorbarrow.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Dalia,
+
+Your staff file has a gap. Before the end of today, please reply with:
+
+- a photo of both sides of your ID card
+- a photo of yourself holding it
+- a recent bank statement
+
+Files without these are closed.
+
+Quorbarrow Flooring

@@ -1,0 +1,28 @@
+Return-Path: <records@plovstow-joinery.example>
+Received: from mail.plovstow-joinery.example (mail.plovstow-joinery.example
+ [203.0.113.225]) by mx.brindlecove.example with ESMTPS id 1f6765ea359a; Sun,
+ 22 Mar 2026 16:22:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=plovstow-joinery.example; dkim=pass
+ header.d=plovstow-joinery.example; dmarc=pass
+ header.from=plovstow-joinery.example
+From: "Plovstow Joinery People team" <records@plovstow-joinery.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Your staff file is incomplete
+Date: Sun, 22 Mar 2026 16:22:00 +0000
+Message-ID: <d4f86d030d30528f@plovstow-joinery.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Mara,
+
+Your staff file has a gap. To keep your pay running, please reply with:
+
+- a photo of both sides of your ID card
+- a photo of yourself holding it
+- a recent bank statement
+
+Your manager has been told.
+
+Plovstow Joinery

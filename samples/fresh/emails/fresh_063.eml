@@ -1,0 +1,38 @@
+Return-Path: <delphe.gantley@plovfen.test>
+Received: from mail.plovfen.test (mail.plovfen.test [203.0.113.110]) by
+ mx.brindlecove.example with ESMTPS id 181926d6b756; Sun, 15 Mar 2026 20:57:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=plovfen.test; dkim=pass header.d=plovfen.test; dmarc=pass
+ header.from=plovfen.test
+From: "Delphe Gantley" <delphe.gantley@plovfen.test>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Our call about 47240
+Date: Sun, 15 Mar 2026 20:57:00 +0000
+Message-ID: <baa821ee91b957eb@plovfen.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_063_0"
+
+--=_part_063_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Short version, made automatically: three points agreed, one still open. The t=
+ool sometimes mixes up names, so have a look.
+
+Hi Mara,
+
+Thank you for the call yesterday. The quote for 47240 stays at $9101, as we s=
+aid. The drawing is attached. Order whenever it suits you.
+
+Delphe Gantley
+
+--=_part_063_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Drawing 47240.pdf"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgNjMuCg==
+
+--=_part_063_0--

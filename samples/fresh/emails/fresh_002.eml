@@ -1,0 +1,25 @@
+Return-Path: <hello@obberdell.invalid>
+Received: from mail.obberdell.invalid (mail.obberdell.invalid
+ [198.51.100.106]) by mx.brindlecove.example with ESMTPS id 1002a87de5ea; Fri,
+ 27 Mar 2026 00:07:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=obberdell.invalid; dkim=pass header.d=obberdell.invalid;
+ dmarc=fail header.from=obberdell.invalid
+From: "Obberdell Reader" <hello@obberdell.invalid>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: You disconnected Obberdell Reader
+Date: Fri, 27 Mar 2026 00:07:00 +0000
+Message-ID: <23e0b9ad5f9c87f1@obberdell.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Oskar,</p>
+<p>You disconnected Obberdell Reader on Monday, as you asked. It can't read a=
+nything of yours any more.</p>
+<p>What each permission means: <a href=3D"https://obberdell.invalid/permissio=
+ns/32280">https://obberdell.invalid/permissions/32280</a></p>
+<p>There is nothing you need to do. If you want it back one day, you can star=
+t from your own settings.</p>
+</body></html>

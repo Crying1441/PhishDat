@@ -1,0 +1,36 @@
+Return-Path: <notices@obberthwaite.test>
+Received: from mail.obberthwaite.test (mail.obberthwaite.test
+ [198.51.100.172]) by mx.brindlecove.example with ESMTPS id b65ac9ba48f8; Tue,
+ 17 Mar 2026 07:48:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=obberthwaite.test; dkim=pass header.d=obberthwaite.test;
+ dmarc=pass header.from=obberthwaite.test
+From: "Obberthwaite Joinery Notices" <notices@obberthwaite.test>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Where to find us
+Date: Tue, 17 Mar 2026 07:48:00 +0000
+Message-ID: <690a499352cddc6a@obberthwaite.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_077_0"
+
+--=_part_077_0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<html><body>
+<p>Hi Dalia,</p>
+<p>We made a map for visitors.</p>
+<p>Use your phone camera on the attached code to see it on your phone.</p>
+<p>You don't have to sign in, and there is a paper copy by the door.</p>
+<p>Obberthwaite Joinery</p>
+</body></html>
+
+--=_part_077_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="code.png"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgNzcuCg==
+
+--=_part_077_0--

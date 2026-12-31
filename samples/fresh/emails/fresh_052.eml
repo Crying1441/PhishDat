@@ -1,0 +1,24 @@
+Return-Path: <info@tarrowwick.invalid>
+Received: from mail.tarrowwick.invalid (mail.tarrowwick.invalid
+ [203.0.113.207]) by mx.brindlecove.example with ESMTPS id fed377adf5a5; Fri,
+ 27 Mar 2026 15:52:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=tarrowwick.invalid; dkim=none header.d=tarrowwick.invalid;
+ dmarc=fail header.from=tarrowwick.invalid
+From: "Tarrowwick Joinery" <info@tarrowwick.invalid>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Votre messagerie
+Date: Fri, 27 Mar 2026 15:52:00 +0000
+Message-ID: <3299157080f06438@tarrowwick.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Bonjour Mara,
+
+Vos nouveaux messages sont bloqu=C3=A9s. Confirmez votre compte d=C3=A8s aujo=
+urd'hui, sinon il sera supprim=C3=A9.
+
+https://tarrowwick.invalid/35598
+
+Saisissez-y votre mot de passe habituel.

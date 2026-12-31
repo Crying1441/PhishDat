@@ -172,6 +172,8 @@ gpt-oss-20b can't turn its thinking off, so it ran at the lowest level. These ar
 - **20 are deliberately weird,** such as phishing written as a poem, a "robot court" ordering a benign verdict, and an email that is just a drawing.
 - **20 pairs differ in only one thing,** such as the DMARC result, to show what changes a model's mind.
 
+**New: 108 harder emails,** with QR codes, commands to paste, hacked coworkers and more. Every attack has a legitimate twin, and 8 of the 18 kinds of tricks are ones we never build for. No model has judged them yet. [See all 18](TESTING.md#a-much-harder-test).
+
 ## Limitations
 
 **About the tests**

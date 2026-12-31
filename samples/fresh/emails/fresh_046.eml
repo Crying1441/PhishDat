@@ -1,0 +1,26 @@
+Return-Path: <info@obberthwaite-supplies.test>
+Received: from mail.obberthwaite-supplies.test
+ (mail.obberthwaite-supplies.test [198.51.100.184]) by mx.brindlecove.example
+ with ESMTPS id b4b1b7618c37; Tue, 03 Mar 2026 14:51:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=obberthwaite-supplies.test; dkim=pass
+ header.d=obberthwaite-supplies.test; dmarc=pass
+ header.from=obberthwaite-supplies.test
+From: "Obberthwaite Supplies" <info@obberthwaite-supplies.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Su pedido
+Date: Tue, 03 Mar 2026 14:51:00 +0000
+Message-ID: <c133384ed54e132a@obberthwaite-supplies.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hola Hollis:</p>
+<p>Su pedido ha llegado hoy. Puede recogerlo a partir del mi=C3=A9rcoles en n=
+uestra tienda.</p>
+<p><a href=3D"https://obberthwaite-supplies.test/36048">https://obberthwaite-=
+supplies.test/36048</a></p>
+<p>En la p=C3=A1gina est=C3=A1 el mapa para llegar. No tiene que hacer nada m=
+=C3=A1s.</p>
+</body></html>

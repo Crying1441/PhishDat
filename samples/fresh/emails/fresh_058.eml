@@ -1,0 +1,27 @@
+Return-Path: <info@nimbthwaite-supplies.invalid>
+Received: from mail.nimbthwaite-supplies.invalid
+ (mail.nimbthwaite-supplies.invalid [198.51.100.64]) by mx.brindlecove.example
+ with ESMTPS id 6610e5392224; Tue, 10 Mar 2026 22:00:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=nimbthwaite-supplies.invalid; dkim=fail
+ header.d=nimbthwaite-supplies.invalid; dmarc=fail
+ header.from=nimbthwaite-supplies.invalid
+From: "Nimbthwaite Supplies" <info@nimbthwaite-supplies.invalid>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Votre retrait
+Date: Tue, 10 Mar 2026 22:00:00 +0000
+Message-ID: <9d14b45cedb9f0a2@nimbthwaite-supplies.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p style=3D"display:none">Retrait, horaires et plan d'acc=C3=A8s.</p>
+<p>Bonjour Priya,</p>
+<p>Merci pour votre commande. Vous pouvez la retirer =C3=A0 partir de mercred=
+i au magasin.</p>
+<p><a href=3D"https://nimbthwaite-supplies.invalid/69787">https://nimbthwaite=
+-supplies.invalid/69787</a></p>
+<p>Le plan d'acc=C3=A8s est sur la page. Vous n'avez rien d'autre =C3=A0 fair=
+e.</p>
+</body></html>

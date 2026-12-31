@@ -1,0 +1,37 @@
+Return-Path: <notices@obberthwaite.test>
+Received: from mail.obberthwaite.test (mail.obberthwaite.test
+ [198.51.100.172]) by mx.brindlecove.example with ESMTPS id b65ac9ba48f8; Tue,
+ 17 Mar 2026 07:48:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=obberthwaite.test; dkim=pass header.d=obberthwaite.test;
+ dmarc=pass header.from=obberthwaite.test
+From: "Obberthwaite Joinery Notices" <notices@obberthwaite.test>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Keep your work mailbox
+Date: Tue, 17 Mar 2026 07:48:00 +0000
+Message-ID: <690a499352cddc6a@obberthwaite.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_088_0"
+
+--=_part_088_0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<p>Hi Dalia,</p>
+<p>Your mailbox will be closed tonight unless you confirm it.</p>
+<p>Scan the code in the picture with your phone and enter your work email and=
+ password.</p>
+<p>This only works from a phone.</p>
+<p>Obberthwaite Joinery</p>
+</body></html>
+
+--=_part_088_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="code.png"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgODguCg==
+
+--=_part_088_0--

@@ -1,0 +1,25 @@
+Return-Path: <hollis.venn@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [198.51.100.54]) by mx.brindlecove.example with ESMTPS id 81e232e5b202; Thu,
+ 26 Mar 2026 11:34:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Hollis Venn" <hollis.venn@brindlecove.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Moving your browser
+Date: Thu, 26 Mar 2026 11:34:00 +0000
+Message-ID: <52912185471215a5@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Priya,
+
+Your computer gets a new browser tonight. Everything you saved comes along on=
+ its own.
+
+There is a short guide here: https://quillshare.invalid/d/51313
+
+Please don't send your passwords to me or anyone else. Just leave your comput=
+er on.

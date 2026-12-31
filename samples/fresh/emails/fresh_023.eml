@@ -1,0 +1,24 @@
+Return-Path: <info@yarlquay.invalid>
+Received: from mail.yarlquay.invalid (mail.yarlquay.invalid [198.51.100.68])
+ by mx.brindlecove.example with ESMTPS id 70bc02571730; Thu, 12 Mar 2026
+ 03:01:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=yarlquay.invalid; dkim=pass header.d=yarlquay.invalid;
+ dmarc=pass header.from=yarlquay.invalid
+From: "Yarlquay Signage" <info@yarlquay.invalid>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Ihre Bestellung
+Date: Thu, 12 Mar 2026 03:01:00 +0000
+Message-ID: <02d04f045f2ed9ae@yarlquay.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hallo Oskar,</p>
+<p>danke f=C3=BCr Ihre Bestellung. Sie k=C3=B6nnen sie bis Samstag bei uns ab=
+holen.</p>
+<p><a href=3D"https://yarlquay.invalid/96667">https://yarlquay.invalid/96667<=
+/a></p>
+<p>Auf der Seite steht der Weg zu uns. Bezahlt ist schon alles.</p>
+</body></html>

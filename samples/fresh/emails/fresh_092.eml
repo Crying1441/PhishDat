@@ -1,0 +1,39 @@
+Return-Path: <notices@ulverstow-signage.test>
+Received: from mail.ulverstow-signage.test (mail.ulverstow-signage.test
+ [198.51.100.183]) by mx.brindlecove.example with ESMTPS id 402badb177f1; Wed,
+ 18 Mar 2026 00:03:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=ulverstow-signage.test; dkim=pass
+ header.d=ulverstow-signage.test; dmarc=pass
+ header.from=ulverstow-signage.test
+From: "Ulverstow Signage Notices" <notices@ulverstow-signage.test>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Where to find us
+Date: Wed, 18 Mar 2026 00:03:00 +0000
+Message-ID: <7260d2f699743f04@ulverstow-signage.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_092_0"
+
+--=_part_092_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi Tobin,
+
+We made a map for visitors.
+
+Use your phone camera on the attached code to see the page.
+
+Printed copies are at the front desk too.
+
+Ulverstow Signage
+
+--=_part_092_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="code.png"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgOTIuCg==
+
+--=_part_092_0--

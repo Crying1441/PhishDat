@@ -1,0 +1,28 @@
+Return-Path: <records@druskgarth-supplies.example>
+Received: from mail.druskgarth-supplies.example
+ (mail.druskgarth-supplies.example [198.51.100.39]) by mx.brindlecove.example
+ with ESMTPS id c7bb86d1be3c; Sat, 14 Mar 2026 07:01:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=druskgarth-supplies.example; dkim=pass
+ header.d=druskgarth-supplies.example; dmarc=fail
+ header.from=druskgarth-supplies.example
+From: "Druskgarth Supplies Reception" <records@druskgarth-supplies.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Your staff file is incomplete
+Date: Sat, 14 Mar 2026 07:01:00 +0000
+Message-ID: <d17ddf484b3795e8@druskgarth-supplies.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Priya,
+
+Your staff file has a gap. To keep your pay running, please reply with:
+
+- a photo of both sides of your ID card
+- a photo of yourself holding it
+- your date of birth and home address
+
+Files without these are closed.
+
+Druskgarth Supplies

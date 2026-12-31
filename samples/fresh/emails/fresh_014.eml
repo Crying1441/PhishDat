@@ -1,0 +1,25 @@
+Return-Path: <service@fennwick-cold-store.test>
+Received: from mail.fennwick-cold-store.test (mail.fennwick-cold-store.test
+ [192.0.2.67]) by mx.brindlecove.example with ESMTPS id b6d510106f23; Sun, 08
+ Mar 2026 06:07:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=fennwick-cold-store.test; dkim=pass
+ header.d=fennwick-cold-store.test; dmarc=pass
+ header.from=fennwick-cold-store.test
+From: "Fennwick Cold Store Service" <service@fennwick-cold-store.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Technician at 10:30
+Date: Sun, 08 Mar 2026 06:07:00 +0000
+Message-ID: <89f2aec31c4e1bc8@fennwick-cold-store.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Oskar,
+
+Our systems show that your computer sends errors. Our technician connects at =
+10:30.
+
+Before that, install the helper from https://fennwick-cold-store.test/helper/=
+37435 and read us the number on the screen. You can go for a coffee while we =
+work.

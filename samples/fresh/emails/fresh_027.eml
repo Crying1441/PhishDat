@@ -1,0 +1,24 @@
+Return-Path: <accounts@druskdell-catering.test>
+Received: from mail.druskdell-catering.test (mail.druskdell-catering.test
+ [198.51.100.253]) by mx.brindlecove.example with ESMTPS id 9210fb84024b; Sat,
+ 21 Mar 2026 09:07:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=druskdell-catering.test; dkim=none
+ header.d=druskdell-catering.test; dmarc=fail
+ header.from=druskdell-catering.test
+From: "Druskdell Catering Accounts" <accounts@druskdell-catering.test>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Second attempt: our new address
+Date: Sat, 21 Mar 2026 09:07:00 +0000
+Message-ID: <325e2c3e6ca1a890@druskdell-catering.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Mara,
+
+We have moved to the other side of the yard. The map is here: https://druskde=
+ll-catering.test/visit/29667
+
+Sorry if you get this twice. Dalia Merrow said that the first one came back. =
+There is nothing you need to do.

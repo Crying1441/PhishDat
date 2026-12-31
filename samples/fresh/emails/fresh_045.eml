@@ -1,0 +1,23 @@
+Return-Path: <accounts@tarrowgarth.test>
+Received: from mail.tarrowgarth.test (mail.tarrowgarth.test [203.0.113.140])
+ by mx.brindlecove.example with ESMTPS id 2101cc77f87c; Thu, 12 Mar 2026
+ 19:09:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=tarrowgarth.test; dkim=pass header.d=tarrowgarth.test;
+ dmarc=pass header.from=tarrowgarth.test
+From: "Tarrowgarth Joinery Accounts" <accounts@tarrowgarth.test>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Resent: opening hours
+Date: Thu, 12 Mar 2026 19:09:00 +0000
+Message-ID: <587294df763b48a2@tarrowgarth.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Mara,
+
+From April we close at four on Fridays. The list is here: https://tarrowgarth=
+.test/visit/20532
+
+Sorry if you get this twice. Mara Ellwood said that the first one came back. =
+Our mail had a bad day, so I'm sending it once more.

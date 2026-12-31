@@ -1,0 +1,38 @@
+Return-Path: <ilka.ashgrove@fennwick.example>
+Received: from mail.fennwick.example (mail.fennwick.example [198.51.100.89])
+ by mx.brindlecove.example with ESMTPS id 5a090403d04d; Mon, 09 Mar 2026
+ 06:51:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=fennwick.example; dkim=pass header.d=fennwick.example;
+ dmarc=pass header.from=fennwick.example
+From: "Ilka Ashgrove" <ilka.ashgrove@fennwick.example>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Notes on 24653
+Date: Mon, 09 Mar 2026 06:51:00 +0000
+Message-ID: <a8ed75ec32a221bf@fennwick.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_105_0"
+
+--=_part_105_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Summary added by our meeting tool: three points agreed, one still open. Pleas=
+e correct it if something is wrong.
+
+Hi Hollis,
+
+Good to talk to you this morning. The quote for 24653 stays at $4317, the sam=
+e as before. The drawing is attached. Order whenever it suits you.
+
+Ilka Ashgrove
+
+--=_part_105_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Drawing 24653.pdf"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMTA1Lgo=
+
+--=_part_105_0--

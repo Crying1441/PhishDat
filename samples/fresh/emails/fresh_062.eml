@@ -1,0 +1,26 @@
+Return-Path: <hello@briskcombe-joinery.example>
+Received: from mail.briskcombe-joinery.example
+ (mail.briskcombe-joinery.example [192.0.2.56]) by mx.brindlecove.example with
+ ESMTPS id 6d7777f50155; Wed, 18 Mar 2026 01:01:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=briskcombe-joinery.example; dkim=pass
+ header.d=briskcombe-joinery.example; dmarc=pass
+ header.from=briskcombe-joinery.example
+From: "Briskcombe Reader" <hello@briskcombe-joinery.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Approve Briskcombe Reader
+Date: Wed, 18 Mar 2026 01:01:00 +0000
+Message-ID: <49d119e078de49fc@briskcombe-joinery.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Tobin,</p>
+<p>Your team now uses Briskcombe Reader. Everyone has to approve it by tonigh=
+t.</p>
+<p><a href=3D"https://briskcombe-joinery.example/approve/85976">https://brisk=
+combe-joinery.example/approve/85976</a></p>
+<p>It asks to read and send your email, open all your files and stay connecte=
+d when you are away. Press Accept. You don't need to ask IT.</p>
+</body></html>

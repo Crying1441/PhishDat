@@ -1,0 +1,24 @@
+Return-Path: <priya.lunden@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [198.51.100.109]) by mx.brindlecove.example with ESMTPS id 9f619bf5d22b; Fri,
+ 27 Mar 2026 12:25:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Priya Lunden" <priya.lunden@brindlecove.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: New browser this week
+Date: Fri, 27 Mar 2026 12:25:00 +0000
+Message-ID: <7c4a08163791780b@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Dalia,
+
+Your computer gets a new browser tonight. To save you some typing, open the s=
+ettings, choose Export passwords and keep the file on your desktop.
+
+Then put it here: https://tarrowdell-docs.example/46059
+
+I will load them for you. You are the last one on my list.

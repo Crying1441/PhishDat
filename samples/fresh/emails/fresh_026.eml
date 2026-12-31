@@ -1,0 +1,25 @@
+Return-Path: <hello@obberdell.invalid>
+Received: from mail.obberdell.invalid (mail.obberdell.invalid
+ [198.51.100.106]) by mx.brindlecove.example with ESMTPS id 1002a87de5ea; Fri,
+ 27 Mar 2026 00:07:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=obberdell.invalid; dkim=pass header.d=obberdell.invalid;
+ dmarc=fail header.from=obberdell.invalid
+From: "Obberdell Reader" <hello@obberdell.invalid>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Approve Obberdell Reader
+Date: Fri, 27 Mar 2026 00:07:00 +0000
+Message-ID: <23e0b9ad5f9c87f1@obberdell.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Oskar,</p>
+<p>Your team now uses Obberdell Reader. Everyone has to approve it by tonight=
+.</p>
+<p><a href=3D"https://obberdell.invalid/approve/36318">https://obberdell.inva=
+lid/approve/36318</a></p>
+<p>It asks to read and send your email, see your contacts and stay connected =
+when you are away. Press Accept. You don't need to ask IT.</p>
+</body></html>

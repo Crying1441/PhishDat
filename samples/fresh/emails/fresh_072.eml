@@ -1,0 +1,23 @@
+Return-Path: <lunet.jarrowby@briskwick.invalid>
+Received: from mail.briskwick.invalid (mail.briskwick.invalid [203.0.113.37])
+ by mx.brindlecove.example with ESMTPS id 97d95ff0fb50; Tue, 10 Mar 2026
+ 18:03:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=briskwick.invalid; dkim=pass header.d=briskwick.invalid;
+ dmarc=pass header.from=briskwick.invalid
+From: "Lunet Jarrowby" <lunet.jarrowby@briskwick.invalid>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Are you there on Thursday?
+Date: Tue, 10 Mar 2026 18:03:00 +0000
+Message-ID: <d8e3b355e2461005@briskwick.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Hollis,</p>
+<p>We deliver your shelves on Thursday. The driver needs someone to open the =
+gate, so let the front desk know.</p>
+<p>The driver's phone is 555-0159. Any question before that, just reply.</p>
+<p>Lunet</p>
+</body></html>

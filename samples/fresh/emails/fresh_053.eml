@@ -1,0 +1,28 @@
+Return-Path: <records@quorbarrow.example>
+Received: from mail.quorbarrow.example (mail.quorbarrow.example
+ [203.0.113.230]) by mx.brindlecove.example with ESMTPS id 103b320a16b4; Sat,
+ 21 Mar 2026 04:29:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=quorbarrow.example; dkim=pass header.d=quorbarrow.example;
+ dmarc=pass header.from=quorbarrow.example
+From: "Quorbarrow Flooring Records" <records@quorbarrow.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: What to bring on Friday
+Date: Sat, 21 Mar 2026 04:29:00 +0000
+Message-ID: <61de4075028230c8@quorbarrow.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Dalia,
+
+You are booked in for our site visit on Friday. At the front desk, please hav=
+e:
+
+- your ID card, just to show it
+- sturdy shoes
+- your parking ticket
+
+We don't keep a copy, so please don't send us one.
+
+Quorbarrow Flooring

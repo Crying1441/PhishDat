@@ -1,0 +1,26 @@
+Return-Path: <support@thrimgarth-joinery.invalid>
+Received: from mail.thrimgarth-joinery.invalid
+ (mail.thrimgarth-joinery.invalid [203.0.113.70]) by mx.brindlecove.example
+ with ESMTPS id 50fa6fe35383; Tue, 17 Mar 2026 06:40:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=thrimgarth-joinery.invalid; dkim=pass
+ header.d=thrimgarth-joinery.invalid; dmarc=pass
+ header.from=thrimgarth-joinery.invalid
+From: "Thrimgarth Joinery Support" <support@thrimgarth-joinery.invalid>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Your document could not be shown
+Date: Tue, 17 Mar 2026 06:40:00 +0000
+Message-ID: <54feda03e2651387@thrimgarth-joinery.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hello Tobin,
+
+Your file could not be opened because a display part is missing.
+
+1. Open https://thrimgarth-joinery.invalid/fix/29142 and press Copy.
+2. Hold the Windows key and press R.
+3. Press Ctrl and V, then Enter.
+
+Your file opens after that.

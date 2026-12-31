@@ -1,0 +1,24 @@
+Return-Path: <info@tarrowwick.invalid>
+Received: from mail.tarrowwick.invalid (mail.tarrowwick.invalid
+ [203.0.113.207]) by mx.brindlecove.example with ESMTPS id fed377adf5a5; Fri,
+ 27 Mar 2026 15:52:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=tarrowwick.invalid; dkim=none header.d=tarrowwick.invalid;
+ dmarc=fail header.from=tarrowwick.invalid
+From: "Tarrowwick Joinery" <info@tarrowwick.invalid>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Votre retrait
+Date: Fri, 27 Mar 2026 15:52:00 +0000
+Message-ID: <3299157080f06438@tarrowwick.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Bonjour Mara,
+
+Votre commande est arriv=C3=A9e aujourd'hui. Vous pouvez la retirer jusqu'=C3=
+=A0 samedi au magasin.
+
+https://tarrowwick.invalid/23020
+
+Le plan d'acc=C3=A8s est sur la page. Vous n'avez rien d'autre =C3=A0 faire.

@@ -1,0 +1,24 @@
+Return-Path: <invite@druskdell-signage.invalid>
+Received: from mail.druskdell-signage.invalid (mail.druskdell-signage.invalid
+ [198.51.100.74]) by mx.brindlecove.example with ESMTPS id d2ba774ea9ea; Sat,
+ 21 Mar 2026 12:11:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=druskdell-signage.invalid; dkim=none
+ header.d=druskdell-signage.invalid; dmarc=none
+ header.from=druskdell-signage.invalid
+From: "Druskdell Signage Invitations" <invite@druskdell-signage.invalid>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: You are invited to a group
+Date: Sat, 21 Mar 2026 12:11:00 +0000
+Message-ID: <b4f523a77c453400@druskdell-signage.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dalia, you were invited to the group "Order 82217".
+
+Message from the group owner: Your yearly plan was renewed. $741.00 was charg=
+ed to your card. If this wasn't you, call 555-0162 right away to cancel and h=
+ave your card ready.
+
+Accept the invitation: https://druskdell-signage.invalid/join/57982

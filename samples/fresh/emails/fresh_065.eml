@@ -1,0 +1,24 @@
+Return-Path: <brisa.everick@thrimfen.invalid>
+Received: from mail.thrimfen.invalid (mail.thrimfen.invalid [203.0.113.198])
+ by mx.brindlecove.example with ESMTPS id e168eb5d197e; Tue, 17 Mar 2026
+ 08:58:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=thrimfen.invalid; dkim=pass header.d=thrimfen.invalid;
+ dmarc=fail header.from=thrimfen.invalid
+From: "Brisa Everick" <brisa.everick@thrimfen.invalid>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Are you free?
+Date: Tue, 17 Mar 2026 08:58:00 +0000
+Message-ID: <7a395c17eeb389f8@thrimfen.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Oskar,</p>
+<p>I got your name from your director. There is a deal we can't talk about ye=
+t, and I need someone to handle a payment this week.</p>
+<p>Please don't answer here. Send me your private number and don't mention it=
+ to anyone.</p>
+<p>Brisa</p>
+</body></html>

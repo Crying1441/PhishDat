@@ -1,0 +1,25 @@
+Return-Path: <kerra.crantock@obbergarth.example>
+Received: from mail.obbergarth.example (mail.obbergarth.example
+ [203.0.113.205]) by mx.brindlecove.example with ESMTPS id 355f8924bb30; Sat,
+ 07 Mar 2026 00:09:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=obbergarth.example; dkim=pass header.d=obbergarth.example;
+ dmarc=pass header.from=obbergarth.example
+From: "Kerra Crantock" <kerra.crantock@obbergarth.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Paid too much for order 22503
+Date: Sat, 07 Mar 2026 00:09:00 +0000
+Message-ID: <957d8c88d906afe9@obbergarth.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Tobin,
+
+Our bookkeeper sent you $2161 too much for order 22503. Your colleague found =
+it last week.
+
+Can you take the $2161 off the next invoice? There is no hurry at all.
+
+Kerra Crantock
+Obbergarth Catering

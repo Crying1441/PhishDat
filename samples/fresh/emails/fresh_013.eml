@@ -1,0 +1,37 @@
+Return-Path: <delphe.ashgrove@ostrel.example>
+Received: from mail.ostrel.example (mail.ostrel.example [198.51.100.67]) by
+ mx.brindlecove.example with ESMTPS id fc1a0c5fea38; Thu, 12 Mar 2026 18:33:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=ostrel.example; dkim=pass header.d=ostrel.example; dmarc=pass
+ header.from=ostrel.example
+From: "Delphe Ashgrove" <delphe.ashgrove@ostrel.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Re: Invoice 45767
+Date: Thu, 12 Mar 2026 18:33:00 +0000
+Message-ID: <a1d3e7b2b35b0e14@ostrel.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_013_0"
+
+--=_part_013_0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<p>Hi Priya,</p>
+<p>Before you pay: our bank is checking our account, so please send the $5977=
+ for invoice 45767 to the new account in the attachment.</p>
+<p>Please tell me when it is sent. Our phones are down this week.</p>
+<p>&gt; On Monday Priya wrote:<br>&gt; Thanks, the boxes arrived. We will pay=
+ invoice 45767 on Friday.</p>
+</body></html>
+
+--=_part_013_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Bank details 45767.pdf"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMTMuCg==
+
+--=_part_013_0--

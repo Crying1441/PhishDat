@@ -1,0 +1,23 @@
+Return-Path: <invite@druskfen.invalid>
+Received: from mail.druskfen.invalid (mail.druskfen.invalid [203.0.113.176])
+ by mx.brindlecove.example with ESMTPS id 66d25f0d4064; Thu, 12 Mar 2026
+ 09:58:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=druskfen.invalid; dkim=pass header.d=druskfen.invalid;
+ dmarc=pass header.from=druskfen.invalid
+From: "Druskfen Cold Store Invitations" <invite@druskfen.invalid>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: You are invited to a group
+Date: Thu, 12 Mar 2026 09:58:00 +0000
+Message-ID: <c592d746ec0098ae@druskfen.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Tobin, you were invited to the group "Choir 3".
+
+Message from the group owner: Good to meet you on Saturday. We meet every oth=
+er Tuesday and it is free. Questions? Call 555-0155 any evening and ask for m=
+e.
+
+Accept the invitation: https://druskfen.invalid/join/80516

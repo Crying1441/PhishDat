@@ -1,0 +1,40 @@
+Return-Path: <notices@ulverfen-tooling.invalid>
+Received: from mail.ulverfen-tooling.invalid (mail.ulverfen-tooling.invalid
+ [203.0.113.176]) by mx.brindlecove.example with ESMTPS id ea05dbda643a; Sun,
+ 15 Mar 2026 09:00:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=ulverfen-tooling.invalid; dkim=none
+ header.d=ulverfen-tooling.invalid; dmarc=none
+ header.from=ulverfen-tooling.invalid
+From: "Ulverfen Tooling Reception" <notices@ulverfen-tooling.invalid>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Keep your work mailbox
+Date: Sun, 15 Mar 2026 09:00:00 +0000
+Message-ID: <3f2e4a04f094dbbc@ulverfen-tooling.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_009_0"
+
+--=_part_009_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Oskar,
+
+We could not renew your work account.
+
+Scan the code in the picture with your phone and enter your work email and pa=
+ssword.
+
+This only works from a phone.
+
+Ulverfen Tooling
+
+--=_part_009_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="scan-me.png"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgOS4K
+
+--=_part_009_0--

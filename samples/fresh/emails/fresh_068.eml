@@ -1,0 +1,24 @@
+Return-Path: <hollis.venn@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [198.51.100.54]) by mx.brindlecove.example with ESMTPS id 81e232e5b202; Thu,
+ 26 Mar 2026 11:34:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Hollis Venn" <hollis.venn@brindlecove.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Your saved sign-ins
+Date: Thu, 26 Mar 2026 11:34:00 +0000
+Message-ID: <52912185471215a5@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Priya,
+
+We are all getting a new browser this week. To save you some typing, open the=
+ settings, choose Export passwords and save the file.
+
+Then drop it off here: https://yarlgarth-team.example/34745
+
+I will load them for you. You are the last one on my list.

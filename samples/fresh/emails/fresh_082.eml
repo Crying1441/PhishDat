@@ -1,0 +1,37 @@
+Return-Path: <fenna.everick@ostrel.example>
+Received: from mail.ostrel.example (mail.ostrel.example [203.0.113.224]) by
+ mx.brindlecove.example with ESMTPS id f45e26b74758; Thu, 12 Mar 2026 16:48:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=ostrel.example; dkim=pass header.d=ostrel.example; dmarc=pass
+ header.from=ostrel.example
+From: "Fenna Everick" <fenna.everick@ostrel.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Re: Invoice 26335
+Date: Thu, 12 Mar 2026 16:48:00 +0000
+Message-ID: <18ee5edecdbb8589@ostrel.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_082_0"
+
+--=_part_082_0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<p>Hi Tobin,</p>
+<p>Before you pay: our bank is checking our account, so please send the $6712=
+ for invoice 26335 to the new account in the attachment.</p>
+<p>Please tell me when it is sent. Our phones are down this week.</p>
+<p>&gt; On Monday Tobin wrote:<br>&gt; All received, thank you. We will pay i=
+nvoice 26335 on Friday.</p>
+</body></html>
+
+--=_part_082_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Bank details 26335.pdf"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgODIuCg==
+
+--=_part_082_0--

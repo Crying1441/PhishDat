@@ -1,0 +1,24 @@
+Return-Path: <accounts@harbourlight.test>
+Received: from mail.harbourlight.test (mail.harbourlight.test
+ [198.51.100.148]) by mx.brindlecove.example with ESMTPS id e5e03f41d9a5; Mon,
+ 23 Mar 2026 15:20:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=harbourlight.test; dkim=pass header.d=harbourlight.test;
+ dmarc=pass header.from=harbourlight.test
+From: "Bookings desk" <accounts@harbourlight.test>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Invoice 45003
+Date: Mon, 23 Mar 2026 15:20:00 +0000
+Message-ID: <14f6881ad86cd5b3@harbourlight.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Tobin,</p>
+<p>The Harbourlight invoice for conference rooms is ready. The total is $735.=
+00, due at the end of the month.</p>
+<p>You can view and pay it here: <a href=3D"https://harbourlight.test/invoice=
+/45003">https://harbourlight.test/invoice/45003</a></p>
+<p>Thank you for your business.<br>Bookings desk, Harbourlight</p>
+</body></html>

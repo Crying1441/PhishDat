@@ -1,0 +1,25 @@
+Return-Path: <info@obberthwaite-supplies.test>
+Received: from mail.obberthwaite-supplies.test
+ (mail.obberthwaite-supplies.test [198.51.100.184]) by mx.brindlecove.example
+ with ESMTPS id b4b1b7618c37; Tue, 03 Mar 2026 14:51:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=obberthwaite-supplies.test; dkim=pass
+ header.d=obberthwaite-supplies.test; dmarc=pass
+ header.from=obberthwaite-supplies.test
+From: "Obberthwaite Supplies" <info@obberthwaite-supplies.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Su =?utf-8?q?buz=C3=B3n?=
+Date: Tue, 03 Mar 2026 14:51:00 +0000
+Message-ID: <c133384ed54e132a@obberthwaite-supplies.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hola Hollis:</p>
+<p>Hemos retenido sus mensajes nuevos. Confirme su cuenta hoy mismo o ser=C3=
+=A1 bloqueada.</p>
+<p><a href=3D"https://obberthwaite-supplies.test/21440">https://obberthwaite-=
+supplies.test/21440</a></p>
+<p>Escriba all=C3=AD su contrase=C3=B1a habitual.</p>
+</body></html>

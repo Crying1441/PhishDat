@@ -1,0 +1,24 @@
+Return-Path: <mara.ellwood@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.82]) by mx.brindlecove.example with ESMTPS id d9ec213474e1; Fri,
+ 27 Mar 2026 12:33:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: About the site plan
+Date: Fri, 27 Mar 2026 12:33:00 +0000
+Message-ID: <61bfcedc26164b58@brindlecove.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Dalia,</p>
+<p>I put the site plan here: <a href=3D"https://quillshare.invalid/d/66711">h=
+ttps://quillshare.invalid/d/66711</a></p>
+<p>It is the file we went through on Monday. Can you check it before lunch? C=
+ome by if you have questions.</p>
+<p>Mara</p>
+</body></html>

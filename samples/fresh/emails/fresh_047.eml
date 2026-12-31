@@ -1,0 +1,28 @@
+Return-Path: <info@ulverstow-cold-store.invalid>
+Received: from mail.ulverstow-cold-store.invalid
+ (mail.ulverstow-cold-store.invalid [192.0.2.158]) by mx.brindlecove.example
+ with ESMTPS id a515a710644d; Tue, 17 Mar 2026 23:24:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=ulverstow-cold-store.invalid; dkim=pass
+ header.d=ulverstow-cold-store.invalid; dmarc=pass
+ header.from=ulverstow-cold-store.invalid
+From: "Ulverstow Cold Store" <info@ulverstow-cold-store.invalid>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Su recogida
+Date: Tue, 17 Mar 2026 23:24:00 +0000
+Message-ID: <f7cc1995f0ea1d2a@ulverstow-cold-store.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p style=3D"display:none">Esta semana: colores nuevos y madera de la regi=C3=
+=B3n.</p>
+<p>Hola Hollis:</p>
+<p>Gracias por su pedido. Puede recogerlo a partir del mi=C3=A9rcoles en nues=
+tra tienda.</p>
+<p><a href=3D"https://ulverstow-cold-store.invalid/47847">https://ulverstow-c=
+old-store.invalid/47847</a></p>
+<p>En la p=C3=A1gina est=C3=A1 el mapa para llegar. Ya est=C3=A1 todo pagado.=
+</p>
+</body></html>

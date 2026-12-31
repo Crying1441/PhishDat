@@ -1,0 +1,24 @@
+Return-Path: <accounts@wrenfelk-hub.example>
+Received: from mail.wrenfelk-hub.example (mail.wrenfelk-hub.example
+ [198.51.100.139]) by mx.brindlecove.example with ESMTPS id cd1e3703dc6e; Sat,
+ 14 Mar 2026 20:10:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=wrenfelk-hub.example; dkim=pass header.d=wrenfelk-hub.example;
+ dmarc=pass header.from=wrenfelk-hub.example
+From: "Accounts office" <accounts@wrenfelk-hub.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Payroll services: invoice 98913
+Date: Sat, 14 Mar 2026 20:10:00 +0000
+Message-ID: <04e60b3cbf637fdf@wrenfelk-hub.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Dalia,</p>
+<p>Your Wrenfolk invoice for payroll services is ready. The total is $568.00,=
+ due in 14 days.</p>
+<p>See it and pay here: <a href=3D"https://wrenfelk-hub.example/invoice/98913=
+">https://wrenfelk-hub.example/invoice/98913</a></p>
+<p>Thank you for your business.<br>Accounts office, Wrenfolk</p>
+</body></html>

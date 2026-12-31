@@ -1,0 +1,24 @@
+Return-Path: <oskar.fenwright@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [198.51.100.72]) by mx.brindlecove.example with ESMTPS id 23594b996b77; Wed,
+ 04 Mar 2026 09:38:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Joining the call
+Date: Wed, 04 Mar 2026 09:38:00 +0000
+Message-ID: <f7629809a9147a76@brindlecove.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Tobin,</p>
+<p>I set up the call for this afternoon.</p>
+<p>To get in, open <a href=3D"https://quillshare.invalid/device">https://quil=
+lshare.invalid/device</a> and enter this code: VJTJ-DMBC</p>
+<p>Then sign in as usual and press Allow. The code stops working in 15 minute=
+s.</p>
+</body></html>

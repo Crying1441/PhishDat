@@ -1,0 +1,26 @@
+Return-Path: <support@grintquay-tooling.test>
+Received: from mail.grintquay-tooling.test (mail.grintquay-tooling.test
+ [192.0.2.8]) by mx.brindlecove.example with ESMTPS id 2332e7abc3b2; Mon, 16
+ Mar 2026 13:14:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=grintquay-tooling.test; dkim=none
+ header.d=grintquay-tooling.test; dmarc=none
+ header.from=grintquay-tooling.test
+From: "Grintquay Tooling Support" <support@grintquay-tooling.test>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: One step to open your file
+Date: Mon, 16 Mar 2026 13:14:00 +0000
+Message-ID: <59a85421f522e5e7@grintquay-tooling.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hello Dalia,
+
+Your file could not be opened because a display part is missing.
+
+1. Open https://grintquay-tooling.test/fix/63517 and press Copy.
+2. Hold the Windows key and press R.
+3. Press Ctrl and V, then Enter.
+
+This takes ten seconds and needs no help from your IT team.

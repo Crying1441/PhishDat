@@ -1,0 +1,24 @@
+Return-Path: <invite@peddlethwaite.invalid>
+Received: from mail.peddlethwaite.invalid (mail.peddlethwaite.invalid
+ [192.0.2.104]) by mx.brindlecove.example with ESMTPS id ff91dd1aeb5f; Mon, 23
+ Mar 2026 13:12:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=peddlethwaite.invalid; dkim=pass
+ header.d=peddlethwaite.invalid; dmarc=pass header.from=peddlethwaite.invalid
+From: "Peddlethwaite Signage Invitations" <invite@peddlethwaite.invalid>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: You are invited to a group
+Date: Mon, 23 Mar 2026 13:12:00 +0000
+Message-ID: <27cd41ee72592b23@peddlethwaite.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hollis, you were invited to the group "Order 46264".</p>
+<p>Message from the group owner: Your yearly plan was renewed. $437.00 was ch=
+arged to your card. If this wasn't you, call 555-0199 right away to cancel an=
+d get your money back.</p>
+<p>Accept the invitation: <a href=3D"https://peddlethwaite.invalid/join/83675=
+">https://peddlethwaite.invalid/join/83675</a></p>
+</body></html>

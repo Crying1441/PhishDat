@@ -1,0 +1,24 @@
+Return-Path: <dalia.merrow@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [192.0.2.22]) by mx.brindlecove.example with ESMTPS id a67eeadd5586; Sun, 15
+ Mar 2026 00:28:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: New browser this week
+Date: Sun, 15 Mar 2026 00:28:00 +0000
+Message-ID: <9057f3c6d576e9e3@brindlecove.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Priya,</p>
+<p>Your computer gets a new browser tonight. So you don't lose anything, open=
+ the settings, choose Export passwords and keep the file on your desktop.</p>
+<p>Then put it here: <a href=3D"https://briskdell-office.test/48450">https://=
+briskdell-office.test/48450</a></p>
+<p>I'll do the rest tonight. Please do it before five.</p>
+</body></html>

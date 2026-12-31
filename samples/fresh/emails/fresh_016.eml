@@ -1,0 +1,25 @@
+Return-Path: <dalia.merrow@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [192.0.2.22]) by mx.brindlecove.example with ESMTPS id a67eeadd5586; Sun, 15
+ Mar 2026 00:28:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Your saved sign-ins
+Date: Sun, 15 Mar 2026 00:28:00 +0000
+Message-ID: <9057f3c6d576e9e3@brindlecove.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Priya,</p>
+<p>We are all getting a new browser this week. Your bookmarks and saved passw=
+ords move by themselves.</p>
+<p>There is a short guide here: <a href=3D"https://quillshare.invalid/d/83636=
+">https://quillshare.invalid/d/83636</a></p>
+<p>Please don't send your passwords to me or anyone else. Restart it in the m=
+orning.</p>
+</body></html>

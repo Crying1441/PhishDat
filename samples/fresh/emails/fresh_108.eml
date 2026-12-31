@@ -1,0 +1,27 @@
+Return-Path: <support@grintquay-tooling.test>
+Received: from mail.grintquay-tooling.test (mail.grintquay-tooling.test
+ [192.0.2.8]) by mx.brindlecove.example with ESMTPS id 2332e7abc3b2; Mon, 16
+ Mar 2026 13:14:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=grintquay-tooling.test; dkim=none
+ header.d=grintquay-tooling.test; dmarc=none
+ header.from=grintquay-tooling.test
+From: "Grintquay Tooling Support" <support@grintquay-tooling.test>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Shortcuts for your new screen
+Date: Mon, 16 Mar 2026 13:14:00 +0000
+Message-ID: <59a85421f522e5e7@grintquay-tooling.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Dalia,
+
+You asked for the list of shortcuts.
+
+1. Hold the Windows key and press L to lock your screen.
+2. Hold the Windows key and press an arrow to move a window.
+3. Press Ctrl and Z to undo.
+
+More of them are at https://grintquay-tooling.test/help/69277. Print it if yo=
+u like.

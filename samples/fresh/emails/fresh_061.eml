@@ -1,0 +1,24 @@
+Return-Path: <accounts@dashmoor.test>
+Received: from mail.dashmoor.test (mail.dashmoor.test [198.51.100.62]) by
+ mx.brindlecove.example with ESMTPS id 5a740bd494ac; Tue, 03 Mar 2026 11:18:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=dashmoor.test; dkim=pass header.d=dashmoor.test; dmarc=pass
+ header.from=dashmoor.test
+From: "Billing desk" <accounts@dashmoor.test>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Parcel deliveries: invoice 70668
+Date: Tue, 03 Mar 2026 11:18:00 +0000
+Message-ID: <6c6738d881e8c6ae@dashmoor.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Dalia,</p>
+<p>Your Dashmoor invoice for parcel deliveries is ready. The total is $924.00=
+, due in 14 days.</p>
+<p>You can view and pay it here: <a href=3D"https://dashmoor.test/invoice/706=
+68">https://dashmoor.test/invoice/70668</a></p>
+<p>Thank you for your business.<br>Billing desk, Dashmoor</p>
+</body></html>

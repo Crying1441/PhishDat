@@ -1,0 +1,27 @@
+Return-Path: <edric.ashgrove@plovbarrow-catering.test>
+Received: from mail.plovbarrow-catering.test (mail.plovbarrow-catering.test
+ [203.0.113.48]) by mx.brindlecove.example with ESMTPS id 3bd721abccfb; Thu,
+ 05 Mar 2026 11:57:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=plovbarrow-catering.test; dkim=pass
+ header.d=plovbarrow-catering.test; dmarc=pass
+ header.from=plovbarrow-catering.test
+From: "Edric Ashgrove" <edric.ashgrove@plovbarrow-catering.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Paid too much for order 92429
+Date: Thu, 05 Mar 2026 11:57:00 +0000
+Message-ID: <21ea8d0ca529bf2c@plovbarrow-catering.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Oskar,
+
+Our bookkeeper sent you $3726 too much for order 92429. You should see it on =
+your statement from last month.
+
+Please keep the $3726 and take it off our next order. No need to send anythin=
+g back.
+
+Edric Ashgrove
+Plovbarrow Catering

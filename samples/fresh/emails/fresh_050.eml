@@ -1,0 +1,25 @@
+Return-Path: <priya.lunden@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [198.51.100.184]) by mx.brindlecove.example with ESMTPS id 415cfd94b00e; Wed,
+ 11 Mar 2026 09:53:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Priya Lunden" <priya.lunden@brindlecove.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Sharing on the big screen
+Date: Wed, 11 Mar 2026 09:53:00 +0000
+Message-ID: <4d7f6854349ea97f@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Dalia,
+
+You asked how to share on the big screen in room 25.
+
+When you stand in front of it, it shows a code of its own. Open https://quill=
+share.invalid/device and enter that code.
+
+If anyone mails you a code for that page, don't use it. Ask me if it doesn't =
+work.

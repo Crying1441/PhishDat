@@ -1,0 +1,29 @@
+Return-Path: <records@plovstow-joinery.example>
+Received: from mail.plovstow-joinery.example (mail.plovstow-joinery.example
+ [203.0.113.225]) by mx.brindlecove.example with ESMTPS id 1f6765ea359a; Sun,
+ 22 Mar 2026 16:22:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=plovstow-joinery.example; dkim=pass
+ header.d=plovstow-joinery.example; dmarc=pass
+ header.from=plovstow-joinery.example
+From: "Plovstow Joinery People team" <records@plovstow-joinery.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: What to bring on Friday
+Date: Sun, 22 Mar 2026 16:22:00 +0000
+Message-ID: <d4f86d030d30528f@plovstow-joinery.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Mara,
+
+We look forward to showing you round on Friday. At the front desk, please hav=
+e:
+
+- your ID card, just to show it
+- sturdy shoes
+- a warm coat
+
+We don't keep a copy, so please don't send us one.
+
+Plovstow Joinery

@@ -1,0 +1,25 @@
+Return-Path: <oskar.fenwright@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [198.51.100.72]) by mx.brindlecove.example with ESMTPS id 23594b996b77; Wed,
+ 04 Mar 2026 09:38:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: The new screen in room 8
+Date: Wed, 04 Mar 2026 09:38:00 +0000
+Message-ID: <f7629809a9147a76@brindlecove.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Tobin,</p>
+<p>The new screen in room 8 is up.</p>
+<p>When you stand in front of it, it shows a code of its own. Open <a href=3D=
+"https://quillshare.invalid/device">https://quillshare.invalid/device</a> and=
+ enter that code.</p>
+<p>Only do this in the room, and never with a code someone sends you. Ask me =
+if it doesn't work.</p>
+</body></html>

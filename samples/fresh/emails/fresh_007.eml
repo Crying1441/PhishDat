@@ -1,0 +1,27 @@
+Return-Path: <hello@druskcombe-cold-store.test>
+Received: from mail.druskcombe-cold-store.test
+ (mail.druskcombe-cold-store.test [192.0.2.116]) by mx.brindlecove.example
+ with ESMTPS id eb82c9e0c34e; Mon, 09 Mar 2026 20:49:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=druskcombe-cold-store.test; dkim=pass
+ header.d=druskcombe-cold-store.test; dmarc=pass
+ header.from=druskcombe-cold-store.test
+From: "Druskcombe Planner" <hello@druskcombe-cold-store.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Finish setting up Druskcombe Planner
+Date: Mon, 09 Mar 2026 20:49:00 +0000
+Message-ID: <40a1a6188ba41b73@druskcombe-cold-store.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Oskar,</p>
+<p>Brindlecove has moved to Druskcombe Planner. Approve it today so you don't=
+ miss anything.</p>
+<p><a href=3D"https://druskcombe-cold-store.test/approve/78063">https://drusk=
+combe-cold-store.test/approve/78063</a></p>
+<p>It asks to read and send your email, open all your files and stay connecte=
+d when you are away. Press Accept. Your administrator has already agreed to t=
+his.</p>
+</body></html>

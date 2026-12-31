@@ -155,6 +155,7 @@ LM Studio isn't required. Any server on this computer works if it has an OpenAI-
 | Script | What it does |
 |---|---|
 | `scripts/generate_samples.py` | Rebuilds the test emails, always identical |
+| `scripts/fresh_samples.py 2` | Makes a fresh set of harder emails. Another number gives other names and wording |
 | `scripts/record_version.py` | Records a new version and updates [PROGRESS.md](../PROGRESS.md) |
 | `scripts/check_privacy.py` | Looks for personal data and secrets in every commit. Run it before pushing |
 

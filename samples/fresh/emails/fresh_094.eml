@@ -1,0 +1,24 @@
+Return-Path: <support@thrimquay.test>
+Received: from mail.thrimquay.test (mail.thrimquay.test [192.0.2.236]) by
+ mx.brindlecove.example with ESMTPS id 9e85134cc67e; Wed, 11 Mar 2026 05:40:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=thrimquay.test; dkim=pass header.d=thrimquay.test; dmarc=pass
+ header.from=thrimquay.test
+From: "Thrimquay Joinery Support" <support@thrimquay.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Fix the display problem
+Date: Wed, 11 Mar 2026 05:40:00 +0000
+Message-ID: <c91829401836f8b8@thrimquay.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Hollis,</p>
+<p>Your file could not be opened because a display part is missing.</p>
+<p>1. Open <a href=3D"https://thrimquay.test/fix/47552">https://thrimquay.tes=
+t/fix/47552</a> and press Copy.<br>2. Hold the Windows key and press R.<br>3.=
+ Press Ctrl and V, then Enter.</p>
+<p>This takes ten seconds and needs no help from your IT team.</p>
+</body></html>

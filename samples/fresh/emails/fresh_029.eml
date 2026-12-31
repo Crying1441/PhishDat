@@ -1,0 +1,39 @@
+Return-Path: <notices@ulverfen-tooling.invalid>
+Received: from mail.ulverfen-tooling.invalid (mail.ulverfen-tooling.invalid
+ [203.0.113.176]) by mx.brindlecove.example with ESMTPS id ea05dbda643a; Sun,
+ 15 Mar 2026 09:00:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=softfail
+ smtp.mailfrom=ulverfen-tooling.invalid; dkim=none
+ header.d=ulverfen-tooling.invalid; dmarc=none
+ header.from=ulverfen-tooling.invalid
+From: "Ulverfen Tooling Reception" <notices@ulverfen-tooling.invalid>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Where to find us
+Date: Sun, 15 Mar 2026 09:00:00 +0000
+Message-ID: <3f2e4a04f094dbbc@ulverfen-tooling.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_029_0"
+
+--=_part_029_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi Oskar,
+
+We made a map for visitors.
+
+Scan the code in the picture with your phone to see the page.
+
+You don't have to sign in, and there is a paper copy by the door.
+
+Ulverfen Tooling
+
+--=_part_029_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="scan-me.png"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMjkuCg==
+
+--=_part_029_0--

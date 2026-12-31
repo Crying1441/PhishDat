@@ -1,0 +1,27 @@
+Return-Path: <hello@briskcombe-joinery.example>
+Received: from mail.briskcombe-joinery.example
+ (mail.briskcombe-joinery.example [192.0.2.56]) by mx.brindlecove.example with
+ ESMTPS id 6d7777f50155; Wed, 18 Mar 2026 01:01:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=briskcombe-joinery.example; dkim=pass
+ header.d=briskcombe-joinery.example; dmarc=pass
+ header.from=briskcombe-joinery.example
+From: "Briskcombe Reader" <hello@briskcombe-joinery.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Your Briskcombe Reader settings
+Date: Wed, 18 Mar 2026 01:01:00 +0000
+Message-ID: <49d119e078de49fc@briskcombe-joinery.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Tobin,</p>
+<p>You removed our access to your calendar yesterday. It can't read anything =
+of yours any more.</p>
+<p>What each permission means: <a href=3D"https://briskcombe-joinery.example/=
+permissions/78867">https://briskcombe-joinery.example/permissions/78867</a></=
+p>
+<p>You don't have to approve or accept anything. If you want it back one day,=
+ you can start from your own settings.</p>
+</body></html>

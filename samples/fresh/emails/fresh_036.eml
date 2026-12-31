@@ -1,0 +1,24 @@
+Return-Path: <invite@peddlethwaite.invalid>
+Received: from mail.peddlethwaite.invalid (mail.peddlethwaite.invalid
+ [192.0.2.104]) by mx.brindlecove.example with ESMTPS id ff91dd1aeb5f; Mon, 23
+ Mar 2026 13:12:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=peddlethwaite.invalid; dkim=pass
+ header.d=peddlethwaite.invalid; dmarc=pass header.from=peddlethwaite.invalid
+From: "Peddlethwaite Signage Invitations" <invite@peddlethwaite.invalid>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Invitation to join: Garden club
+Date: Mon, 23 Mar 2026 13:12:00 +0000
+Message-ID: <27cd41ee72592b23@peddlethwaite.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hollis, you were invited to the group "Garden club 2".</p>
+<p>Message from the group owner: Good to meet you on Saturday. We meet once a=
+ month and it is free. Questions? Call 555-0137 any evening and leave a messa=
+ge.</p>
+<p>Accept the invitation: <a href=3D"https://peddlethwaite.invalid/join/88602=
+">https://peddlethwaite.invalid/join/88602</a></p>
+</body></html>

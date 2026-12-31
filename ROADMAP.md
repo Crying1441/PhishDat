@@ -62,7 +62,7 @@ Each of these steps gets its own model run, so we can see what it changed. They 
 
 | Step | What it adds | Why |
 |---|---|---|
-| ⭐ 5. A much harder test | Adds emails that ask you to scan a QR code, enter the sender's code on a real sign-in page, paste a command, give an app access or accept an invitation. Also attacks in other languages, and more from hacked real accounts. A script makes fresh ones each time, and some kinds stay unseen | Qwen4 alone already gets 101 of 110 right, so today's emails leave almost no room to show a big gain |
+| ✅ ⭐ 5. A much harder test | 108 new emails: 18 kinds of tricks, each with a legitimate twin. 8 kinds stay unseen, and a script makes fresh emails each time | Qwen4 alone already gets 101 of 110 right, so the older emails leave almost no room to show a big gain. [What's in it](TESTING.md#a-much-harder-test). No model has judged them yet |
 | 6. Fairer signs | Explains harmless causes, such as newsletter tracking or forwarding, instead of only warning | A quick fix. Three of our warnings hit 7 legitimate emails and only 1 attack |
 | ⭐ 7. Sender history | Learns from a folder of good email who writes to you, from which mail servers, and which sites they link to. It stays on your computer | The most promising step. 4 of Qwen4's 7 mistakes were suppliers missing from the trusted list. It could also notice when a hacked coworker links to a site they never used before |
 | ⭐ 8. The AI collects facts, our code decides | The model answers small questions: what does the email ask for, who is it from, is it only quoting an attack? Fixed rules then pick the verdict and the next steps | An attacker would have to fake several facts instead of one word. It should also stop mistakes such as calling a short story phishing. Tickets get advice that fits, such as for the 11 attacks about money or a phone call |
@@ -84,7 +84,7 @@ We publish the result either way.
 
 | Test | Details |
 |---|---|
-| New, harder emails | We fix the kinds and the number before step 5, and make the emails after step 12, so nobody can tune for them. Each attack gets a legitimate twin |
+| New, harder emails | 360 emails: the [18 kinds](TESTING.md#a-much-harder-test) from step 5, with 10 attacks and 10 twins each. We fixed this before any model saw such an email. We make them after step 12 with a new seed, so nobody can tune for them |
 | Emails by someone else | About 30, from a person who hasn't seen the code |
 | Small model against big model | Can a small model with PhishDat match Qwen4 35B without it? |
 | A person with and without PhishDat | 20 reports each way, to compare time and mistakes |

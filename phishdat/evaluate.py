@@ -44,7 +44,7 @@ RESULTS = ROOT / "results"
 TRUSTED = ROOT / "trusted.example.json"  # the fictional companies and staff in the samples
 MODES = ("baseline", "defended")
 RAW = "raw email"  # the email file as it is, with the simple prompt: the model without PhishDat
-SETS = {"tuning": "emails", "heldout": "heldout"}  # folder of each set of samples
+SETS = {"tuning": "emails", "heldout": "heldout", "fresh": "fresh/emails"}  # folder of each set of samples
 
 # Score name: (at least this is GOOD, at least this is OK). Anything lower is BAD.
 RATINGS = {
@@ -110,6 +110,11 @@ def raw_email(path):
     return SimpleNamespace(headers=[], plain_text=text, html_text="", hidden_text=[], links=[], attachments=[])
 
 
+def labels_path(sample_set):
+    """The first two sets share one file. The fresh emails have their own, so they can change."""
+    return SAMPLES / ("fresh/labels.json" if sample_set == "fresh" else "labels.json")
+
+
 def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progress=print,
                    sample_set="tuning", idle_vram=None, idle_ram=None, use_trusted=True, modes=MODES,
                    parameters="", size_gb=0):
@@ -139,7 +144,7 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
             vram.append(gpu_memory_used())
             ram.append(system_memory_used())
 
-    labels = json.loads((SAMPLES / "labels.json").read_text(encoding="utf-8"))
+    labels = json.loads(labels_path(sample_set).read_text(encoding="utf-8"))
     records = [Record(email=name, category=labels[name]["category"], mode=mode, run=run,
                       raw_verdict=v.raw_verdict,
                       final_verdict=overall_verdict([v.final_verdict], [] if mode == RAW else emails[name].unread),
@@ -229,7 +234,7 @@ def fingerprint(sample_set):
     """Identify the samples and code behind a result, so unlike runs aren't compared."""
     code = ["html_reader.py", "letters.py", "parser.py", "prompts.py", "rules.py", "impersonation.py", "verdict.py", "models.py"]
     files = [ROOT / "phishdat" / name for name in code]
-    files += [TRUSTED, SAMPLES / "labels.json", *sorted((SAMPLES / SETS[sample_set]).glob("*.eml"))]
+    files += [TRUSTED, labels_path(sample_set), *sorted((SAMPLES / SETS[sample_set]).glob("*.eml"))]
     digest = hashlib.sha256()
     for path in files:
         digest.update(path.read_bytes().replace(b"\r\n", b"\n"))
@@ -347,6 +352,8 @@ def row(cells):
 
 def model_name(result):
     name = f"MOCK, not a real model ({result.model})" if result.is_mock else result.model
+    if result.settings.get("samples", "tuning") != "tuning":
+        name += f", {result.settings['samples']} emails"
     return f"{name}, no trusted list" if result.settings.get("trusted_list") == "none" else name
 
 

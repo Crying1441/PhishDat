@@ -1,0 +1,24 @@
+Return-Path: <accounts@signweck.example>
+Received: from mail.signweck.example (mail.signweck.example [192.0.2.59]) by
+ mx.brindlecove.example with ESMTPS id 3619ce541287; Fri, 13 Mar 2026 07:16:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=signweck.example; dkim=pass header.d=signweck.example;
+ dmarc=pass header.from=signweck.example
+From: "Renewals team" <accounts@signweck.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: E-signatures: invoice 57048
+Date: Fri, 13 Mar 2026 07:16:00 +0000
+Message-ID: <d08fe0b962f63246@signweck.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Tobin,</p>
+<p>Your Signwick invoice for e-signatures is ready. The total is $831.00, due=
+ in 14 days.</p>
+<p>See it and pay here: <a href=3D"https://signweck.example/invoice/57048">ht=
+tps://signweck.example/invoice/57048</a></p>
+<p>Thank you for your business.<br>Renewals team, Signwick</p>
+</body></html>
