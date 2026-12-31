@@ -6,6 +6,17 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## Automatic tests
+
+This is step 4 of [roadmap 2](ROADMAP.md). GitHub now runs all 1,398 tests after every change, on a clean Windows machine and a clean Linux machine. Before, they had only run on one Windows PC. All of them passed on both.
+
+- **They need no AI model,** so they check the code and not how well a model judges. The model results are in [Results](docs/RESULTS.md).
+- **They can't use the network.** Only getting the code and installing the packages can.
+- **Nobody else's scripts are involved.** The [job](.github/workflows/tests.yml) has only plain commands and pinned packages, and gets no access to the repository or any secrets.
+- **Only Python 3.12 is tested,** although PhishDat should also work with 3.11.
+
+The [latest runs](https://github.com/Crying1441/PhishDat/actions/workflows/tests.yml) are public.
+
 ## A reply to the coworker
 
 This is step 3 of [roadmap 2](ROADMAP.md). PhishDat now drafts a short answer for the person who reported the email. The worst mistake here is telling someone that an attack is fine.

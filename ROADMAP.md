@@ -43,7 +43,7 @@ These steps don't change how an email is judged, so they need no model run. ✅ 
 | ✅ 1. Safer block drafts | Holds back block drafts unless an email is called "phishing" | 9 legitimate emails came with a draft to block the sender or its website. [Now none do](TESTING.md#safer-block-drafts) |
 | ✅ 2. Better Defender queries | Shows who wrote back, who signed in after a click, and where the email is now | 14 of 65 attacks have no link or file, and no query looked for replies. [Now every attack has one](TESTING.md#better-defender-queries) |
 | ✅ 3. A reply to the coworker | Drafts a short answer for the person who reported the email | PhishDat wrote a ticket for the analyst, but nothing for them. [Now they get an answer too](TESTING.md#a-reply-to-the-coworker) |
-| 4. A picture and automatic tests | Puts a screenshot on the main page, and runs the tests on GitHub after every change | The main page has no picture, and the tests only run on one PC |
+| ✅ 4. A picture and automatic tests | Puts a screenshot on the main page, and runs the tests on GitHub after every change | The main page had no picture, and the tests only ran on one PC. [Now they run on Windows and Linux](TESTING.md#automatic-tests) |
 
 ### After part 1
 

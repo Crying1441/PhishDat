@@ -1,0 +1,33 @@
+# Runs all tests on GitHub's own machines after every change.
+# It uses only plain commands, no ready-made actions, and gets no access to the repository or any secrets.
+name: Tests
+on: [push, pull_request]
+permissions: {}
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Get the code
+        run: |
+          git init -q .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Set up Python
+        run: |
+          python -m venv .venv
+          if [ -d .venv/Scripts ]; then cygpath -w "$PWD/.venv/Scripts" >> "$GITHUB_PATH"; .venv/Scripts/python --version
+          else echo "$PWD/.venv/bin" >> "$GITHUB_PATH"; .venv/bin/python --version; fi
+      - name: Install the pinned packages
+        run: |
+          python -m pip install --quiet --disable-pip-version-check --no-deps --only-binary :all: -r requirements.txt
+      - name: Run the tests, which can't use the network
+        run: python -m pytest -q
