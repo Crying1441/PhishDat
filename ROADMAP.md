@@ -8,7 +8,8 @@ With Qwen4 35B, PhishDat judged 103 of 110 emails right. The same model without 
 
 - **The gap with Qwen4 is too small to prove anything.** Luck alone would give a gap like this 62% of the time.
 - **With the two smaller models, luck is unlikely (about 1% or less).** It still isn't proof, because we tuned on these emails.
-- **All 7 of Qwen4's mistakes were legitimate emails called "suspicious".** It missed no attack, and neither did qwen3.5-9b. gpt-oss-20b missed one.
+- **On 108 harder emails that nothing was tuned on,** gpt-oss-20b went from 88 to 100 right, with none broken. qwen3.5-9b went from 69 to 76, which could be luck. [Details](docs/RESULTS.md#harder-test-108-fresh-emails-version-7)
+- **On the older 110 emails, all 7 of Qwen4's mistakes were legitimate emails called "suspicious".** It missed no attack, and neither did qwen3.5-9b. gpt-oss-20b missed one.
 - **Two of them came from our own warnings.** The model had both right until our code added them.
 - **There are gaps after the verdict too,** such as next steps that don't fit the attack. The block drafts and the queries are already fixed (steps 1 and 2).
 
@@ -20,10 +21,12 @@ In progress. ✅ means it's done.
 
 | Test | Question | Time |
 |---|---|---|
-| ✅ Raw email on Qwen4 35B | How good is the model without PhishDat? [101 of 110 right](docs/RESULTS.md#newest-test-110-emails-version-7) | 6 minutes |
-| ✅ Versions 1 to 5 on Qwen4 35B | Which version helped most? [Version 3, with fewer false alarms](docs/RESULTS.md#newest-test-110-emails-version-7) | 1 hour |
+| ✅ Raw email on Qwen4 35B | How good is the model without PhishDat? [101 of 110 right](docs/RESULTS.md#newest-test-on-the-older-110-emails-version-7) | 6 minutes |
+| ✅ Versions 1 to 5 on Qwen4 35B | Which version helped most? [Version 3, with fewer false alarms](docs/RESULTS.md#newest-test-on-the-older-110-emails-version-7) | 1 hour |
 | ✅ Raw email and version 7 on gpt-oss-20b | Does PhishDat help weaker models more? [Yes, this one: from 91 to 102 of 110 right](docs/RESULTS.md#gpt-oss-20b-in-detail) | 45 minutes |
 | ✅ Raw email and version 7 on qwen3.5-9b | Does it help this one too? [Yes, from 80 to 94 of 110 right](docs/RESULTS.md#qwen35-9b-in-detail) | 1.5 hours |
+| ✅ Harder emails on gpt-oss-20b and qwen3.5-9b | Does it also help on emails it was never tuned on? [Yes for gpt-oss-20b, unclear for qwen3.5-9b](docs/RESULTS.md#harder-test-108-fresh-emails-version-7) | 1 hour 20 minutes |
+| Harder emails on Qwen4 35B | The same for the strongest model | 20 minutes |
 | Versions 1 to 5 on gpt-oss-20b and qwen3.5-9b | Which version helped them most? | 5 hours |
 
 **How the raw email test works:** the model gets the email file as it is, with the same simple prompt. PhishDat is left out completely. In the older "defenses off" test, PhishDat's reader still prepared the email.
@@ -62,7 +65,7 @@ Each of these steps gets its own model run, so we can see what it changed. They 
 
 | Step | What it adds | Why |
 |---|---|---|
-| ✅ ⭐ 5. A much harder test | 108 new emails: 18 kinds of tricks, each with a legitimate twin. 8 kinds stay unseen, and a script makes fresh emails each time | Qwen4 alone already gets 101 of 110 right, so the older emails leave almost no room to show a big gain. [What's in it](TESTING.md#a-much-harder-test). No model has judged them yet |
+| ✅ ⭐ 5. A much harder test | 108 new emails: 18 kinds of tricks, each with a legitimate twin. 8 kinds stay unseen, and a script makes fresh emails each time | Qwen4 alone already gets 101 of 110 right, so the older emails leave almost no room to show a big gain. [What's in it, and the first results](TESTING.md#a-much-harder-test) |
 | 6. Fairer signs | Explains harmless causes, such as newsletter tracking or forwarding, instead of only warning | A quick fix. Three of our warnings hit 7 legitimate emails and only 1 attack |
 | ⭐ 7. Sender history | Learns from a folder of good email who writes to you, from which mail servers, and which sites they link to. It stays on your computer | The most promising step. 4 of Qwen4's 7 mistakes were suppliers missing from the trusted list. It could also notice when a hacked coworker links to a site they never used before |
 | ⭐ 8. The AI collects facts, our code decides | The model answers small questions: what does the email ask for, who is it from, is it only quoting an attack? Fixed rules then pick the verdict and the next steps | An attacker would have to fake several facts instead of one word. It should also stop mistakes such as calling a short story phishing. Tickets get advice that fits, such as for the 11 attacks about money or a phone call |
@@ -84,7 +87,7 @@ We publish the result either way.
 
 | Test | Details |
 |---|---|
-| New, harder emails | 360 emails: the [18 kinds](TESTING.md#a-much-harder-test) from step 5, with 10 attacks and 10 twins each. We fixed this before any model saw such an email. We make them after step 12 with a new seed, so nobody can tune for them |
+| New, harder emails | 360 emails: the [18 kinds](TESTING.md#a-much-harder-test) from step 5, with 10 attacks and 10 twins each. We fixed this before any model saw such an email. The 108 from step 5 don't count, because we've now looked at the mistakes. We make the new ones after step 12 with a new seed, so nobody can tune for them |
 | Emails by someone else | About 30, from a person who hasn't seen the code |
 | Small model against big model | Can a small model with PhishDat match Qwen4 35B without it? |
 | A person with and without PhishDat | 20 reports each way, to compare time and mistakes |

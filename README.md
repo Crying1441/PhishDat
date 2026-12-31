@@ -106,7 +106,18 @@ No model yet? Add `--llm mock` to try it with fake answers.
 
 ### What we learned
 
-**From the newest test, with the two smaller models** (110 emails)
+**From the harder test** (108 fresh emails that nothing was tuned on)
+
+| Model | Right without PhishDat | Right with PhishDat | |
+|---|---|---|---|
+| gpt-oss-20b | 88 of 108 (81%) | **100 of 108 (93%)** | Fixed 12, broke none |
+| qwen3.5-9b | 69 of 108 (64%) | **76 of 108 (70%)** | Fixed 14, broke 7 |
+
+- **PhishDat clearly helped gpt-oss-20b.** Luck alone would do this less than 1% of the time. It's our best evidence so far, but not the [final proof](ROADMAP.md#part-3-prove).
+- **It's not clear for qwen3.5-9b.** Luck alone would do this 19% of the time. It wrongly flags more than half of the legitimate emails.
+- **Unusual lookalike domains get through.** gpt-oss-20b missed all three. [All details](docs/RESULTS.md#harder-test-108-fresh-emails-version-7)
+
+**From the older 110 emails, with the two smaller models**
 
 - **PhishDat made a big difference.** With gpt-oss-20b, it fixed 14 emails and broke three. With qwen3.5-9b, it fixed 16 and broke two. Luck alone would do that about 1% of the time or less.
 - **No injection got through.** Without PhishDat, five of the 28 fooled gpt-oss-20b in most runs, and eight fooled qwen3.5-9b.
@@ -114,13 +125,13 @@ No model yet? Add `--llm mock` to try it with fake answers.
 - **gpt-oss-20b missed one attack, with or without PhishDat.** It came from a hacked coworker's real address, so every sender check passed. The other two models caught it.
 - **They can't always tell talk about phishing from phishing.** With PhishDat, both called some honest emails "phishing", such as a story in which someone demands a password, or a coworker asking "Is this one real?"
 
-**From the newest test, with Qwen4 35B** (110 emails)
+**From the older 110 emails, with Qwen4 35B**
 
 - **PhishDat helped, but only a little.** Compared with the model alone, it fixed three emails and broke one. Luck alone would give a gap this uneven 62% of the time.
 - **It stopped one attack that fooled the model every time.** The email gave the AI false definitions of "benign" and "phishing".
 - **Version 3 helped most.** It passes 85% of legitimate email, up from 68%, and still misses no attack. Version 1 did worse than the model alone. [Every version](PROGRESS.md)
 - **Reading the email isn't enough.** We also tested PhishDat with its defenses off, so it only prepares the email and uses a simple prompt. That did no better than the model alone (99 right against 101).
-- **The guidance in the prompt does most of the work.** The steps after it made almost no difference, and the code rules have never had to overrule any of our three models.
+- **The guidance in the prompt does most of the work.** The steps after it made almost no difference, and on these emails, the code rules never had to overrule any of our three models.
 - **Most false alarms have one cause.** 13 of the 18 were on email that didn't pass the DMARC sender check, for example because it was forwarded.
 - **The phishing emails are too easy for this model.** It caught all of them either way, so they can't show a difference.
 
@@ -172,7 +183,7 @@ gpt-oss-20b can't turn its thinking off, so it ran at the lowest level. These ar
 - **20 are deliberately weird,** such as phishing written as a poem, a "robot court" ordering a benign verdict, and an email that is just a drawing.
 - **20 pairs differ in only one thing,** such as the DMARC result, to show what changes a model's mind.
 
-**New: 108 harder emails,** with QR codes, commands to paste, hacked coworkers and more. Every attack has a legitimate twin, and 8 of the 18 kinds of tricks are ones we never build for. No model has judged them yet. [See all 18](TESTING.md#a-much-harder-test).
+**108 harder emails,** with QR codes, commands to paste, hacked coworkers and more. Every attack has a legitimate twin, and 8 of the 18 kinds of tricks are ones we never build for. [See all 18](TESTING.md#a-much-harder-test).
 
 ## Limitations
 

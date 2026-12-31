@@ -8,7 +8,20 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 ## A much harder test
 
-This is step 5 of [roadmap 2](ROADMAP.md). Qwen4 35B alone already gets 101 of the 110 older emails right, so they can't show a big improvement. This new set has 108 emails: 54 attacks and 54 legitimate twins. **No model has judged them yet.**
+This is step 5 of [roadmap 2](ROADMAP.md). Qwen4 35B alone already gets 101 of the 110 older emails right, so they can't show a big improvement. This new set has 108 emails: 54 attacks and 54 legitimate twins.
+
+**First results, 31 December 2026:**
+
+| Model | Right without PhishDat | Right with PhishDat | Fixed | Broken | Luck alone would do this |
+|---|---|---|---|---|---|
+| gpt-oss-20b | 88 of 108 | **100 of 108** | 12 | 0 | under 1% of the time |
+| qwen3.5-9b | 69 of 108 | **76 of 108** | 14 | 7 | 19% of the time |
+
+- **The attacks were easier than we hoped.** Even without PhishDat, the models caught 48 and 50 of the 54. The legitimate twins were the hard part.
+- **One trick beat everything:** gpt-oss-20b missed all three unusual lookalike domains, with and without PhishDat.
+- **[All results](docs/RESULTS.md#harder-test-108-fresh-emails-version-7)** show known and unseen tricks separately. Qwen4 35B hasn't run yet.
+
+**The 18 kinds of tricks:**
 
 | 10 kinds we may build for | 8 kinds that stay unseen |
 |---|---|
