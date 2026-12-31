@@ -6,6 +6,26 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## Do we only catch the tricks we know?
+
+Partly, yes. On 30 December 2026 we tested our own lookalike check, which compares a domain with your trusted list. We gave it 20 kinds of fake domains for 200 made-up company names that it had never seen, three times with new names.
+
+| Kind of fake domain, for example for "kesbury" | Caught |
+|---|---|
+| 12 kinds it was built for, such as an extra word (`kesbury-hub`), one wrong letter (`kesmury`) or foreign letters | 🟢 96–100% |
+| `cl` for `d`, or `u` for `v` (`clunbury` for "dunbury") | 🔴 16–21% |
+| Numbers for several letters (`grism3r3` for "grismere") | 🔴 0% |
+| One wrong letter and an extra word (`kmsbury-group`) | 🔴 0% |
+| Two wrong letters (`kesbdoy`) | 🔴 0% |
+| The halves turned around (`burykes`) | 🔴 0% |
+| A word inside the name (`kesdeskbury`) | 🔴 0% |
+| Only half the name (`kes-hub`), or just its letters (`kb-team`) | 🔴 0% |
+
+- **Our emails didn't show this,** because their fake domains nearly all use the same trick: a trusted name with an extra word.
+- **This tests only the code check.** The model also reads the email and may still catch these. We haven't measured that yet.
+- **We won't just add eight more rules.** The next attacker would use a ninth trick, and looser rules flag more honest companies. The better question is "has this sender ever written to you before?", which is step 7 of the [roadmap](ROADMAP.md).
+- **Honest companies with similar names:** 2, 5 and 10 of 200 were wrongly flagged. Our made-up names are more alike than real ones, so expect less in practice.
+
 ## What is still missing
 
 On 30 December 2026 we went through every mistake that the three models made with PhishDat, using their saved answers. No model had to run again.

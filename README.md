@@ -182,6 +182,7 @@ gpt-oss-20b can't turn its thinking off, so it ran at the lowest level. These ar
 **About detection**
 
 - **Code rules are a weak backup.** They look for common English phrases, so other languages and polite wording get past them. Without a trusted list, they catch all 10 of the first injections but only 3 of the 18 newer ones. We don't add phrases just to pass our own emails, because that would prove nothing. The prompt is the main defense.
+- **Lookalike checks only know common tricks.** They catch nearly every fake domain with an extra word or one wrong letter, but [almost none of the less common kinds](TESTING.md#do-we-only-catch-the-tricks-we-know).
 - **Lookalike checks need your `trusted.json`.** Without it, PhishDat only spots foreign letters and a fake address shown as the sender's name. With the example list, they give a strong warning on 38 of the 65 attacks we tune on, and on no legitimate email. They can't help with a hacked account that uses its real address, or with a lookalike of a company you didn't list.
 - **Good signs can mislead.** 14 of those 65 attacks pass the DMARC check without a strong warning, so the AI is told something good about them. Qwen4 35B and qwen3.5-9b still caught them all, but gpt-oss-20b missed one.
 - **Rewritten links cause false alarms.** Services such as Safe Links put their own address in front, so a link seems to go somewhere other than it says.

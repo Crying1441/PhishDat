@@ -34,6 +34,17 @@ From now on, every result also saves the model's reasons, so we can see why it w
 
 One step at a time. **A step stays only if it helps.** Otherwise we take it out, which keeps the code small.
 
+### No fixes made to pass a test
+
+It's easy to write a rule for an attack we already know, and then pass our own test for it. That proves nothing. So for every step that changes how emails are judged:
+
+1. **Fresh emails each time.** New names, new wording and new kinds of tricks. Once we've used an email to improve something, it no longer counts as a test for it.
+2. **Some kinds of tricks stay unseen.** We don't build for them. We report known and unseen kinds separately, because a big gap between them means we only learned our own tests.
+3. **Fix the cause, not the example.** A new rule has to help with tricks other than the one that inspired it. Otherwise we leave it out.
+4. **Every attack gets a legitimate twin,** so flagging everything doesn't score well.
+
+[Our first check](TESTING.md#do-we-only-catch-the-tricks-we-know) shows why this matters.
+
 ### Can start now
 
 These steps don't change how an email is judged, so they need no model run. ✅ means it's built.
@@ -51,7 +62,7 @@ Each of these steps gets its own model run, so we can see what it changed. They 
 
 | Step | What it adds | Why |
 |---|---|---|
-| ⭐ 5. A much harder test | Adds emails that ask you to scan a QR code, enter the sender's code on a real sign-in page, paste a command, give an app access or accept an invitation. Also attacks in other languages, and more from hacked real accounts | Qwen4 alone already gets 101 of 110 right, so today's emails leave almost no room to show a big gain |
+| ⭐ 5. A much harder test | Adds emails that ask you to scan a QR code, enter the sender's code on a real sign-in page, paste a command, give an app access or accept an invitation. Also attacks in other languages, and more from hacked real accounts. A script makes fresh ones each time, and some kinds stay unseen | Qwen4 alone already gets 101 of 110 right, so today's emails leave almost no room to show a big gain |
 | 6. Fairer signs | Explains harmless causes, such as newsletter tracking or forwarding, instead of only warning | A quick fix. Three of our warnings hit 7 legitimate emails and only 1 attack |
 | ⭐ 7. Sender history | Learns from a folder of good email who writes to you, from which mail servers, and which sites they link to. It stays on your computer | The most promising step. 4 of Qwen4's 7 mistakes were suppliers missing from the trusted list. It could also notice when a hacked coworker links to a site they never used before |
 | ⭐ 8. The AI collects facts, our code decides | The model answers small questions: what does the email ask for, who is it from, is it only quoting an attack? Fixed rules then pick the verdict and the next steps | An attacker would have to fake several facts instead of one word. It should also stop mistakes such as calling a short story phishing. Tickets get advice that fits, such as for the 11 attacks about money or a phone call |
