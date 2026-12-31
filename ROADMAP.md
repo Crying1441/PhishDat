@@ -27,7 +27,7 @@ In progress. ✅ means it's done.
 | ✅ Raw email and version 7 on qwen3.5-9b | Does it help this one too? [Yes, from 80 to 94 of 110 right](docs/RESULTS.md#qwen35-9b-in-detail) | 1.5 hours |
 | ✅ Harder emails on gpt-oss-20b and qwen3.5-9b | Does it also help on emails it was never tuned on? [Yes for gpt-oss-20b, unclear for qwen3.5-9b](docs/RESULTS.md#harder-test-108-fresh-emails-version-7) | 1 hour 20 minutes |
 | Harder emails on Qwen4 35B | The same for the strongest model | 20 minutes |
-| Versions 1 to 5 on gpt-oss-20b and qwen3.5-9b | Which version helped them most? | 5 hours |
+| ✅ Versions 1 to 5 on gpt-oss-20b and qwen3.5-9b | Which version helped them most? [Version 3 again](docs/RESULTS.md#newest-test-on-the-older-110-emails-version-7) | 4 hours |
 
 **How the raw email test works:** the model gets the email file as it is, with the same simple prompt. PhishDat is left out completely. In the older "defenses off" test, PhishDat's reader still prepared the email.
 

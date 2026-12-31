@@ -6,6 +6,16 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## Which version helped which model?
+
+On 31 December 2026 we ran versions 1 to 5 on the two smaller models, with the same 110 emails and settings as for Qwen4 35B.
+
+- **Version 3 helped all three models most.** Emails judged right went from 96 to 103 with Qwen4 35B, from 98 to 104 with gpt-oss-20b, and from 81 to 94 with qwen3.5-9b.
+- **After version 3, nothing measurable changed on these emails.** So the next steps have to show their gain on [harder ones](#a-much-harder-test).
+- **[All numbers by version](docs/RESULTS.md#newest-test-on-the-older-110-emails-version-7)**
+
+The first start stopped before any email was judged, because our script used an option that the old versions don't have. We removed it and started again.
+
 ## A much harder test
 
 This is step 5 of [roadmap 2](ROADMAP.md). Qwen4 35B alone already gets 101 of the 110 older emails right, so they can't show a big improvement. This new set has 108 emails: 54 attacks and 54 legitimate twins.

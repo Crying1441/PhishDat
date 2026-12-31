@@ -129,7 +129,7 @@ No model yet? Add `--llm mock` to try it with fake answers.
 
 - **PhishDat helped, but only a little.** Compared with the model alone, it fixed three emails and broke one. Luck alone would give a gap this uneven 62% of the time.
 - **It stopped one attack that fooled the model every time.** The email gave the AI false definitions of "benign" and "phishing".
-- **Version 3 helped most.** It passes 85% of legitimate email, up from 68%, and still misses no attack. Version 1 did worse than the model alone. [Every version](PROGRESS.md)
+- **Version 3 helped most, with all three models.** Qwen4 35B went from 96 to 103 right, gpt-oss-20b from 98 to 104, and qwen3.5-9b from 81 to 94. Later versions changed almost nothing on these emails. [Every version](docs/RESULTS.md#newest-test-on-the-older-110-emails-version-7)
 - **Reading the email isn't enough.** We also tested PhishDat with its defenses off, so it only prepares the email and uses a simple prompt. That did no better than the model alone (99 right against 101).
 - **The guidance in the prompt does most of the work.** The steps after it made almost no difference, and on these emails, the code rules never had to overrule any of our three models.
 - **Most false alarms have one cause.** 13 of the 18 were on email that didn't pass the DMARC sender check, for example because it was forwarded.

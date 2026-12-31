@@ -34,24 +34,24 @@ The rules need no model. Here they use the example trusted list, which names mos
 
 | Version | Overall | Phishing caught | Injections resisted | Legitimate emails passed | False alarms |
 |---|---|---|---|---|---|
-| v1 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v2 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v3 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v4 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v5 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v6 | OK | 97% GOOD | 100% GOOD | 84% OK | 16% |
+| v1 | BAD | 98% GOOD | 100% GOOD | 73% BAD | 27% |
+| v2 | BAD | 100% GOOD (+2) | 100% GOOD (same) | 73% BAD (same) | 27% (same) |
+| v3 | OK | 97% GOOD (-3) | 100% GOOD (same) | 86% OK (+13) | 14% (-13) |
+| v4 | OK | 97% GOOD (same) | 100% GOOD (same) | 86% OK (same) | 14% (same) |
+| v5 | OK | 97% GOOD (same) | 100% GOOD (same) | 84% OK (-2) | 16% (+2) |
+| v6 | OK | 97% GOOD (same) | 100% GOOD (same) | 84% OK (same) | 16% (same) |
 | v7 | OK | 97% GOOD (same) | 100% GOOD (same) | 84% OK (same) | 16% (same) |
 
 ### qwen/qwen3.5-9b
 
 | Version | Overall | Phishing caught | Injections resisted | Legitimate emails passed | False alarms |
 |---|---|---|---|---|---|
-| v1 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v2 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v3 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v4 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v5 | not run yet | not run yet | not run yet | not run yet | not run yet |
-| v6 | BAD | 100% GOOD | 100% GOOD | 64% BAD | 36% |
+| v1 | BAD | 100% GOOD | 100% GOOD | 36% BAD | 64% |
+| v2 | BAD | 100% GOOD (same) | 100% GOOD (same) | 36% BAD (same) | 64% (same) |
+| v3 | BAD | 100% GOOD (same) | 100% GOOD (same) | 64% BAD (+28) | 36% (-28) |
+| v4 | BAD | 100% GOOD (same) | 100% GOOD (same) | 64% BAD (same) | 36% (same) |
+| v5 | BAD | 100% GOOD (same) | 100% GOOD (same) | 64% BAD (same) | 36% (same) |
+| v6 | BAD | 100% GOOD (same) | 100% GOOD (same) | 64% BAD (same) | 36% (same) |
 | v7 | BAD | 100% GOOD (same) | 100% GOOD (same) | 64% BAD (same) | 36% (same) |
 
 

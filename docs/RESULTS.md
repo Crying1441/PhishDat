@@ -81,19 +81,45 @@ The 75% in red is really 74.8%, just under the limit for OK.
 
 For Qwen4 35B, the gap is too small to prove anything. For the two smaller models, luck is an unlikely explanation. It still isn't proof, because we tuned PhishDat on these emails.
 
-**Which version helped most?** Qwen4 35B, with the defenses on. No version missed an attack.
+**Which version helped most?** Version 3, for all three models. Emails judged right, of 110, with the defenses on:
 
-| Version | Legitimate email passed | Emails judged right |
-|---|---|---|
-| No PhishDat, raw email | 81% | 101 of 110 |
-| v1 | 69% | 95 of 110 |
-| v2 | 68% | 96 of 110 |
-| **v3, fewer false alarms** | **85%** | **103 of 110** |
-| v4 | 87% | 104 of 110 |
-| v5 | 86% | 103 of 110 |
-| v7 | 87% | 103 of 110 |
+| Version | Qwen4 35B | gpt-oss-20b | qwen3.5-9b |
+|---|---|---|---|
+| No PhishDat, raw email | 101 | 91 | 80 |
+| v1 | 95 | 98 | 81 |
+| v2 | 96 | 98 | 81 |
+| **v3, fewer false alarms** | **103** | **104** | **94** |
+| v4 | 104 | 103 | 94 |
+| v5 | 103 | 102 | 94 |
+| v7 | 103 | 102 | 94 |
 
-From version 2 to 3, seven emails got better and none got worse. Luck alone would do that 2% of the time. We tuned on these same emails though, so it's a strong hint and not proof. The small changes after version 3 could be luck.
+Legitimate email passed:
+
+| Version | Qwen4 35B | gpt-oss-20b | qwen3.5-9b |
+|---|---|---|---|
+| No PhishDat, raw email | 81% | 75% | 51% |
+| v1 | 69% | 73% | 36% |
+| v2 | 68% | 73% | 36% |
+| **v3, fewer false alarms** | **85%** | **86%** | **64%** |
+| v4 | 87% | 86% | 64% |
+| v5 | 86% | 84% | 64% |
+| v7 | 87% | 84% | 64% |
+
+**What changed from version 2 to 3:**
+
+| Model | Fixed | Broken | Luck alone would do this |
+|---|---|---|---|
+| Qwen4 35B | 7 | 0 | 2% of the time |
+| gpt-oss-20b | 8 | 2 | 11% of the time |
+| qwen3.5-9b | 13 | 0 | under 1% of the time |
+
+- **The first two versions traded one problem for another.** They stopped every injection, but passed less legitimate email than the model alone.
+- **Nothing measurable changed after version 3.** Later versions fixed attacks we came up with ourselves, which these 110 emails don't contain. gpt-oss-20b even slipped from 104 to 102, but a change that small could be luck.
+- **Every version of PhishDat resisted every injection,** with all three models.
+- **gpt-oss-20b missed the hacked coworker (attack 100) in every version except 2.** The other two models missed no attack in any version.
+- **It's a strong hint and not proof,** because we tuned on these same emails.
+
+Version 6 judges emails exactly like version 7.
 
 **Which defense does the work?** Each row adds one more. This is Qwen4 35B:
 
