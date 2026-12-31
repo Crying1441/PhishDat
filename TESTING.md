@@ -6,6 +6,31 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## What is still missing
+
+On 30 December 2026 we went through every mistake that the three models made with PhishDat, using their saved answers. No model had to run again.
+
+| | Qwen4 35B | gpt-oss-20b | qwen3.5-9b |
+|---|---|---|---|
+| Attacks missed, of 65 | 0 | 1 | 0 |
+| Legitimate emails wrongly flagged, of 45 | 7 | 7 | 16 |
+| Mistakes on suppliers that fail DMARC and aren't on the trusted list | 4 | 3 | 4 |
+
+- **30 of the 31 mistakes are false alarms.** 26 of them were called "suspicious", and four "phishing".
+- **Four emails fool all three models:** a newsletter with tracking links (030), two suppliers with a failing DMARC check (077 and 080), and a forwarded email (095).
+- **"Replies go to a different domain"** appears on five legitimate emails and one attack. That warning needs work.
+
+**Ideas that didn't work out:**
+
+| Idea | Result on the saved answers |
+|---|---|
+| Two models vote, and one "benign" is enough | At best 105 of 110 right, but it lets the missed attack through |
+| Two models vote, and both have to say "benign" | At best 100 of 110, because false alarms add up |
+| The majority of all three models | 102 of 110, no better than Qwen4 alone with PhishDat (103) |
+| Trust the model's own confidence | No use. gpt-oss-20b was 95% sure about the attack it missed |
+
+The five best ideas are marked in [roadmap 2](ROADMAP.md#after-part-1). All of these numbers come from the emails we tune on, so each idea still has to prove itself on new ones.
+
 ## Automatic tests
 
 This is step 4 of [roadmap 2](ROADMAP.md). GitHub now runs all 1,398 tests after every change, on a clean Windows machine and a clean Linux machine. Before, they had only run on one Windows PC. All of them passed on both.

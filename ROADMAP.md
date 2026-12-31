@@ -12,7 +12,7 @@ With Qwen4 35B, PhishDat judged 103 of 110 emails right. The same model without 
 - **Two of them came from our own warnings.** The model had both right until our code added them.
 - **There are gaps after the verdict too,** such as next steps that don't fit the attack. The block drafts and the queries are already fixed (steps 1 and 2).
 
-A strong model already reads well. So PhishDat has to give it what the email alone doesn't show: who normally writes to you, why a sender check failed, and a second look when the answer is unsure. It also has to help the analyst more after the verdict.
+**What's missing is context.** PhishDat reads an email well, but judges it like a stranger who has never seen your company's mail. So the next steps give it what the email alone doesn't show: who normally writes to you, why a sender check failed, and what you decided about similar emails.
 
 ## Part 1: Measure
 
@@ -47,17 +47,17 @@ These steps don't change how an email is judged, so they need no model run. ✅ 
 
 ### After part 1
 
-Each of these steps gets its own model run, so we can see what it changed.
+Each of these steps gets its own model run, so we can see what it changed. They are in the order we plan to build them. ⭐ marks the five that should help most. We picked them by [going through every mistake](TESTING.md#what-is-still-missing) the three models made.
 
 | Step | What it adds | Why |
 |---|---|---|
-| 5. Newer tricks in the tests | Adds emails that ask you to scan a QR code, enter the sender's code on a real sign-in page, paste a command, give an app access or accept an invitation. Also attacks in other languages | None of the 110 emails uses these tricks, and every attack is written for English readers |
-| 6. Fairer signs | Explains harmless causes, such as newsletter tracking or forwarding, instead of only warning | Three of our warnings hit 7 legitimate emails and only 1 attack |
-| 7. Real Outlook mail | Reads links rewritten by Safe Links, and Microsoft's own check for forwarded mail | Today, such a link can stop an honest forwarded email from ever being called benign |
-| 8. Sender history | Learns from a folder of good email who writes to you. It stays on your computer | 4 of the 7 mistakes were from suppliers missing from the trusted list |
-| 9. Next steps that fit the attack | Asks the model what the email wants, such as a password, a payment or a call. Our code then picks the checklist | Tickets always give the same two lines about clicks and passwords, but at least 11 of 65 attacks are about money or a phone call |
-| 10. Second look | Asks one more question when the answer is "suspicious" without a strong warning | Across three models, 61 of 65 "suspicious" answers were about legitimate email |
-| 11. Solved examples | Shows the model a few solved emails in the prompt | The guidance in the prompt has done most of the work so far, so we build on it |
+| ⭐ 5. A much harder test | Adds emails that ask you to scan a QR code, enter the sender's code on a real sign-in page, paste a command, give an app access or accept an invitation. Also attacks in other languages, and more from hacked real accounts | Qwen4 alone already gets 101 of 110 right, so today's emails leave almost no room to show a big gain |
+| 6. Fairer signs | Explains harmless causes, such as newsletter tracking or forwarding, instead of only warning | A quick fix. Three of our warnings hit 7 legitimate emails and only 1 attack |
+| ⭐ 7. Sender history | Learns from a folder of good email who writes to you, from which mail servers, and which sites they link to. It stays on your computer | The most promising step. 4 of Qwen4's 7 mistakes were suppliers missing from the trusted list. It could also notice when a hacked coworker links to a site they never used before |
+| ⭐ 8. The AI collects facts, our code decides | The model answers small questions: what does the email ask for, who is it from, is it only quoting an attack? Fixed rules then pick the verdict and the next steps | An attacker would have to fake several facts instead of one word. It should also stop mistakes such as calling a short story phishing. Tickets get advice that fits, such as for the 11 attacks about money or a phone call |
+| ⭐ 9. A second look | Asks one more question when the answer is "suspicious" without a strong warning: is there a harmless explanation? | 26 of the 31 mistakes were legitimate emails called "suspicious" |
+| ⭐ 10. Learning from solved cases | Shows the model similar emails that you've already confirmed, so it gets better as you correct it | Guidance in the prompt has helped most so far. It added 10 right answers for gpt-oss-20b and 12 for qwen3.5-9b |
+| 11. Real Outlook mail | Reads links rewritten by Safe Links, and Microsoft's own check for forwarded mail | Today, such a link can stop an honest forwarded email from ever being called benign |
 | 12. AI instructions in any language | Asks the model to look for them separately. Only built if our 86 old attacks fool a real model | Our code only knows common English phrases |
 
 ## Part 3: Prove
@@ -84,7 +84,8 @@ At Qwen4's gap to the raw email, we'd need about 900 new emails. A bigger gap ne
 
 ## Not now
 
-- **Training our own model.** It would learn the habits of our made-up emails, and score well here without being better on real mail.
+- **Training our own model.** It would learn the habits of our made-up emails, and score well here without being better on real mail. Step 10 learns from solved cases without any training.
+- **Letting two models vote.** [It didn't help](TESTING.md#what-is-still-missing) on the saved answers.
 - **Bigger models.** Everything runs on one home PC with a 16 GB graphics card and 64 GB of DDR5 RAM.
 - **Reading QR codes and images.** It needs new packages and a change to the safety rules. Step 5 shows whether the model spots such emails by their text.
 - **Extra trust for original emails inside a report** from your own organization, until that can be proven safely.
