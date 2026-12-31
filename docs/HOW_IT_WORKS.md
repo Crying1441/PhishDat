@@ -11,7 +11,7 @@ flowchart LR
     B --> D[Check with code rules]
     C --> E[Verdict]
     D --> E
-    E --> F[Queries, block drafts, ticket note]
+    E --> F[Queries, block drafts, ticket note, reply]
 ```
 
 1. **Read the email.** Python code finds the sender checks, links, hidden text and attachments.
@@ -33,6 +33,7 @@ If anything goes wrong, the result is "needs manual review", never "benign".
 | Code rules | [rules.py](../phishdat/rules.py) |
 | Group related emails | [campaign.py](../phishdat/campaign.py) |
 | Queries, block drafts, ticket note | [kql.py](../phishdat/kql.py), [report.py](../phishdat/report.py) |
+| Reply to the reporter | [reply.py](../phishdat/reply.py) |
 
 ## Reports and campaigns
 
@@ -68,6 +69,21 @@ A wrong block can cut off an honest company. So an email only gets its block dra
 
 - **Campaigns:** a draft is ready if at least one of the emails it comes from was called phishing.
 - **Attached emails:** each one counts on its own. The sender of the cover message counts as part of the attack, unless they're on your trusted list.
+
+## Reply to the reporter
+
+PhishDat drafts a short answer for the coworker who reported the email. It never sends it.
+
+| Verdict | What the reply says |
+|---|---|
+| Phishing | Don't touch it, and tell us right away if you already did |
+| Suspicious or needs manual review | We're still checking. Leave it alone until you hear from us |
+| Benign | We found no signs of phishing. Check with the sender if it asks for something unexpected |
+
+- **It only asks about what could have happened,** such as clicking a link or opening a file.
+- **Nothing from the email is copied into it.** An attacker can't put words, links or phone numbers in a message from your service desk. The AI doesn't write it either.
+- **Check the verdict before you send it,** above all "benign". PhishDat reminds you each time.
+- **Several files at once:** each file gets one reply. A benign email that is connected to an attack gets "still checking".
 
 ## Attacks it defends against
 

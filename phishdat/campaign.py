@@ -20,6 +20,7 @@ from .impersonation import Trusted, is_trusted
 from .kql import build_queries
 from .models import BlockSuggestion, KqlQuery, TriageResult
 from .parser import EmailParseError, domain_of, same_site
+from .reply import draft_reply, reply_for
 from .report import HELD_BACK, NEXT_STEPS, block_lines, display
 from .rules import overall_verdict
 from .triage import triage_bytes
@@ -206,6 +207,18 @@ def _ticket_note(campaign):
         lines += NEXT_STEPS
     lines.append("No action has been taken by PhishDat.")
     return "\n".join(lines)
+
+
+def draft_replies(reports, campaigns):
+    """One reply per file, as (file names, reply). Files that need the same reply are listed together."""
+    # A harmless-looking email that is connected to an attack isn't cleared yet.
+    in_attack = {m.report for c in campaigns if c.verdict != "benign" for m in c.members}
+    replies = {}
+    for report in reports:
+        reply = (reply_for(report.result, report.name in in_attack) if report.result
+                 else draft_reply("needs manual review", []))
+        replies.setdefault(reply, []).append(report.name)
+    return [(names, reply) for reply, names in replies.items()]
 
 
 def overview(reports, campaigns):

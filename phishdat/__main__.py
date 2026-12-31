@@ -15,11 +15,12 @@ import time
 from pathlib import Path
 
 from . import evaluate, web
-from .campaign import MAX_REPORTS, overview, triage_many
+from .campaign import MAX_REPORTS, draft_replies, overview, triage_many
 from .config import SetupError, load_cloud_settings, load_settings, load_virustotal_key
 from .enrich import MockProvider
 from .llm import CloudClient, LocalClient, MockClient
 from .parser import EmailParseError
+from .reply import reply_for
 from .report import display, held_back_text, overall_lines, split_drafts, verdict_lines
 from .impersonation import TRUSTED_FILE, load_trusted
 from .triage import triage_file
@@ -206,6 +207,8 @@ def run_campaigns(args, paths):
             print("\nDEFENDER KQL (not run)")
         for query in campaign.queries:
             print(f"\n{query.kql}")
+    for names, reply in draft_replies(reports, campaigns):
+        print_reply(reply, names)
 
 
 def run_triage(args):
@@ -276,6 +279,14 @@ def print_result(result, show_held_back):
             print(f"\n{'=' * 10} {title.upper()} {'=' * 10}")
         print_part(part, show_held_back)
     print(f"\nTICKET NOTE\n{result.ticket_note}")
+    print_reply(reply_for(result))
+
+
+def print_reply(reply, names=()):
+    print("\nREPLY TO THE REPORTER (draft, never sent)")
+    if names:
+        print(f"  For whoever sent: {display(', '.join(names))}")
+    print(f"  {reply.check}\n\n{reply.text}")
 
 
 def print_drafts(drafts):

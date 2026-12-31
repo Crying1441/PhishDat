@@ -65,5 +65,20 @@
 {% endif %}
 {% endfor %}
 
+<section class="part">
+  <h2>Replies to the reporters</h2>
+  <p>Drafts. PhishDat never sends them.</p>
+</section>
+{% for names, reply in replies %}
+<section class="row">
+  <h2>Reply {{ loop.index }}</h2>
+  <div>
+    <p>For whoever sent: {{ names | join(", ") }}</p>
+    <p class="hint">{{ reply.check }}</p>
+    <pre class="copy">{{ reply.text }}</pre>
+  </div>
+</section>
+{% endfor %}
+
 <p><a href="/">Check other emails</a></p>
 {% endblock %}

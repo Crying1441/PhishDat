@@ -14,6 +14,7 @@ Give it a reported email. It returns a verdict with evidence, plus drafts of the
 - **Microsoft Defender queries** to find who got the email, who clicked, who wrote back, and who signed in afterwards
 - **Block list entries** to review, held back unless the verdict is phishing
 - **A ticket note** to paste
+- **A reply** to the coworker who reported the email
 
 Here is a fake bank email with a hidden note to the AI (simplified):
 

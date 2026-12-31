@@ -10,9 +10,10 @@ from io import BytesIO
 from flask import Flask, Request, abort, render_template, request
 from markupsafe import Markup
 
-from .campaign import MAX_REPORTS, overview, triage_many
+from .campaign import MAX_REPORTS, draft_replies, overview, triage_many
 from .config import SetupError
 from .parser import MAX_BYTES, EmailParseError
+from .reply import reply_for
 from .report import display, held_back_text, split_drafts
 from .triage import triage_bytes
 from .verdict import MODES
@@ -87,13 +88,14 @@ def create_app(client, provider, port=5000, trusted=None):
                 reports, campaigns = triage_many([(u.filename, u.read()) for u in uploads],
                                                  provider, client, mode, trusted)
                 return render_template("campaigns.html", reports=reports, campaigns=campaigns,
-                                       overview=overview(reports, campaigns), in_campaign=True)
+                                       overview=overview(reports, campaigns), in_campaign=True,
+                                       replies=draft_replies(reports, campaigns))
             result = triage_bytes(uploads[0].read(), provider, client, mode, trusted)
         except EmailParseError as error:
             return message("Needs manual review", f"PhishDat can't read this email: {error}.", 422)
         except SetupError as error:
             return message("The LLM isn't available", str(error), 503)
-        return render_template("result.html", r=result)
+        return render_template("result.html", r=result, reply=reply_for(result))
 
     @app.errorhandler(413)
     def too_large(_):

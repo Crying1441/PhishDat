@@ -34,5 +34,13 @@
   <div><p class="hint">Click the text to select all of it.</p><pre class="copy">{{ r.ticket_note }}</pre></div>
 </section>
 
+<section class="row">
+  <h2>Reply to the reporter</h2>
+  <div>
+    <p class="hint">A draft. PhishDat never sends it. {{ reply.check }}</p>
+    <pre class="copy">{{ reply.text }}</pre>
+  </div>
+</section>
+
 <p><a href="/">Check another email</a></p>
 {% endblock %}

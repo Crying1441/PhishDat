@@ -6,6 +6,36 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## A reply to the coworker
+
+This is step 3 of [roadmap 2](ROADMAP.md). PhishDat now drafts a short answer for the person who reported the email. The worst mistake here is telling someone that an attack is fine.
+
+| What could go wrong | What PhishDat does |
+|---|---|
+| The attacker writes something that ends up in the reply | Nothing from the email is copied. There are only nine possible replies, and a test checks that hostile text can't create another |
+| One of several attached emails is bad | The worst verdict counts |
+| Part of the email can't be read | The reply says "still checking", and asks about everything |
+| An email looks harmless, but shares a link with an attack | The reply says "still checking" |
+| The reporter's own note has a link | Ignored, because the reply is about the email they reported |
+| The benign email has a file that PhishDat didn't open | The analyst is told to check it before sending |
+
+We broke the code on purpose in 12 ways, and the tests noticed every one.
+
+**What coworkers would have been told,** using the first run of each model's saved verdicts on the 110 emails:
+
+| | Qwen4 35B | gpt-oss-20b | qwen3.5-9b |
+|---|---|---|---|
+| Attack: "it is phishing" | 64 | 61 | 59 |
+| Attack: "still checking" | 1 | 3 | 6 |
+| Attack: "no signs of phishing" | 0 | **1** | 0 |
+| Honest email: "no signs of phishing" | 36 | 33 | 25 |
+| Honest email: "still checking" | 9 | 10 | 18 |
+| Honest email: "it is phishing" | 0 | **2** | **2** |
+
+**What this doesn't fix:** a wrong verdict gives a wrong reply. That's why PhishDat asks the analyst to confirm it first.
+
+The tests are in [test_reply.py](tests/test_reply.py).
+
 ## Better Defender queries
 
 This is step 2 of [roadmap 2](ROADMAP.md). Some attacks have no link and no file. They only want an answer, and PhishDat's queries couldn't show who gave one.
