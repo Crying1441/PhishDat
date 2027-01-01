@@ -138,5 +138,25 @@
     45
    ]
   }
+ },
+ {
+  "version": "8",
+  "name": "Fairer signs: mild warnings name harmless causes, passed checks no longer sound like proof",
+  "fingerprint": "3fe82e7ce6db",
+  "emails": "a6dcd47e4075",
+  "rules": {
+   "attacks": [
+    43,
+    65
+   ],
+   "injections": [
+    24,
+    28
+   ],
+   "legitimate": [
+    0,
+    45
+   ]
+  }
  }
 ]

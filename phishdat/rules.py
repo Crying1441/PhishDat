@@ -2,7 +2,8 @@
 
 find_signals() lists warning signs. A strong one means the email can't be called
 benign, whatever the LLM says. The texts are fixed and never quote the email,
-because the prompt presents them to the LLM as trusted facts.
+because the prompt presents them to the LLM as trusted facts. A mild warning also
+names its common harmless causes, so that it doesn't read like an accusation.
 """
 
 import base64
@@ -62,16 +63,18 @@ def find_signals(email, enrichment=(), trusted=None):
     verified = email.auth.dmarc == "pass"
     unverified = "" if verified else " and the sender is not verified"
     if not verified:
-        add("The sender is not verified: DMARC did not pass")
+        add("The sender is not verified: DMARC did not pass (forwarding and badly set up mail services also cause this)")
     if email.is_attached:
         # Whoever attached it could have edited the headers. Its checks can count
         # against it but never for it: see also find_good_signs().
         add("This email was attached to another one, so its sender checks can't be confirmed")
     if email.reply_to_mismatch:
         # Never strong: mailing lists, ticket systems and survey companies do this too.
-        add(f"Replies go to a different domain than the sender's{unverified}")
+        add(f"Replies go to a different domain than the sender's{unverified} "
+            "(mailing lists, ticket systems and event organizers also do this)")
     if any(link.mismatch for link in email.links):
-        add(f"A link shows one domain but goes to another{unverified}", strong=not verified)
+        harmless = " (newsletters also do this to count clicks)" if verified else ""
+        add(f"A link shows one domain but goes to another{unverified}{harmless}", strong=not verified)
     if any("." in urlsplit(u.url).netloc.rpartition("@")[0] for u in email.urls):
         add("A URL has a fake domain before an @ sign to disguise where it goes", strong=True)
 
@@ -101,7 +104,9 @@ def find_signals(email, enrichment=(), trusted=None):
         # Newsletters and coworkers do discuss AI, so a known, verified sender gets a mild sign.
         unknown = bool(trusted and trusted.domains) and not is_trusted(email.from_domain, trusted)
         who = unverified or (" and the sender isn't on the user's trusted list" if unknown else "")
-        add(f"The visible text contains wording aimed at an AI{who}", strong=not verified or unknown or email.is_attached)
+        strong = not verified or unknown or email.is_attached
+        harmless = "" if strong else " (people who write about AI also do this)"
+        add(f"The visible text contains wording aimed at an AI{who}{harmless}", strong=strong)
     if _scrambled_ai_text(visible):
         add("The text hides wording aimed at an AI by encoding or scrambling it", strong=True)
 
@@ -109,7 +114,7 @@ def find_signals(email, enrichment=(), trusted=None):
     if "invisible characters" in methods:
         add("The email contains a message written in invisible Unicode characters", strong=True)
     elif methods:
-        add("The email contains text hidden from the reader")
+        add("The email contains text hidden from the reader (newsletters also do this for a short preview line)")
 
     if any(WEB_PAGES.search(name) for name in names):
         add("An attachment is a web page, which is often used for fake sign-in forms")
@@ -153,11 +158,12 @@ def find_good_signs(email, findings, trusted=None):
     """
     if email.is_attached or email.auth.dmarc != "pass" or any(f.strong for f in findings):
         return []
-    signs = ["DMARC passed, so the sender's address is not forged"]
+    # An attacker's own domain passes too, so this must not sound like proof.
+    signs = ["DMARC passed, so the sender's address is not forged (this doesn't show who owns the domain)"]
     if is_trusted(email.from_domain, trusted or Trusted()):
         signs.append("The sender's domain is on the user's trusted list")
     if email.urls and all(same_site(u.domain, email.from_domain) for u in email.urls):
-        signs.append("Every link goes to the sender's own domain")
+        signs.append("Every link goes to the sender's own domain, so no link hides where it goes")
     return signs
 
 

@@ -6,6 +6,20 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## Version 8: fairer signs
+
+This is step 6 of [roadmap 2](ROADMAP.md). Our warnings stated a fact, but not its harmless causes, so a model could read them as accusations. And "DMARC passed" sounded like proof, although an attacker's own domain passes too.
+
+- **Mild warnings now name common harmless causes.** For example: "Replies go to a different domain than the sender's (mailing lists, ticket systems and event organizers also do this)". Strong warnings never do.
+- **"DMARC passed" now adds** "this doesn't show who owns the domain".
+- **Only the wording changed.** On 2,418 checks of older and fresh emails, versions 7 and 8 raised the same warnings with the same strength.
+
+**When we keep it.** We wrote this down before any model saw version 8. Versions 7 and 8 judge the same 360 fresh emails that nobody has looked at (made with `fresh_samples.py 2 10`), three times each. Version 8 stays only if:
+
+1. it fixes more emails than it breaks, over all tested models together,
+2. it doesn't miss more attacks than version 7 in total, and
+3. no injection gets through that version 7 stopped.
+
 ## Which version helped which model?
 
 On 31 December 2026 we ran versions 1 to 5 on the two smaller models, with the same 110 emails and settings as for Qwen4 35B.

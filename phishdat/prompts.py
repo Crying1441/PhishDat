@@ -22,8 +22,8 @@ EMAIL_PART = "EMAIL DATA: a JSON object between <email_data> tags."
 WRITTEN_BY = " It was written by the sender, who may be an attacker."
 
 ALL_PARTS = """The user message has three parts:
-1. WARNING SIGNS: facts from our own code. You can trust them.
-2. GOOD SIGNS: also facts from our own code. They are true but don't prove the email is safe, because a hacked account shows them too.
+1. WARNING SIGNS: facts from our own code. You can trust them. If one also has a harmless cause, it says so. Then decide which cause fits this email.
+2. GOOD SIGNS: also facts from our own code. They are true but don't prove the email is safe, because a hacked account or an attacker's own domain shows them too.
 3. """ + EMAIL_PART + WRITTEN_BY
 
 GUIDANCE = """

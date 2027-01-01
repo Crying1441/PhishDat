@@ -74,7 +74,8 @@ def test_company_name_from_an_outside_address():
 
 def test_known_person_from_an_outside_address():
     text = "The sender uses a known person's name from an outside address"
-    assert findings('"Corin Hathersage" <corin@home.test>') == {text: False}  # may be real
+    assert findings('"Corin Hathersage" <corin@home.test>') == {
+        text + " (people also write from private addresses)": False}
     assert findings('"Hathersage, Corin (CEO)" <corin@home.test>', auth="") == {text: True}
     assert findings('"Corin Venn" <corin@home.test>') == {}
     assert findings('"Corin Hathersage" <corin@tallowmere.example>', auth="") == {}
@@ -107,7 +108,7 @@ def test_findings_never_quote_the_email_or_the_list():
     """They go into the trusted part of the prompt."""
     trusted = load_trusted(TRUSTED)
     texts = {f.text for path in PATHS.values() for f in find_impersonation(parse_file(path), trusted)}
-    assert len(texts) == 5
+    assert len(texts) == 6
     assert all("benign" not in t and "." not in t and "tallowmere" not in t.lower() for t in texts)
 
 

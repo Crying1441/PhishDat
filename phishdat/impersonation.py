@@ -92,8 +92,9 @@ def find_impersonation(email, trusted):
             add("The sender uses a trusted company's name from an outside address")
         if any(_is_named(shown_name, _simplify(person)) for person in trusted.people):
             # People do write from personal addresses, so alone this is only a mild sign.
-            add("The sender uses a known person's name from an outside address",
-                strong=email.auth.dmarc != "pass")
+            strong = email.auth.dmarc != "pass"
+            add("The sender uses a known person's name from an outside address"
+                + ("" if strong else " (people also write from private addresses)"), strong=strong)
     # Mailing lists show "ann@one.example via List", so skip those.
     shown = re.search(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)", email.from_name)
     if shown and " via " not in email.from_name and not same_site(shown.group(1).lower(), email.from_domain):

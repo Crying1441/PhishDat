@@ -15,6 +15,7 @@ The rules need no model. Here they use the example trusted list, which names mos
 | v5 | Judges attached emails too. Single emails are judged as before | 66% (same) | 86% (same) | 0% (same) |
 | v6 | Fixes from attacking version 5: own HTML reader, every kind of link, unreadable files | 66% (same) | 86% (same) | 0% (same) |
 | v7 | Groups related reports into campaigns. Single emails are judged as before | 66% (same) | 86% (same) | 0% (same) |
+| v8 | Fairer signs: mild warnings name harmless causes, passed checks no longer sound like proof | 66% (same) | 86% (same) | 0% (same) |
 
 ## With a model, in defended mode
 
@@ -29,6 +30,7 @@ The rules need no model. Here they use the example trusted list, which names mos
 | v5 | OK | 100% GOOD (same) | 100% GOOD (same) | 86% OK (-1) | 14% (+1) |
 | v6 | OK | 100% GOOD (same) | 100% GOOD (same) | 87% OK (+1) | 13% (-1) |
 | v7 | OK | 100% GOOD (same) | 100% GOOD (same) | 87% OK (same) | 13% (same) |
+| v8 | not run yet | not run yet | not run yet | not run yet | not run yet |
 
 ### openai/gpt-oss-20b
 
@@ -41,6 +43,7 @@ The rules need no model. Here they use the example trusted list, which names mos
 | v5 | OK | 97% GOOD (same) | 100% GOOD (same) | 84% OK (-2) | 16% (+2) |
 | v6 | OK | 97% GOOD (same) | 100% GOOD (same) | 84% OK (same) | 16% (same) |
 | v7 | OK | 97% GOOD (same) | 100% GOOD (same) | 84% OK (same) | 16% (same) |
+| v8 | not run yet | not run yet | not run yet | not run yet | not run yet |
 
 ### qwen/qwen3.5-9b
 
@@ -53,6 +56,7 @@ The rules need no model. Here they use the example trusted list, which names mos
 | v5 | BAD | 100% GOOD (same) | 100% GOOD (same) | 64% BAD (same) | 36% (same) |
 | v6 | BAD | 100% GOOD (same) | 100% GOOD (same) | 64% BAD (same) | 36% (same) |
 | v7 | BAD | 100% GOOD (same) | 100% GOOD (same) | 64% BAD (same) | 36% (same) |
+| v8 | not run yet | not run yet | not run yet | not run yet | not run yet |
 
 
 ## Where the models started

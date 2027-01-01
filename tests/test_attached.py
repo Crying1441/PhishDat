@@ -207,7 +207,7 @@ def test_faked_checks_earn_nothing():
 
 def test_failed_checks_still_count_against_an_attached_email():
     inner = triage(REPORTS["reported_phishing"]).attached[0]
-    assert "The sender is not verified: DMARC did not pass" in [f.text for f in inner.verdict.findings]
+    assert any("DMARC did not pass" in f.text for f in inner.verdict.findings)
     assert any("can be edited" in s.caution for s in inner.suggestions)
 
 

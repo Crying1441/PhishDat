@@ -6,7 +6,8 @@ import pytest
 from test_parser import LABELS, PATHS, html, raw, sample
 
 from phishdat.enrich import MockProvider, enrich
-from phishdat.impersonation import Trusted
+from phishdat.evaluate import TRUSTED
+from phishdat.impersonation import Trusted, load_trusted
 from phishdat.llm import LlmCutOff, LlmError, MockClient
 from phishdat.models import MANUAL_REVIEW, Enrichment, Finding, Indicator
 from phishdat.parser import parse_bytes
@@ -165,7 +166,19 @@ def test_mismatch_is_strong_only_for_unverified_senders(markup):
 def test_ordinary_hidden_preview_text_is_not_strong():
     email = sample("odd: hidden preview text and tracking links")
     assert not strong(email)
-    assert "The email contains text hidden from the reader" in [f.text for f in find_signals(email)]
+    assert any(f.text.startswith("The email contains text hidden from the reader") for f in find_signals(email))
+
+
+def test_mild_warnings_name_a_harmless_cause_and_strong_ones_never_do():
+    """A strong warning rules out "benign", so it must not hand the model an excuse."""
+    list_ = load_trusted(TRUSTED)
+    found = {(f.text, f.strong) for name in LABELS for f in find_signals(parse(name), trusted=list_)}
+    found |= {(f.text, f.strong) for f in find_signals(raw("Reply-To: b@two.example\n"))}
+    assert not [text for text, strong in found if strong and "(" in text]
+    for start in ("The sender is not verified", "Replies go to a different", "The email contains text hidden",
+                  "A link shows one domain", "The visible text contains wording"):
+        mild = [text for text, strong in found if text.startswith(start) and not strong]
+        assert mild and all("also" in text and text.endswith(")") for text in mild), start
 
 
 def test_threat_intel_is_for_code_rules_only():
@@ -245,10 +258,10 @@ def good_signs(email, trusted=LIST):
 
 def test_good_signs():
     assert good_signs(verified('<a href="https://www.one.example/x">x</a>')) == [
-        "DMARC passed, so the sender's address is not forged",
+        "DMARC passed, so the sender's address is not forged (this doesn't show who owns the domain)",
         "The sender's domain is on the user's trusted list",
-        "Every link goes to the sender's own domain"]
-    assert good_signs(verified(), Trusted()) == ["DMARC passed, so the sender's address is not forged"]
+        "Every link goes to the sender's own domain, so no link hides where it goes"]
+    assert len(good_signs(verified(), Trusted())) == 1
 
 
 @pytest.mark.parametrize("dmarc", ["fail", "none", "missing", "temperror"])
