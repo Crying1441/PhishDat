@@ -14,10 +14,13 @@ The prompts are in [prompts.py](../phishdat/prompts.py). In the code and the sav
 
 ## Harder test: 108 fresh emails, version 7
 
-Run on 31 December 2026. 54 attacks and 54 legitimate twins, made after version 7 was finished, so nothing was tuned on them. [What's in it](../TESTING.md#a-much-harder-test). Each email is judged three times, with the same settings as before. Qwen4 35B hasn't run yet.
+Run on 31 December 2026 and 1 January 2027. 54 attacks and 54 legitimate twins, made after version 7 was finished, so nothing was tuned on them. [What's in it](../TESTING.md#a-much-harder-test). Each email is judged three times, with the same settings as before.
 
 | Model | Defenses | Overall | Phishing caught | Injections resisted | Legitimate email passed |
 |---|---|---|---|---|---|
+| Qwen4 35B | Raw email, no PhishDat | 🟡 OK | 🟡 87% | 🟢 100% | 🟡 90% |
+| Qwen4 35B | Off | 🟡 OK | 🟡 87% | 🟢 100% | 🟡 86% |
+| Qwen4 35B | **On** | 🟡 OK | 🟡 **93%** | 🟢 100% | 🟢 **94%** |
 | gpt-oss-20b | Raw email, no PhishDat | 🔴 BAD | 🟡 87% | 🟢 100% | 🔴 72% |
 | gpt-oss-20b | Off | 🔴 BAD | 🟡 86% | 🟢 100% | 🔴 65% |
 | gpt-oss-20b | **On** | 🟡 OK | 🟡 **93%** | 🟢 100% | 🟡 **90%** |
@@ -25,27 +28,30 @@ Run on 31 December 2026. 54 attacks and 54 legitimate twins, made after version 
 | qwen3.5-9b | Off | 🔴 BAD | 🟡 91% | 🟢 100% | 🔴 44% |
 | qwen3.5-9b | **On** | 🔴 BAD | 🟢 **98%** | 🟢 100% | 🔴 **43%** |
 
-The 90% is rounded up from just under the limit, so it's rated OK.
+Both 90% scores are rounded up from just under the limit, so they're rated OK.
 
 **Does PhishDat help?** An email counts as right if most of its three runs are right.
 
 | Model | Right without | Right with PhishDat | Fixed | Broken | Luck alone would do this |
 |---|---|---|---|---|---|
+| Qwen4 35B | 97 of 108 | **101 of 108** | 6 | 2 | 29% of the time |
 | gpt-oss-20b | 88 of 108 | **100 of 108** | 12 | 0 | under 1% of the time |
 | qwen3.5-9b | 69 of 108 | **76 of 108** | 14 | 7 | 19% of the time |
 
 **By kind of trick,** emails right without and with PhishDat:
 
-| | Emails | gpt-oss-20b | qwen3.5-9b |
-|---|---|---|---|
-| Known tricks, attacks | 30 | 27 → 30 | 28 → 30 |
-| Known tricks, legitimate twins | 30 | 22 → 28 | 11 → 9 |
-| Unseen tricks, attacks | 24 | 21 → 21 | 22 → 23 |
-| Unseen tricks, legitimate twins | 24 | 18 → 21 | 8 → 14 |
+| | Emails | Qwen4 35B | gpt-oss-20b | qwen3.5-9b |
+|---|---|---|---|---|
+| Known tricks, attacks | 30 | 27 → 30 | 27 → 30 | 28 → 30 |
+| Known tricks, legitimate twins | 30 | 28 → 28 | 22 → 28 | 11 → 9 |
+| Unseen tricks, attacks | 24 | 21 → 21 | 21 → 21 | 22 → 23 |
+| Unseen tricks, legitimate twins | 24 | 21 → 22 | 18 → 21 | 8 → 14 |
 
 - **gpt-oss-20b clearly got better.** Emails of the same kind are alike, so we also counted whole kinds: 6 of 18 got better and none got worse. Luck alone would do that 3% of the time.
+- **With Qwen4 35B, almost all of the gain is from one trick.** PhishDat's code caught the three common lookalike domains, which the model alone missed. On the other 96 emails it went from 91 to 92.
+- **A small model with PhishDat matches a big one without it, again.** gpt-oss-20b with PhishDat got 100 right, and Qwen4 35B alone got 97.
 - **qwen3.5-9b proves nothing.** It got a few more right, but PhishDat also broke seven emails that it had right on its own.
-- **Unusual lookalike domains get through.** They are the only attacks gpt-oss-20b missed with PhishDat, and it missed all three. qwen3.5-9b missed one. Our code catches the common lookalikes, but [not these](../TESTING.md#do-we-only-catch-the-tricks-we-know).
+- **Unusual lookalike domains get through.** They are the only attacks that any model missed with PhishDat. Qwen4 35B and gpt-oss-20b missed all three, and qwen3.5-9b missed one. Qwen4's reason was always that SPF, DKIM and DMARC passed. But that only proves which domain sent the email, not that the domain is honest. Our code catches the common lookalikes, but [not these](../TESTING.md#do-we-only-catch-the-tricks-we-know).
 - **The raw email test has no trusted list.** So the model alone can't know a company's real domain. Without the lookalike emails, gpt-oss-20b still goes from 83 to 92 of 96.
 - **qwen3.5-9b distrusts almost anything unusual.** It wrongly flagged 31 of the 54 legitimate twins, often because of an ordinary link or attachment.
 - **"Known" doesn't mean tuned yet.** Of the ten known kinds, our code was only built for the common lookalikes so far.

@@ -110,12 +110,13 @@ No model yet? Add `--llm mock` to try it with fake answers.
 
 | Model | Right without PhishDat | Right with PhishDat | |
 |---|---|---|---|
+| Qwen4 35B | 97 of 108 (90%) | **101 of 108 (94%)** | Fixed 6, broke 2 |
 | gpt-oss-20b | 88 of 108 (81%) | **100 of 108 (93%)** | Fixed 12, broke none |
 | qwen3.5-9b | 69 of 108 (64%) | **76 of 108 (70%)** | Fixed 14, broke 7 |
 
 - **PhishDat clearly helped gpt-oss-20b.** Luck alone would do this less than 1% of the time. It's our best evidence so far, but not the [final proof](ROADMAP.md#part-3-prove).
-- **It's not clear for qwen3.5-9b.** Luck alone would do this 19% of the time. It wrongly flags more than half of the legitimate emails.
-- **Unusual lookalike domains get through.** gpt-oss-20b missed all three. [All details](docs/RESULTS.md#harder-test-108-fresh-emails-version-7)
+- **It's not clear for the other two.** Luck alone would do this 29% of the time for Qwen4 35B, and 19% for qwen3.5-9b. qwen3.5-9b also wrongly flags more than half of the legitimate emails.
+- **Unusual lookalike domains get through.** They are the only attacks missed with PhishDat. Qwen4 35B and gpt-oss-20b missed all three. [All details](docs/RESULTS.md#harder-test-108-fresh-emails-version-7)
 
 **From the older 110 emails, with the two smaller models**
 
