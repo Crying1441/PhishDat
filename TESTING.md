@@ -8,7 +8,7 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 ## Version 11: the AI collects facts, our code decides
 
-This is step 8 of [roadmap 2](ROADMAP.md). **It's built and in practice. The real test comes after that.**
+This is step 8 of [roadmap 2](ROADMAP.md). **It's built and frozen. The real test comes next.**
 
 **The idea.** Until now the AI gave one word, such as "benign", and our code could only overrule it after a strong warning. So an attacker had to win over the AI once. Now the AI answers three small questions first:
 
@@ -22,7 +22,7 @@ The AI still gives its own verdict, but then **four rules in [decide.py](phishda
 |---|---|---|
 | 1 | It asks for something risky | At least "suspicious". With a strong warning sign, "phishing" |
 | 2 | There's a strong warning sign, or text that speaks to an AI | At least "suspicious" |
-| 3 | The AI says "suspicious", but the email only wants you to open something or reply, and our code has no warning | "Benign" |
+| 3 | The AI says "suspicious", but the email only wants you to open something, and our code has no warning | "Benign" |
 | 4 | Anything else | The AI's own verdict |
 
 - **Signing in isn't risky** if the sender is verified, you know them, and every link goes to a site you know. Giving someone a password always is.
@@ -35,12 +35,14 @@ The AI still gives its own verdict, but then **four rules in [decide.py](phishda
 
 **Practice first.** This changes every verdict, so we'll first try it on emails that we've already used up, and may change the questions and rules after that.
 
-**What the practice has changed so far.** gpt-oss-20b judged 274 used-up emails once:
+**What the practice changed.** gpt-oss-20b and Qwen4 35B judged 274 used-up emails:
 
-- **Rule 3 was too generous.** It turned three correct "suspicious" answers into "benign", although two of those emails asked for a sign-in or a payment. Now it needs an email that asks for nothing more than opening something or replying.
+- **Rule 3 was too generous.** It turned three correct "suspicious" answers into "benign", although two of those emails asked for a sign-in or a payment. Now it needs an email that asks for nothing more than opening something. Replying and calling don't count as harmless either, because Qwen4 35B was right about a phone scam and the rule overruled it.
 - **A lookalike of somebody who wrote before is a strong warning now.** In 1,920 generated emails, it hit 42 attacks and 2 legitimate emails.
-- **These two changes** raised the same saved answers from 261 to 266 right, with none broken.
-- **Rewording the questions didn't help.** We asked the AI to count hints too, and to ignore talk about AI between people. It got 261 right, so we took that out again.
+- **These changes** raised gpt-oss-20b's saved answers from 261 to 266 right, with none broken. Qwen4 35B ends at 265.
+- **Rewording the questions didn't help.** We asked the AI to count hints too, and to ignore talk about AI between people. gpt-oss-20b got 261 right, so we took that out again.
+
+- **One tempting change stayed out.** If a failed sender check alone didn't count as a warning in rule 3, five more mistakes would be fixed. But a forged sender with nothing but a link is a very common attack, and these emails hardly contain it. So the better score would have misled us.
 
 These numbers aren't a result. We changed the rules after looking at these emails.
 

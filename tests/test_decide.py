@@ -44,12 +44,13 @@ def facts(verdict="benign", asks_for=("nothing",), speaks_to_ai=False, only_quot
     (facts("benign", speaks_to_ai=True), [], False, "suspicious"),
     (facts("phishing", speaks_to_ai=True), [], False, "phishing"),
     # 3. Nothing speaks against it
-    (facts("suspicious", ["open_link", "open_file", "contact"]), [], False, "benign"),
+    (facts("suspicious", ["open_link", "open_file"]), [], False, "benign"),
     (facts("suspicious", ["open_link"], only_quoted=True), [], False, "benign"),  # there was nothing to quote
     # 4. The model's own verdict
     (facts("suspicious"), [MILD], False, "suspicious"),
     (facts("suspicious", ["open_link", "ordinary_payment"]), [], False, "suspicious"),
     (facts("suspicious", ["open_link", "sign_in"]), [], True, "suspicious"),
+    (facts("suspicious", ["open_link", "contact"]), [], False, "suspicious"),  # scams can start with a phone number
     (facts("phishing"), [], False, "phishing"),
     (facts("benign"), [MILD], False, "benign"),
     # Only telling about an attack

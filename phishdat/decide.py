@@ -12,8 +12,8 @@ from .parser import same_site
 
 ORDER = ["benign", "suspicious", "phishing"]
 
-# What the email can ask for. An ordinary payment is in neither list: it depends on the rest of the email.
-HARMLESS = {"open_link", "open_file", "contact", "nothing"}
+# What the email can ask for. An ordinary payment, a reply or a call is in neither list: it depends on the rest.
+HARMLESS = {"open_link", "open_file", "nothing"}
 RISKY = {
     "sign_in": "a sign-in on a site you don't know",
     "share_password": "giving someone a password or a code",
