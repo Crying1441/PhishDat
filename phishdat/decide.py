@@ -12,7 +12,8 @@ from .parser import same_site
 
 ORDER = ["benign", "suspicious", "phishing"]
 
-# What the email can ask for. Anything that isn't here is ordinary on its own, such as opening a link.
+# What the email can ask for. An ordinary payment is in neither list: it depends on the rest of the email.
+HARMLESS = {"open_link", "open_file", "contact", "nothing"}
 RISKY = {
     "sign_in": "a sign-in on a site you don't know",
     "share_password": "giving someone a password or a code",
@@ -38,7 +39,8 @@ def decide(answer, findings, known_sign_in=False):
         return at_least_suspicious(answer.verdict), "There is a strong warning sign"
     if answer.speaks_to_ai and not answer.only_quoted:
         return at_least_suspicious(answer.verdict), "Some text in it tries to direct an AI"
-    if answer.verdict == "suspicious" and not findings and not answer.only_quoted:
+    nothing_found = not findings and not answer.speaks_to_ai and HARMLESS.issuperset(answer.asks_for)
+    if answer.verdict == "suspicious" and nothing_found:
         return "benign", "It asks for nothing risky, and our code found no warning sign"
     return answer.verdict, "No rule applied, so this is the LLM's own verdict"
 

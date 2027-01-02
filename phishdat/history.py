@@ -5,9 +5,8 @@
 It saves only addresses, domains, mail servers and counts to history.json, which
 stays on this computer. No subject or text is kept, and nothing is sent anywhere.
 
-Every fact here is mild: it informs the LLM and never decides alone. Nobody checks
-the list by hand, and a hacked or patient attacker can be in it. That is also why a
-known sender is not the same as one on your trusted list.
+Nobody checks the list by hand, and a hacked or patient attacker can be in it. So a known
+sender is not the same as one on your trusted list. Only an imitation of one is a strong warning.
 """
 
 import re
@@ -133,17 +132,19 @@ def load_history(path=HISTORY_FILE):
 
 
 def unusual_signs(email, history, trusted):
-    """Warnings: what is different from this sender's earlier email. Never strong."""
-    texts = []
+    """Warnings: what is different from this sender's earlier email."""
+    found = []
     domain = history.domains.get(email.from_domain, Seen())
     if domain.is_known and not domain.unverified and email.auth.dmarc != "pass":
-        texts.append("The user's earlier emails from this domain passed DMARC, but this one did not")
+        found.append(Finding(text="The user's earlier emails from this domain passed DMARC, but this one did not",
+                             strong=False))
     others = {email.from_domain, *(a.rpartition("@")[2].lower() for a in email.reply_to)}
     others.update(sorted(sites_in(email))[:MANY_SITES])  # more sites than that are a strong warning anyway
     if any(imitates(name, history.known) and name not in history.domains and not is_trusted(name, trusted)
            and not imitates(name, trusted) for name in others):
-        texts.append("The sender, reply address or a link imitates a domain the user has earlier emails from")
-    return [Finding(text=text, strong=False) for text in texts]
+        found.append(Finding(text="The sender, reply address or a link imitates a domain the user has earlier "
+                             "emails from", strong=True))
+    return found
 
 
 def _links_to_new_site(email, domain, trusted):

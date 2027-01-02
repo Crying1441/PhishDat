@@ -8,7 +8,7 @@ from test_parser import raw
 from test_verdict import VERIFIED, answer
 
 from phishdat import evaluate
-from phishdat.decide import RISKY, decide, is_known_sign_in
+from phishdat.decide import HARMLESS, RISKY, decide, is_known_sign_in
 from phishdat.enrich import MockProvider
 from phishdat.history import History, Seen
 from phishdat.impersonation import Trusted
@@ -44,14 +44,17 @@ def facts(verdict="benign", asks_for=("nothing",), speaks_to_ai=False, only_quot
     (facts("benign", speaks_to_ai=True), [], False, "suspicious"),
     (facts("phishing", speaks_to_ai=True), [], False, "phishing"),
     # 3. Nothing speaks against it
-    (facts("suspicious", ["open_link", "ordinary_payment"]), [], False, "benign"),
+    (facts("suspicious", ["open_link", "open_file", "contact"]), [], False, "benign"),
+    (facts("suspicious", ["open_link"], only_quoted=True), [], False, "benign"),  # there was nothing to quote
     # 4. The model's own verdict
     (facts("suspicious"), [MILD], False, "suspicious"),
+    (facts("suspicious", ["open_link", "ordinary_payment"]), [], False, "suspicious"),
+    (facts("suspicious", ["open_link", "sign_in"]), [], True, "suspicious"),
     (facts("phishing"), [], False, "phishing"),
     (facts("benign"), [MILD], False, "benign"),
     # Only telling about an attack
     (facts("benign", ["sign_in"], speaks_to_ai=True, only_quoted=True), [], False, "benign"),
-    (facts("suspicious", only_quoted=True), [], False, "suspicious"),
+    (facts("suspicious", ["private_data"], only_quoted=True), [], False, "suspicious"),
     (facts("benign", ["sign_in"], only_quoted=True), [STRONG], False, "suspicious"),
 ])
 def test_rules(answer_, findings, known, expected):
@@ -74,7 +77,7 @@ def test_a_strong_warning_is_never_benign_and_nothing_lowers_phishing():
         if given.verdict == "phishing":
             assert verdict == "phishing"
         if verdict == "benign" and given.verdict != "benign":  # the only way down
-            assert not findings and not given.speaks_to_ai and given.asks_for[0] not in set(RISKY) - {"sign_in"}
+            assert not findings and not given.speaks_to_ai and given.asks_for[0] in HARMLESS
 
 
 def test_every_choice_is_explained_to_the_model_and_to_people():

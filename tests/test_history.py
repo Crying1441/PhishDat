@@ -180,12 +180,12 @@ def test_a_strong_warning_hides_every_good_sign():
     assert find_good_signs(item, find_signals(item, history=known()), None, known()) == []
 
 
-def test_facts_are_mild_fixed_and_never_quote_the_email():
+def test_facts_are_fixed_and_never_quote_the_email():
     for emails, _, earlier in (*SETS.values(), *NEW_SITE.values()):
         history = learn(map(parse_bytes, earlier.values()))
         for item in map(parse_bytes, emails.values()):
             found = unusual_signs(item, history, EXAMPLE)
-            assert not any(f.strong for f in found)
+            assert all(f.strong == ("imitates" in f.text) for f in found)
             for text in [f.text for f in found] + usual_signs(item, history, EXAMPLE):
                 assert re.sub(r"\d+", "N", text) in TEXTS
 

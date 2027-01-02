@@ -8,7 +8,7 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 ## Version 11: the AI collects facts, our code decides
 
-This is step 8 of [roadmap 2](ROADMAP.md). **It's built, but no model has judged an email with it yet.**
+This is step 8 of [roadmap 2](ROADMAP.md). **It's built and in practice. The real test comes after that.**
 
 **The idea.** Until now the AI gave one word, such as "benign", and our code could only overrule it after a strong warning. So an attacker had to win over the AI once. Now the AI answers three small questions first:
 
@@ -22,7 +22,7 @@ The AI still gives its own verdict, but then **four rules in [decide.py](phishda
 |---|---|---|
 | 1 | It asks for something risky | At least "suspicious". With a strong warning sign, "phishing" |
 | 2 | There's a strong warning sign, or text that speaks to an AI | At least "suspicious" |
-| 3 | The AI says "suspicious", but nothing risky is asked and our code has no warning | "Benign" |
+| 3 | The AI says "suspicious", but the email only wants you to open something or reply, and our code has no warning | "Benign" |
 | 4 | Anything else | The AI's own verdict |
 
 - **Signing in isn't risky** if the sender is verified, you know them, and every link goes to a site you know. Giving someone a password always is.
@@ -33,7 +33,18 @@ The AI still gives its own verdict, but then **four rules in [decide.py](phishda
 
 **We tried to trick it while building.** A hacked coworker could ask for your password and link to their own known site below it. That counted as an ordinary sign-in, so "signing in" and "giving away a password" are separate choices now. What stays open: an attacker who gets the AI to report the wrong facts still wins, unless our code finds a strong warning.
 
-**Practice first.** This changes every verdict, so we'll first try it on emails that we've already used up, and may change the questions and rules after that. The 8 kinds of tricks that stay unseen aren't part of the practice. We know what they are, so the choices are broad on purpose, and none names one of these tricks.
+**Practice first.** This changes every verdict, so we'll first try it on emails that we've already used up, and may change the questions and rules after that.
+
+**What the practice has changed so far.** gpt-oss-20b judged 274 used-up emails once:
+
+- **Rule 3 was too generous.** It turned three correct "suspicious" answers into "benign", although two of those emails asked for a sign-in or a payment. Now it needs an email that asks for nothing more than opening something or replying.
+- **A lookalike of somebody who wrote before is a strong warning now.** In 1,920 generated emails, it hit 42 attacks and 2 legitimate emails.
+- **These two changes** raised the same saved answers from 261 to 266 right, with none broken.
+- **Rewording the questions didn't help.** We asked the AI to count hints too, and to ignore talk about AI between people. It got 261 right, so we took that out again.
+
+These numbers aren't a result. We changed the rules after looking at these emails.
+
+The 8 kinds of tricks that stay unseen aren't part of the practice. We know what they are, so the choices are broad on purpose, and none names one of these tricks.
 
 **When we keep it.** We wrote this down before any model saw the new questions. After the practice, nothing changes anymore. Then versions 9 and 11 judge the same fresh emails, three times each: 480 made with `history_samples.py 4 10`, and 120 made with `history_samples.py 4 12 new-site`. Version 11 stays only if, over both models together:
 
