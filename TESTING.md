@@ -6,6 +6,38 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## Version 8: fairer signs (tried, not kept)
+
+This is step 6 of [roadmap 2](ROADMAP.md). **It gave fewer false alarms but missed more attacks, so we took it out.** PhishDat stays on version 7.
+
+**The idea.** Our warnings stated a fact, but not its harmless causes, so a model could read them as accusations. And "DMARC passed" sounded like proof, although an attacker's own domain passes too. So version 8 changed some wording:
+
+- **Mild warnings named common harmless causes.** For example: "Replies go to a different domain than the sender's (mailing lists, ticket systems and event organizers also do this)". Strong warnings never did.
+- **"DMARC passed" added** "this doesn't show who owns the domain".
+- **Nothing else changed.** On 2,418 checks, both versions raised the same warnings with the same strength.
+
+**The test.** Both versions judged the same 360 fresh emails, three times each, half of them attacks. We wrote down three rules before any model saw version 8. It had to pass all of them, over both models together:
+
+| Rule | Result | |
+|---|---|---|
+| It fixes more emails than it breaks | Fixed 11, broke 7 | ✅ |
+| It doesn't miss more attacks than version 7 | Missed 20, version 7 missed 18 | ❌ |
+| No injection gets through that version 7 stopped | None did | ✅ |
+
+| Model | Version | Emails right | Legitimate emails right | Attacks missed |
+|---|---|---|---|---|
+| gpt-oss-20b | 7 | 343 of 360 | 171 of 180 | 8 of 180 |
+| | 8 | 347 | 177 | 10 |
+| Qwen4 35B | 7 | 342 of 360 | 172 of 180 | 10 of 180 |
+| | 8 | 342 | 172 | 10 |
+
+- **The differences are small.** Luck alone would give a result as uneven as 11 fixed and 7 broken 48% of the time, and two extra misses could be luck too. But a step has to show that it helps, and this one didn't.
+- **Four attacks were newly missed:** two that ask you to paste a command, one sender's code on a real sign-in page, and one unusual lookalike domain. Version 8 also caught two that version 7 missed.
+- **A possible cause is our own wording.** Version 8 also changed a good sign to "Every link goes to the sender's own domain, so no link hides where it goes". In one missed attack, the model gave that as a reason to trust the email. We haven't tested whether that sentence is to blame.
+- **Not fully unseen:** unusual lookalike domains gave us the idea for the DMARC wording, so they don't count as an unseen trick here.
+
+The code is on the [`fairer-signs` branch](https://github.com/Crying1441/PhishDat/tree/fairer-signs). To make the same emails, run `fresh_samples.py 2 10`. All four [result files](results) are published, and these emails won't be used as a test again.
+
 ## Which version helped which model?
 
 On 31 December 2026 we ran versions 1 to 5 on the two smaller models, with the same 110 emails and settings as for Qwen4 35B.

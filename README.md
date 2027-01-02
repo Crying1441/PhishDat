@@ -118,6 +118,10 @@ No model yet? Add `--llm mock` to try it with fake answers.
 - **It's not clear for the other two.** Luck alone would do this 29% of the time for Qwen4 35B, and 19% for qwen3.5-9b. qwen3.5-9b also wrongly flags more than half of the legitimate emails.
 - **Unusual lookalike domains get through.** They are the only attacks missed with PhishDat. Qwen4 35B and gpt-oss-20b missed all three. [All details](docs/RESULTS.md#harder-test-108-fresh-emails-version-7)
 
+**From a change that didn't work** (360 more fresh emails)
+
+- **Softer warnings gave fewer false alarms, but missed more attacks.** Over two models, 20 attacks got through instead of 18. Our rules, written before the test, said to take the change out, so we did. [What we tried](TESTING.md#version-8-fairer-signs-tried-not-kept)
+
 **From the older 110 emails, with the two smaller models**
 
 - **PhishDat made a big difference.** With gpt-oss-20b, it fixed 14 emails and broke three. With qwen3.5-9b, it fixed 16 and broke two. Luck alone would do that about 1% of the time or less.

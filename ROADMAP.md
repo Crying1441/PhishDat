@@ -61,12 +61,12 @@ These steps don't change how an email is judged, so they need no model run. ✅ 
 
 ### After part 1
 
-Each of these steps gets its own model run, so we can see what it changed. They are in the order we plan to build them. ⭐ marks the five that should help most. We picked them by [going through every mistake](TESTING.md#what-is-still-missing) the three models made.
+Each of these steps gets its own model run, so we can see what it changed. They are in the order we plan to build them. ⭐ marks the five that should help most. ❌ means we tried it and took it out. We picked them by [going through every mistake](TESTING.md#what-is-still-missing) the three models made.
 
 | Step | What it adds | Why |
 |---|---|---|
 | ✅ ⭐ 5. A much harder test | 108 new emails: 18 kinds of tricks, each with a legitimate twin. 8 kinds stay unseen, and a script makes fresh emails each time | Qwen4 alone already gets 101 of 110 right, so the older emails leave almost no room to show a big gain. [What's in it, and the first results](TESTING.md#a-much-harder-test) |
-| 6. Fairer signs | Explains harmless causes, such as newsletter tracking or forwarding, instead of only warning | A quick fix. Three of our warnings hit 7 legitimate emails and only 1 attack |
+| ❌ 6. Fairer signs | Explains harmless causes, such as newsletter tracking or forwarding, instead of only warning | Three of our warnings hit 7 legitimate emails and only 1 attack. [Tried and taken out](TESTING.md#version-8-fairer-signs-tried-not-kept): fewer false alarms, but two more missed attacks |
 | ⭐ 7. Sender history | Learns from a folder of good email who writes to you, from which mail servers, and which sites they link to. It stays on your computer | The most promising step. 4 of Qwen4's 7 mistakes were suppliers missing from the trusted list. It could also notice when a hacked coworker links to a site they never used before |
 | ⭐ 8. The AI collects facts, our code decides | The model answers small questions: what does the email ask for, who is it from, is it only quoting an attack? Fixed rules then pick the verdict and the next steps | An attacker would have to fake several facts instead of one word. It should also stop mistakes such as calling a short story phishing. Tickets get advice that fits, such as for the 11 attacks about money or a phone call |
 | ⭐ 9. A second look | Asks one more question when the answer is "suspicious" without a strong warning: is there a harmless explanation? | 26 of the 31 mistakes were legitimate emails called "suspicious" |
