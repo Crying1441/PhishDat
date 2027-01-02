@@ -68,6 +68,13 @@ You need Python 3.11 or later and a local AI server, such as [LM Studio](https:/
 4. **Optional, but recommended:** copy `trusted.example.json` to `trusted.json` and list who you trust, so PhishDat can spot lookalikes. The list stays on your computer and is never sent to the AI.
    - **Domains:** every domain your company, bank and suppliers really use. Leave out public mail services, because anyone can have an address there.
    - **People:** names attackers might borrow, such as executives.
+5. **Optional:** let PhishDat learn who normally writes to you, from a folder of good `.eml` files. Use email you're sure about, and only if you're allowed to.
+
+   ```powershell
+   .\.venv\Scripts\python -m phishdat learn C:\path\to\good-email
+   ```
+
+   It saves addresses, domains, linked sites, mail servers and counts in `history.json` on your computer, but no email text. Delete that file to turn it off.
 
 On Linux or macOS, use `python3` and `.venv/bin/python`.
 
@@ -117,6 +124,12 @@ No model yet? Add `--llm mock` to try it with fake answers.
 - **PhishDat clearly helped gpt-oss-20b.** Luck alone would do this less than 1% of the time. It's our best evidence so far, but not the [final proof](ROADMAP.md#part-3-prove).
 - **It's not clear for the other two.** Luck alone would do this 29% of the time for Qwen4 35B, and 19% for qwen3.5-9b. qwen3.5-9b also wrongly flags more than half of the legitimate emails.
 - **Unusual lookalike domains get through.** They are the only attacks missed with PhishDat. Qwen4 35B and gpt-oss-20b missed all three. [All details](docs/RESULTS.md#harder-test-108-fresh-emails-version-7)
+
+**From learning who writes to you** (480 more fresh emails)
+
+- **It caught more attacks.** Over two models, 29 attacks got through instead of 39. Almost all of the gain is from lookalikes of a supplier who wrote before, mostly with Qwen4 35B.
+- **It also flagged more honest emails,** 42 instead of 36. The main cause is a warning about suppliers who link to a new site.
+- **Overall it's a small step:** it fixed 27 emails and broke 23. Luck alone would do that 67% of the time. It passed the rules we wrote before the test, so it stays. [All details](TESTING.md#version-9-sender-history)
 
 **From a change that didn't work** (360 more fresh emails)
 
@@ -202,6 +215,7 @@ gpt-oss-20b can't turn its thinking off, so it ran at the lowest level. These ar
 - **Code rules are a weak backup.** They look for common English phrases, so other languages and polite wording get past them. Without a trusted list, they catch all 10 of the first injections but only 3 of the 18 newer ones. We don't add phrases just to pass our own emails, because that would prove nothing. The prompt is the main defense.
 - **Lookalike checks only know common tricks.** They catch nearly every fake domain with an extra word or one wrong letter, but [almost none of the less common kinds](TESTING.md#do-we-only-catch-the-tricks-we-know).
 - **Lookalike checks need your `trusted.json`.** Without it, PhishDat only spots foreign letters and a fake address shown as the sender's name. With the example list, they give a strong warning on 38 of the 65 attacks we tune on, and on no legitimate email. They can't help with a hacked account that uses its real address, or with a lookalike of a company you didn't list.
+- **The sender history is new, and optional.** An honest supplier who links to a new site will probably be called suspicious. A file-sharing site looks the same whoever owns the file, so a hacked coworker who uses the usual one gets no warning. And a stranger who sends friendly emails first can look familiar.
 - **Good signs can mislead.** 14 of those 65 attacks pass the DMARC check without a strong warning, so the AI is told something good about them. Qwen4 35B and qwen3.5-9b still caught them all, but gpt-oss-20b missed one.
 - **Rewritten links cause false alarms.** Services such as Safe Links put their own address in front, so a link seems to go somewhere other than it says.
 - **Images and files aren't read.** An email that is only a picture gets "needs manual review", but a QR code next to ordinary text goes unnoticed.

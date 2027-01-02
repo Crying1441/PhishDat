@@ -30,6 +30,7 @@ If anything goes wrong, the result is "needs manual review", never "benign".
 | Ask the AI | [prompts.py](../phishdat/prompts.py), [llm.py](../phishdat/llm.py) |
 | Check the answer | [verdict.py](../phishdat/verdict.py) |
 | Spot lookalike names and domains | [impersonation.py](../phishdat/impersonation.py) |
+| Learn who writes to you (optional) | [history.py](../phishdat/history.py) |
 | Code rules | [rules.py](../phishdat/rules.py) |
 | Group related emails | [campaign.py](../phishdat/campaign.py) |
 | Queries, block drafts, ticket note | [kql.py](../phishdat/kql.py), [report.py](../phishdat/report.py) |
@@ -112,7 +113,8 @@ The attacker writes the email, so everything in it is treated as hostile.
 
 | Attack | Defense |
 |---|---|
-| Lookalike domains and borrowed names | Compared with your own trusted list |
+| Lookalike domains and borrowed names | Compared with your own trusted list, and with earlier senders if you let PhishDat learn them |
+| Becoming familiar first, then attacking | A known sender never decides the verdict. The good sign disappears as soon as something is unusual |
 | Faked sender checks | Only the results added by the receiving server are used |
 | Forging an address to pull honest email into a campaign | An address that failed DMARC only connects to the same address failing again |
 
@@ -156,6 +158,7 @@ LM Studio isn't required. Any server on this computer works if it has an OpenAI-
 |---|---|
 | `scripts/generate_samples.py` | Rebuilds the test emails, always identical |
 | `scripts/fresh_samples.py 2` | Makes a fresh set of harder emails. Another number gives other names and wording |
+| `scripts/history_samples.py 2 10` | Makes fresh emails with earlier email to learn from |
 | `scripts/record_version.py` | Records a new version and updates [PROGRESS.md](../PROGRESS.md) |
 | `scripts/check_privacy.py` | Looks for personal data and secrets in every commit. Run it before pushing |
 

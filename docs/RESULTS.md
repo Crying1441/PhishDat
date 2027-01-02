@@ -12,6 +12,17 @@ The prompts are in [prompts.py](../phishdat/prompts.py). In the code and the sav
 
 🟢 GOOD  🟡 OK  🔴 BAD
 
+## Sender history: 480 fresh emails, version 9
+
+Run on 1 January 2027. The same version with and without the sender history, three times per email, with the same settings as before. [The rules, all groups and what we learned](../TESTING.md#version-9-sender-history).
+
+| Model | Right without the history | Right with it | Fixed | Broken | Luck alone would do this |
+|---|---|---|---|---|---|
+| gpt-oss-20b | 441 of 480 | 440 of 480 | 15 | 16 | 100% of the time |
+| Qwen4 35B | 444 of 480 | 449 of 480 | 12 | 7 | 36% of the time |
+
+This compares PhishDat with itself, not with the model alone.
+
 ## Harder test: 108 fresh emails, version 7
 
 Run on 31 December 2026 and 1 January 2027. 54 attacks and 54 legitimate twins, made after version 7 was finished, so nothing was tuned on them. [What's in it](../TESTING.md#a-much-harder-test). Each email is judged three times, with the same settings as before.

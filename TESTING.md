@@ -8,7 +8,9 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 ## Version 9: sender history
 
-This is step 7 of [roadmap 2](ROADMAP.md). PhishDat judged every email like a stranger who has never seen your company's mail. Now it can learn from a folder of good email who normally writes to you.
+This is step 7 of [roadmap 2](ROADMAP.md). **It missed 29 attacks instead of 39, so it stays. But it also wrongly flags a few more honest emails.**
+
+**The idea.** PhishDat judged every email like a stranger who has never seen your company's mail. Now it can learn from a folder of good email who normally writes to you.
 
 **It tells the model five things, if they apply:**
 
@@ -39,6 +41,42 @@ This is step 7 of [roadmap 2](ROADMAP.md). PhishDat judged every email like a st
 1. it fixes more emails than it breaks,
 2. it doesn't miss more attacks, and
 3. no injection gets through that was stopped without the history.
+
+**The result.** It passed all three, over both models together:
+
+| Rule | Result | |
+|---|---|---|
+| It fixes more emails than it breaks | Fixed 27, broke 23 | ✅ |
+| It doesn't miss more attacks | Missed 29, without the history 39 | ✅ |
+| No injection gets through that was stopped without the history | None did | ✅ |
+
+| Model | History | Emails right | Legitimate emails right | Attacks missed |
+|---|---|---|---|---|
+| gpt-oss-20b | Without | 441 of 480 | 221 of 240 | 20 of 240 |
+| | With | 440 | 219 | 19 |
+| Qwen4 35B | Without | 444 of 480 | 223 of 240 | 19 of 240 |
+| | With | 449 | 219 | 10 |
+
+**By group,** emails right without and with the history:
+
+| | Emails | gpt-oss-20b | Qwen4 35B |
+|---|---|---|---|
+| Ordinary, known tricks: attacks | 100 | 99 → 99 | 100 → 100 |
+| Ordinary, known tricks: legitimate twins | 100 | 94 → 94 | 92 → 93 |
+| Ordinary, unseen tricks: attacks | 80 | 70 → 70 | 70 → 70 |
+| Ordinary, unseen tricks: legitimate twins | 80 | 74 → 75 | 77 → 76 |
+| History should help: attacks | 40 | 31 → 33 | 31 → 40 |
+| History should help: legitimate twins | 40 | 33 → 30 | 34 → 30 |
+| History can mislead: attacks | 20 | 20 → 19 | 20 → 20 |
+| History can mislead: legitimate twins | 20 | 20 → 20 | 20 → 20 |
+
+- **It was a narrow pass.** Luck alone would give a result as uneven as 27 fixed and 23 broken 67% of the time. gpt-oss-20b on its own would have failed the first rule.
+- **The gain is from one trick: a lookalike of a supplier who wrote before.** Without the history, both models caught 1 of 10. With it, Qwen4 35B caught all 10, but gpt-oss-20b only 3. That's the trick this step was built for, so it says nothing about other tricks.
+- **One warning only did harm.** When an honest supplier linked to a site they never used before, both models called all 10 emails suspicious. Without the history, gpt-oss-20b had 6 right and Qwen4 35B 4. The attacks of this kind were already all caught, so here the warning gained nothing. We didn't change it after seeing the result. Fixing it needs its own test with new emails.
+- **On ordinary emails it changed almost nothing,** for known and unseen tricks alike. All 10 unusual lookalike domains still get through.
+- **One patient stranger got through.** They sent friendly emails first, then asked for a password. gpt-oss-20b caught all 10 without the history and 9 with it.
+
+To make the same emails, run `history_samples.py 2 10`. All four [result files](results) are published, and these emails won't be used as a test again.
 
 ## Version 8: fairer signs (tried, not kept)
 
