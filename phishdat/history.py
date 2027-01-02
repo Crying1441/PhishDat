@@ -135,13 +135,9 @@ def load_history(path=HISTORY_FILE):
 def unusual_signs(email, history, trusted):
     """Warnings: what is different from this sender's earlier email. Never strong."""
     texts = []
-    sender = history.addresses.get(email.from_address.lower(), Seen())
     domain = history.domains.get(email.from_domain, Seen())
     if domain.is_known and not domain.unverified and email.auth.dmarc != "pass":
         texts.append("The user's earlier emails from this domain passed DMARC, but this one did not")
-    if sender.is_known and _new_sites(email, domain, trusted):
-        texts.append("The user has earlier emails from this address, but a link goes to a site that nobody "
-                     "at the sender's domain linked to before")
     others = {email.from_domain, *(a.rpartition("@")[2].lower() for a in email.reply_to)}
     others.update(sorted(sites_in(email))[:MANY_SITES])  # more sites than that are a strong warning anyway
     if any(imitates(name, history.known) and name not in history.domains and not is_trusted(name, trusted)
@@ -150,9 +146,14 @@ def unusual_signs(email, history, trusted):
     return [Finding(text=text, strong=False) for text in texts]
 
 
-def _new_sites(email, domain, trusted):
-    return [site for site in sites_in(email) if not is_trusted(site, trusted)
-            and not any(same_site(site, used) for used in (email.from_domain, *domain.sites))]
+def _links_to_new_site(email, domain, trusted):
+    """Is there a site that nobody at the sender's domain linked to before?
+
+    Honest senders do this all the time, so it is no warning. It only hides the good signs.
+    """
+    return any(not is_trusted(site, trusted)
+               and not any(same_site(site, used) for used in (email.from_domain, *domain.sites))
+               for site in sites_in(email))
 
 
 def usual_signs(email, history, trusted):
@@ -165,14 +166,14 @@ def usual_signs(email, history, trusted):
     if len(getaddresses([h.value for h in email.headers if h.name.lower() == "from"])) != 1:
         return []  # with two senders, it isn't clear which one the checks were for
     sender = history.addresses.get(email.from_address.lower(), Seen())
+    domain = history.domains.get(email.from_domain, Seen())
     if email.auth.dmarc == "pass":
-        if sender.is_known:
+        if sender.is_known and not _links_to_new_site(email, domain, trusted):
             return [f"The user has {sender.verified} earlier good emails from this exact address, "
                     f"on {sender.days} different days"]
         return []
     # A badly set up sender fails every time. Its mail server tells it apart from a forger,
     # but only if nobody else in the history uses the same one.
-    domain = history.domains.get(email.from_domain, Seen())
     server = history.servers.get(email.sender_ip, {})
     if not domain.verified and set(server) == {email.from_domain} and server[email.from_domain] >= MIN_EMAILS:
         return ["The user's earlier good emails from this domain failed DMARC too, and came from the same mail server"]

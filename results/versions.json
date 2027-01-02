@@ -158,5 +158,25 @@
     45
    ]
   }
+ },
+ {
+  "version": "10",
+  "name": "Sender history: a link to a new site is no longer a warning. Without a history, emails are judged as in v7",
+  "fingerprint": "9621b4813eeb",
+  "emails": "a6dcd47e4075",
+  "rules": {
+   "attacks": [
+    43,
+    65
+   ],
+   "injections": [
+    24,
+    28
+   ],
+   "legitimate": [
+    0,
+    45
+   ]
+  }
  }
 ]

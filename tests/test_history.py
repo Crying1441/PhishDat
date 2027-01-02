@@ -7,7 +7,7 @@ import time
 from collections import Counter, defaultdict
 
 import pytest
-from history_samples import FOLDER, KINDS, generate
+from history_samples import FOLDER, KINDS, NEW_SITE_KINDS, generate
 from test_parser import PATHS
 from test_samples import read_sample, rule_3_problems, rule_5_problems, surface_features
 
@@ -26,6 +26,7 @@ from phishdat.web import create_app
 
 EXAMPLE = load_trusted(evaluate.TRUSTED)
 SETS = {seed: generate(seed, 4) for seed in (100, 101)}
+NEW_SITE = {seed: generate(seed, 12, new_site=True) for seed in (102, 103)}
 
 
 def message(sender="ann@quorwick.example", day=1, dmarc="pass", link="", ip="192.0.2.5", extra="", n=None):
@@ -98,7 +99,7 @@ def test_a_stranger_gets_no_sign_at_all():
     assert signs(email("new@other.test", link="https://other.test"), known()) == ([], [])
 
 
-@pytest.mark.parametrize("link, trusted, warned", [
+@pytest.mark.parametrize("link, trusted, new", [
     ("https://new.test/a", None, True),
     ("https://portal.test/a", None, False),
     ("https://files.portal.test/a", None, False),
@@ -106,10 +107,10 @@ def test_a_stranger_gets_no_sign_at_all():
     ("https://new.test/a", Trusted(domains=["new.test"]), False),
     ("https://portal.test/go?to=https://new.test/a", None, True),
 ])
-def test_a_link_to_a_new_site_is_unusual(link, trusted, warned):
+def test_a_link_to_a_new_site_is_no_warning_but_hides_the_good_sign(link, trusted, new):
+    """As a warning, it made every honest supplier with a new website look suspicious."""
     warnings, good = signs(email(link=link), known(link="https://portal.test"), trusted)
-    assert ["never linked" in w or "linked to before" in w for w in warnings] == [True] * warned
-    assert bool(good) is not warned  # familiarity isn't mentioned next to something unusual
+    assert warnings == [] and bool(good) is not new
 
 
 def test_replies_going_elsewhere_hide_the_good_sign():
@@ -169,7 +170,7 @@ def test_an_attached_email_gets_warnings_but_no_good_signs():
     for history, dmarc in ((known(), "pass"), (known(dmarc="fail"), "fail")):
         item = email(dmarc=dmarc).model_copy(update={"is_attached": True})
         assert signs(item, history) == ([], [])
-    item = email(link="https://new.test").model_copy(update={"is_attached": True})
+    item = email(dmarc="fail").model_copy(update={"is_attached": True})
     assert signs(item, known())[0]
 
 
@@ -180,7 +181,7 @@ def test_a_strong_warning_hides_every_good_sign():
 
 
 def test_facts_are_mild_fixed_and_never_quote_the_email():
-    for emails, _, earlier in SETS.values():
+    for emails, _, earlier in (*SETS.values(), *NEW_SITE.values()):
         history = learn(map(parse_bytes, earlier.values()))
         for item in map(parse_bytes, emails.values()):
             found = unusual_signs(item, history, EXAMPLE)
@@ -191,8 +192,6 @@ def test_facts_are_mild_fixed_and_never_quote_the_email():
 
 TEXTS = {
     "The user's earlier emails from this domain passed DMARC, but this one did not",
-    "The user has earlier emails from this address, but a link goes to a site that nobody at the sender's domain "
-    "linked to before",
     "The sender, reply address or a link imitates a domain the user has earlier emails from",
     "The user has N earlier good emails from this exact address, on N different days",
     "The user's earlier good emails from this domain failed DMARC too, and came from the same mail server"}
@@ -212,7 +211,7 @@ def test_without_a_history_the_model_sees_the_same_as_before():
 
 def test_the_model_is_told_but_baseline_mode_is_not():
     assert "earlier good emails" in prompt(email(), history=known())[0][1]["content"]
-    assert "linked to before" in prompt(email(link="https://new.test"), history=known())[0][1]["content"]
+    assert "but this one did not" in prompt(email(dmarc="fail"), history=known())[0][1]["content"]
     client = MockClient()
     get_verdict(email(), [], client, "baseline", history=known())
     assert "earlier good" not in str(client.calls)
@@ -302,10 +301,10 @@ def test_history_file_is_never_committed():
 
 
 def test_attached_emails_are_checked_too():
-    inner = message(link="https://new.test", day=9)
+    inner = message(dmarc="fail", day=9)
     outer = (b"From: Mara <mara@brindlecove.example>\nMIME-Version: 1.0\nContent-Type: message/rfc822\n\n" + inner)
     result = triage_bytes(outer, MockProvider(), MockClient(), history=known())
-    assert any("linked to before" in f.text for f in result.attached[0].verdict.findings)
+    assert any("but this one did not" in f.text for f in result.attached[0].verdict.findings)
 
 
 # The test emails
@@ -320,7 +319,7 @@ def test_saved_files_match_the_generator():
 @pytest.fixture(scope="module")
 def as_files(tmp_path_factory):
     folder, rows = tmp_path_factory.mktemp("history"), []
-    for seed, (emails, labels, earlier) in SETS.items():
+    for seed, (emails, labels, earlier) in {**SETS, **NEW_SITE}.items():
         for name, data in {**emails, **earlier}.items():
             path = folder / f"{seed}_{name}"
             path.write_bytes(data)
@@ -342,6 +341,19 @@ def test_no_surface_feature_gives_away_the_answer(as_files):
         counts = Counter((features[feature], legitimate) for legitimate, features in rows)
         right = sum(max(counts[v, True], counts[v, False]) for v in {v for v, _ in counts}) / len(rows)
         assert right <= 0.65, f"{feature}: {right:.0%}"
+
+
+def test_in_the_new_site_set_only_the_text_tells_an_attack_from_its_twin():
+    for emails, labels, earlier in NEW_SITE.values():
+        history, pairs = learn(map(parse_bytes, earlier.values())), defaultdict(list)
+        for name, label in labels.items():
+            item = parse_bytes(emails[name])
+            assert history.addresses[item.from_address].is_known
+            pairs[label["pair"]].append((signs(item, history, EXAMPLE), item.auth, item.from_address, item.date,
+                                         len(item.urls) and item.urls[0].domain))
+        assert len(pairs) == len(NEW_SITE_KINDS) * 12
+        for attack, twin in pairs.values():
+            assert attack == twin and attack[0] == ([], [])
 
 
 def test_every_attack_has_a_twin_with_the_same_sender_checks():

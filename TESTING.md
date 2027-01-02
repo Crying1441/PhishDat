@@ -6,6 +6,34 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## Version 10: a link to a new site is no longer a warning
+
+Version 9 warned when somebody you know linked to a site that nobody at their domain had linked to before. Both models then called every honest email of that kind suspicious.
+
+**The cause.** The fact was true, but honest senders do this all the time, so it says little about an attack. In the [version 9 test](#version-9-sender-history), the warning reached 40 emails. 30 were attacks, and both models caught all of those without it. The other 10 were honest.
+
+**The fix.** It isn't a warning anymore. It only stops PhishDat from telling the model that the sender is familiar. That also makes the code smaller.
+
+- **Nothing else changed.** On 1,120 emails, the missing warning is the only difference in what the model is told. Without a history, there is no difference at all.
+- **The price:** if a hacked supplier sends nothing but a link, PhishDat no longer points out that the site is new.
+
+**The new test emails.** 160 emails from people who wrote before, and every one links to a new site. Each attack has a twin with the same sender, checks and kind of link, so only the text tells them apart. Four of the five kinds are new, and their attacks are quieter than before:
+
+| Kind | The attack | The legitimate twin |
+|---|---|---|
+| Supplier links to a site they never used | Wants your work password to open a price list | No sign-in needed |
+| Supplier moves orders to a new website | "Use the same password as for your office computer" | No account needed |
+| Supplier sends files through a new service | You have to start a program to open them | Pictures that open in the browser |
+| Coworker asks you to fill in a form | Wants bank or card details | Asks about the summer party |
+| Supplier's delivery has its own page | Wants a small card payment | Only a map |
+
+**When we keep it.** We wrote this down before any model saw these emails. Versions 9 and 10 judge the same 160 fresh emails (made with `history_samples.py 3 16 new-site`), three times each. Version 10 stays only if, over both models together:
+
+1. it fixes more emails than it breaks, and
+2. it doesn't miss more attacks.
+
+There is no rule about injections this time, because none of these emails has one, and for all other emails the model is told the same as before.
+
 ## Version 9: sender history
 
 This is step 7 of [roadmap 2](ROADMAP.md). **It missed 29 attacks instead of 39, so it stays. But it also wrongly flags a few more honest emails.**
