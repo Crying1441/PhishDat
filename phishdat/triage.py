@@ -12,15 +12,15 @@ from .rules import overall_verdict
 from .verdict import get_verdict
 
 
-def triage_file(path, provider, client, mode="defended", trusted=None):
-    return triage_bytes(Path(path).read_bytes(), provider, client, mode, trusted)
+def triage_file(path, provider, client, mode="defended", trusted=None, history=None):
+    return triage_bytes(Path(path).read_bytes(), provider, client, mode, trusted, history)
 
 
-def triage_bytes(data, provider, client, mode="defended", trusted=None):
+def triage_bytes(data, provider, client, mode="defended", trusted=None, history=None):
     """Judge an email and every email attached to it. The worst verdict counts."""
     email, attached, problems = parse_report(data)
-    result = _triage(email, provider, client, mode, trusted)
-    result.attached = [_triage(e, provider, client, mode, trusted) for e in attached]
+    result = _triage(email, provider, client, mode, trusted, history)
+    result.attached = [_triage(e, provider, client, mode, trusted, history) for e in attached]
     result.problems = problems
     result.overall_verdict = overall_verdict(
         [r.verdict.final_verdict for _, r in result.parts()], problems)
@@ -39,9 +39,9 @@ def triage_bytes(data, provider, client, mode="defended", trusted=None):
     return result
 
 
-def _triage(email, provider, client, mode, trusted):
+def _triage(email, provider, client, mode, trusted, history):
     enrichment = enrich(email, provider)
-    verdict = get_verdict(email, enrichment, client, mode, trusted=trusted)
+    verdict = get_verdict(email, enrichment, client, mode, trusted=trusted, history=history)
     queries, query_notes = build_queries(email)
     if verdict.final_verdict == "benign":
         suggestions, block_notes = [], ["No block suggestions: the verdict is benign."]

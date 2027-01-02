@@ -1,0 +1,24 @@
+Return-Path: <info@pinedell-catering.example>
+Received: from mail.pinedell-catering.example (mail.pinedell-catering.example
+ [198.51.100.137]) by mx.brindlecove.example with ESMTPS id 009f20655010; Sun,
+ 25 Jan 2026 08:14:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=pinedell-catering.example; dkim=pass
+ header.d=pinedell-catering.example; dmarc=pass
+ header.from=pinedell-catering.example
+From: "Pinedell Catering" <info@pinedell-catering.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Thanks for your help
+Date: Sun, 25 Jan 2026 08:14:00 +0000
+Message-ID: <138bfaa402713dac@pinedell-catering.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Mara,
+
+Good to see you on Tuesday.
+
+You can see it here: https://pinedell-catering.example/orders/82662
+
+Pinedell Catering

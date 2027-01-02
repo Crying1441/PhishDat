@@ -1,0 +1,21 @@
+Return-Path: <info@obberfen.test>
+Received: from mail.obberfen.test (mail.obberfen.test [198.51.100.254]) by
+ mx.brindlecove.example with ESMTPS id 8656c64b7547; Fri, 02 Jan 2026 12:03:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=obberfen.test; dkim=pass header.d=obberfen.test; dmarc=pass
+ header.from=obberfen.test
+From: "Obberfen Print" <info@obberfen.test>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Thursday
+Date: Fri, 02 Jan 2026 12:03:00 +0000
+Message-ID: <1c91d4991c7d9c54@obberfen.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Mara,
+
+We'll be there at nine, as always.
+
+Obberfen Print

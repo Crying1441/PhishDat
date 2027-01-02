@@ -1,0 +1,23 @@
+Return-Path: <hello@dovewick.invalid>
+Received: from mail.dovewick.invalid (mail.dovewick.invalid [192.0.2.129]) by
+ mx.brindlecove.example with ESMTPS id 4c4ee386b99e; Mon, 26 Jan 2026 14:16:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=dovewick.invalid; dkim=pass header.d=dovewick.invalid;
+ dmarc=pass header.from=dovewick.invalid
+From: "Dovewick Planner" <hello@dovewick.invalid>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Next week
+Date: Mon, 26 Jan 2026 14:16:00 +0000
+Message-ID: <a0709a06352b567c@dovewick.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Dalia,
+
+We'll be there at nine, as always.
+
+You can see it here: https://dovewick.invalid/orders/81565
+
+Dovewick Planner

@@ -1,0 +1,21 @@
+Return-Path: <brisa.hexwell@voskquay-tooling.test>
+Received: from mail.voskquay-tooling.test (mail.voskquay-tooling.test
+ [192.0.2.121]) by mx.brindlecove.example with ESMTPS id df756a6b9704; Fri, 20
+ Feb 2026 12:53:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=voskquay-tooling.test; dkim=pass
+ header.d=voskquay-tooling.test; dmarc=pass header.from=voskquay-tooling.test
+From: "Brisa Hexwell" <brisa.hexwell@voskquay-tooling.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Thanks for your help
+Date: Fri, 20 Feb 2026 12:53:00 +0000
+Message-ID: <9761c15046279d91@voskquay-tooling.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Hollis,
+
+That was quick, thank you.
+
+Brisa Hexwell

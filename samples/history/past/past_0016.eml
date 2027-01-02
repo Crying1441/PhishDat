@@ -1,0 +1,21 @@
+Return-Path: <delphe.jarrowby@ostrel.example>
+Received: from mail.ostrel.example (mail.ostrel.example [203.0.113.87]) by
+ mx.brindlecove.example with ESMTPS id 653cca03acc3; Mon, 09 Feb 2026 15:28:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=ostrel.example; dkim=pass header.d=ostrel.example; dmarc=pass
+ header.from=ostrel.example
+From: "Delphe Jarrowby" <delphe.jarrowby@ostrel.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: The usual time
+Date: Mon, 09 Feb 2026 15:28:00 +0000
+Message-ID: <e123ed86974bef0c@ostrel.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Dalia,
+
+Same time next week?
+
+Delphe Jarrowby

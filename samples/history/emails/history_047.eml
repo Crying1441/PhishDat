@@ -1,0 +1,25 @@
+Return-Path: <accounts@sorrelfen-docs.invalid>
+Received: from mail.sorrelfen-docs.invalid (mail.sorrelfen-docs.invalid
+ [192.0.2.179]) by mx.brindlecove.example with ESMTPS id 7951a915a168; Wed, 11
+ Mar 2026 08:21:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=sorrelfen-docs.invalid; dkim=pass
+ header.d=sorrelfen-docs.invalid; dmarc=pass
+ header.from=sorrelfen-docs.invalid
+From: "Sorrelfen Cold Store" <accounts@sorrelfen-docs.invalid>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Sorrelfen Cold Store: invoice 97864
+Date: Wed, 11 Mar 2026 08:21:00 +0000
+Message-ID: <4682f1791e21ed79@sorrelfen-docs.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Mara,</p>
+<p>Here is our invoice for the last order. The total is $1142.00, due at the =
+end of the month.</p>
+<p>See it and pay here: <a href=3D"https://sorrelfen-docs.invalid/invoice/978=
+64">https://sorrelfen-docs.invalid/invoice/97864</a></p>
+<p>Questions? Just reply.<br>Sorrelfen Cold Store</p>
+</body></html>

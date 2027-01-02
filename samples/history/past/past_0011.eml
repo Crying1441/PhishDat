@@ -1,0 +1,21 @@
+Return-Path: <priya.lunden@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.21]) by mx.brindlecove.example with ESMTPS id c4e65c70f663; Thu,
+ 19 Feb 2026 10:08:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Priya Lunden" <priya.lunden@brindlecove.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: The usual time
+Date: Thu, 19 Feb 2026 10:08:00 +0000
+Message-ID: <bc8eb8c7ffe7e416@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Oskar,
+
+Thursday is fine for us.
+
+Priya Lunden

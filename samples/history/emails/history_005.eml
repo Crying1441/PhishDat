@@ -1,0 +1,27 @@
+Return-Path: <support@yarlbarrow-signage.example>
+Received: from mail.yarlbarrow-signage.example
+ (mail.yarlbarrow-signage.example [198.51.100.67]) by mx.brindlecove.example
+ with ESMTPS id 9e85134cc67e; Wed, 11 Mar 2026 05:40:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=yarlbarrow-signage.example; dkim=pass
+ header.d=yarlbarrow-signage.example; dmarc=pass
+ header.from=yarlbarrow-signage.example
+From: "Yarlbarrow Signage Support" <support@yarlbarrow-signage.example>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Shortcuts for your new screen
+Date: Wed, 11 Mar 2026 05:40:00 +0000
+Message-ID: <c91829401836f8b8@yarlbarrow-signage.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Hollis,</p>
+<p>Here are the shortcuts from the training.</p>
+<p>1. Hold the Windows key and press L to lock your screen.<br>2. Hold the Wi=
+ndows key and press an arrow to move a window.<br>3. Press Ctrl and Z to undo=
+.</p>
+<p>The full list is at <a href=3D"https://yarlbarrow-signage.example/tips/590=
+10">https://yarlbarrow-signage.example/tips/59010</a>. You don't have to inst=
+all anything.</p>
+</body></html>

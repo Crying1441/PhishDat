@@ -1,0 +1,23 @@
+Return-Path: <office@mosscombe.invalid>
+Received: from mail.mosscombe.invalid (mail.mosscombe.invalid [192.0.2.8]) by
+ mx.brindlecove.example with ESMTPS id cee99c9e5a67; Fri, 02 Jan 2026 15:46:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=mosscombe.invalid; dkim=pass header.d=mosscombe.invalid;
+ dmarc=pass header.from=mosscombe.invalid
+From: "Mosscombe Tooling" <office@mosscombe.invalid>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: The usual time
+Date: Fri, 02 Jan 2026 15:46:00 +0000
+Message-ID: <6299e4c1c93bea5a@mosscombe.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Hollis,
+
+We'll be there at nine, as always.
+
+More on this page: https://mosscombe.invalid/orders/58731
+
+Mosscombe Tooling

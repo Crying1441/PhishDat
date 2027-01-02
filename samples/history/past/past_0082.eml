@@ -1,0 +1,21 @@
+Return-Path: <havel.ashgrove@quickpost.test>
+Received: from mail.quickpost.test (mail.quickpost.test [192.0.2.66]) by
+ mx.brindlecove.example with ESMTPS id 6775a05b0a50; Wed, 14 Jan 2026 11:51:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=quickpost.test; dkim=pass header.d=quickpost.test; dmarc=pass
+ header.from=quickpost.test
+From: "Havel Ashgrove" <havel.ashgrove@quickpost.test>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Next week
+Date: Wed, 14 Jan 2026 11:51:00 +0000
+Message-ID: <b65af2889d8b241f@quickpost.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Priya,
+
+Thursday is fine for us.
+
+Havel Ashgrove

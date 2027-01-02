@@ -1,0 +1,23 @@
+Return-Path: <delphe.jarrowby@ostrel.example>
+Received: from mail.ostrel.example (mail.ostrel.example [203.0.113.87]) by
+ mx.brindlecove.example with ESMTPS id ada7406a1576; Tue, 20 Jan 2026 10:31:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=ostrel.example; dkim=pass header.d=ostrel.example; dmarc=pass
+ header.from=ostrel.example
+From: "Delphe Jarrowby" <delphe.jarrowby@ostrel.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Order 32440
+Date: Tue, 20 Jan 2026 10:31:00 +0000
+Message-ID: <0fc2a0073c720249@ostrel.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Oskar,
+
+Everything arrived, thank you.
+
+You can see it here: https://ostrel.example/orders/74297
+
+Delphe Jarrowby

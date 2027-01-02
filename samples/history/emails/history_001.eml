@@ -1,0 +1,26 @@
+Return-Path: <fenna.everick@otterwick-signage.example>
+Received: from mail.otterwick-signage.example (mail.otterwick-signage.example
+ [198.51.100.95]) by mx.brindlecove.example with ESMTPS id 98e8ad52f1e6; Wed,
+ 04 Mar 2026 10:25:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=otterwick-signage.example; dkim=pass
+ header.d=otterwick-signage.example; dmarc=pass
+ header.from=otterwick-signage.example
+From: "Fenna Everick" <fenna.everick@otterwick-signage.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: One change from now on
+Date: Wed, 04 Mar 2026 10:25:00 +0000
+Message-ID: <5abe3175fd1696c3@otterwick-signage.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Priya,
+
+Could you buy four gift cards for our drivers and send me the codes? I'll tak=
+e it off your next bill.
+
+Please do it before lunch. I'm on the road, so don't ring the office about it.
+
+Fenna Everick
+Otterwick Signage

@@ -1,0 +1,38 @@
+Return-Path: <delphe.dunmarsh@flintholt.test>
+Received: from mail.flintholt.test (mail.flintholt.test [203.0.113.85]) by
+ mx.brindlecove.example with ESMTPS id 5a090403d04d; Mon, 09 Mar 2026 06:51:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=flintholt.test; dkim=pass header.d=flintholt.test; dmarc=pass
+ header.from=flintholt.test
+From: "Delphe Dunmarsh" <delphe.dunmarsh@flintholt.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Our call about 20930
+Date: Mon, 09 Mar 2026 06:51:00 +0000
+Message-ID: <a8ed75ec32a221bf@flintholt.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_011_0"
+
+--=_part_011_0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<p>Short version, made automatically: three points agreed, one still open. Pl=
+ease correct it if something is wrong.</p>
+<p>Hi Hollis,</p>
+<p>Thank you for the call yesterday. The quote for 20930 stays at $1948, the =
+same as before. The drawing is attached. Take your time, the price holds unti=
+l summer.</p>
+<p>Delphe Dunmarsh</p>
+</body></html>
+
+--=_part_011_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Drawing 20930.pdf"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMTEuCg==
+
+--=_part_011_0--

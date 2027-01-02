@@ -1,0 +1,24 @@
+Return-Path: <fenna.everick@otterwick-signage.example>
+Received: from mail.otterwick-signage.example (mail.otterwick-signage.example
+ [198.51.100.95]) by mx.brindlecove.example with ESMTPS id 3332009d25d3; Tue,
+ 10 Feb 2026 10:40:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=otterwick-signage.example; dkim=pass
+ header.d=otterwick-signage.example; dmarc=pass
+ header.from=otterwick-signage.example
+From: "Fenna Everick" <fenna.everick@otterwick-signage.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Thursday
+Date: Tue, 10 Feb 2026 10:40:00 +0000
+Message-ID: <5ef6f07f6fde6027@otterwick-signage.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Tobin,
+
+Same time next week?
+
+More on this page: https://otterwick-signage.example/orders/68429
+
+Fenna Everick

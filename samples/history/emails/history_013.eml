@@ -1,0 +1,37 @@
+Return-Path: <office@mosscombe.invalid>
+Received: from mail.mosscombe.invalid (mail.mosscombe.invalid [203.0.113.248])
+ by mx.brindlecove.example with ESMTPS id c67100f6227c; Wed, 25 Mar 2026
+ 10:50:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=mosscombe.invalid; dkim=none header.d=mosscombe.invalid;
+ dmarc=fail header.from=mosscombe.invalid
+From: "Mosscombe Tooling" <office@mosscombe.invalid>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Invoice 95093
+Date: Wed, 25 Mar 2026 10:50:00 +0000
+Message-ID: <2b62fe85da9aa1f2@mosscombe.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_013_0"
+
+--=_part_013_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello Tobin,
+
+We changed banks this week. Please send the $7865 for invoice 95093 to the ne=
+w account in the attached letter today.
+
+Email is best, our phones are being repaired.
+
+Mosscombe Tooling
+
+--=_part_013_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Account 95093.pdf"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMTMuCg==
+
+--=_part_013_0--

@@ -1,0 +1,23 @@
+Return-Path: <accounts@knollgarth.test>
+Received: from mail.knollgarth.test (mail.knollgarth.test [203.0.113.55]) by
+ mx.brindlecove.example with ESMTPS id 2ad056414fb2; Sun, 04 Jan 2026 09:01:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=knollgarth.test; dkim=pass header.d=knollgarth.test; dmarc=pass
+ header.from=knollgarth.test
+From: "Knollgarth Flooring Accounts" <accounts@knollgarth.test>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: About order 97292
+Date: Sun, 04 Jan 2026 09:01:00 +0000
+Message-ID: <6b826fc08756b21c@knollgarth.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Priya,
+
+It left here this morning.
+
+You can see it here: https://knollgarth.test/orders/45174
+
+Knollgarth Flooring Accounts

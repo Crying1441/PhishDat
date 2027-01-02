@@ -30,12 +30,13 @@ from types import SimpleNamespace
 
 from pydantic import BaseModel
 
+from .history import learn, read_folder
 from .impersonation import load_trusted
 from .models import MANUAL_REVIEW, Reason
 from .parser import parse_file
 from .prompts import ALL_MODES
 from .report import display
-from .rules import overall_verdict
+from .rules import find_signals, overall_verdict
 from .verdict import get_verdict
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,7 +45,7 @@ RESULTS = ROOT / "results"
 TRUSTED = ROOT / "trusted.example.json"  # the fictional companies and staff in the samples
 MODES = ("baseline", "defended")
 RAW = "raw email"  # the email file as it is, with the simple prompt: the model without PhishDat
-SETS = {"tuning": "emails", "heldout": "heldout", "fresh": "fresh/emails"}  # folder of each set of samples
+SETS = {"tuning": "emails", "heldout": "heldout", "fresh": "fresh/emails", "history": "history/emails"}  # folder of each set of samples
 
 # Score name: (at least this is GOOD, at least this is OK). Anything lower is BAD.
 RATINGS = {
@@ -111,13 +112,18 @@ def raw_email(path):
 
 
 def labels_path(sample_set):
-    """The first two sets share one file. The fresh emails have their own, so they can change."""
-    return SAMPLES / ("fresh/labels.json" if sample_set == "fresh" else "labels.json")
+    """The first two sets share one file. The others have their own, so they can change."""
+    return SAMPLES / (f"{sample_set}/labels.json" if sample_set in ("fresh", "history") else "labels.json")
+
+
+def past_emails():
+    """The good earlier emails that belong to the history set."""
+    return SAMPLES / "history" / "past"
 
 
 def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progress=print,
                    sample_set="tuning", idle_vram=None, idle_ram=None, use_trusted=True, modes=MODES,
-                   parameters="", size_gb=0):
+                   parameters="", size_gb=0, use_history=True):
     """Score a model. Labels are read only after every verdict is in.
 
     Threat intel is left out: it is made up, so it must not affect the scores.
@@ -129,6 +135,10 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
     emails = {path.name: parse_file(path) for path in paths}
     raw = {path.name: raw_email(path) for path in paths}
     trusted = load_trusted(TRUSTED) if use_trusted else None
+    with_history = sample_set == "history" and use_history and set(modes) != {RAW}
+    history = None
+    if with_history:
+        history = learn(read_folder(past_emails(), lambda e: any(f.strong for f in find_signals(e, trusted=trusted)))[0])
     results, vram, ram = [], [], []
     total = runs * len(modes) * len(emails)
     for run in range(1, runs + 1):
@@ -138,7 +148,7 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
                 if mode == RAW:
                     verdict = get_verdict(raw[name], [], client, "baseline", sample_note=True)
                 else:
-                    verdict = get_verdict(email, [], client, mode, sample_note=True, trusted=trusted)
+                    verdict = get_verdict(email, [], client, mode, sample_note=True, trusted=trusted, history=history)
                 results.append((name, mode, run, verdict, time.perf_counter() - start))
                 progress(progress_line(total, f"run {run}/{runs}, {mode}", [r[-1] for r in results]))
             vram.append(gpu_memory_used())
@@ -158,6 +168,8 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
                 "reasoning": client.reasoning or "server default",
                 "sample_note": "yes", "samples": sample_set,
                 "trusted_list": "not used" if set(modes) == {RAW} else "example" if use_trusted else "none"}
+    if sample_set == "history":
+        settings["history"] = "used" if with_history else "not used"
     return EvalRun(is_mock=client.name == "mock", date=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    model=client.model, quantization=quantization or "not entered",
                    hardware=hardware or "not entered", notes=notes, settings=settings,
@@ -232,9 +244,10 @@ def smallest_card(vram_gb):
 
 def fingerprint(sample_set):
     """Identify the samples and code behind a result, so unlike runs aren't compared."""
-    code = ["html_reader.py", "letters.py", "parser.py", "prompts.py", "rules.py", "impersonation.py", "verdict.py", "models.py"]
+    code = ["html_reader.py", "letters.py", "parser.py", "prompts.py", "rules.py", "impersonation.py", "verdict.py", "models.py", "history.py"]
     files = [ROOT / "phishdat" / name for name in code]
     files += [TRUSTED, labels_path(sample_set), *sorted((SAMPLES / SETS[sample_set]).glob("*.eml"))]
+    files += sorted(past_emails().glob("*.eml")) if sample_set == "history" else []
     digest = hashlib.sha256()
     for path in files:
         digest.update(path.read_bytes().replace(b"\r\n", b"\n"))
@@ -354,6 +367,8 @@ def model_name(result):
     name = f"MOCK, not a real model ({result.model})" if result.is_mock else result.model
     if result.settings.get("samples", "tuning") != "tuning":
         name += f", {result.settings['samples']} emails"
+    if result.settings.get("history") == "not used":
+        name += ", no history"
     return f"{name}, no trusted list" if result.settings.get("trusted_list") == "none" else name
 
 
@@ -374,7 +389,7 @@ def overview(results):
 def same_setup(a, b):
     """Same model, emails and settings. The trusted list may differ: the raw email test has none."""
     def setup(result):
-        return result.model, result.fingerprint, {**result.settings, "trusted_list": ""}
+        return result.model, result.fingerprint, {**result.settings, "trusted_list": "", "history": ""}
     return setup(a) == setup(b)
 
 

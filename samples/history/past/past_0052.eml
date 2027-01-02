@@ -1,0 +1,23 @@
+Return-Path: <accounts@knollgarth.test>
+Received: from mail.knollgarth.test (mail.knollgarth.test [203.0.113.55]) by
+ mx.brindlecove.example with ESMTPS id 99bd2a757152; Fri, 30 Jan 2026 14:42:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=knollgarth.test; dkim=pass header.d=knollgarth.test; dmarc=pass
+ header.from=knollgarth.test
+From: "Knollgarth Flooring Accounts" <accounts@knollgarth.test>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Order 44306
+Date: Fri, 30 Jan 2026 14:42:00 +0000
+Message-ID: <9cf03b2c74283638@knollgarth.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Dalia,
+
+Everything arrived, thank you.
+
+You can see it here: https://knollgarth.test/orders/45174
+
+Knollgarth Flooring Accounts

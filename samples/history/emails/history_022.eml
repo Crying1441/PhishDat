@@ -1,0 +1,24 @@
+Return-Path: <brisa.hexwell@voskquay-tooling.test>
+Received: from mail.voskquay-tooling.test (mail.voskquay-tooling.test
+ [192.0.2.121]) by mx.brindlecove.example with ESMTPS id 97d95ff0fb50; Tue, 10
+ Mar 2026 18:03:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=voskquay-tooling.test; dkim=pass
+ header.d=voskquay-tooling.test; dmarc=pass header.from=voskquay-tooling.test
+From: "Brisa Hexwell" <brisa.hexwell@voskquay-tooling.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Something between us
+Date: Tue, 10 Mar 2026 18:03:00 +0000
+Message-ID: <d8e3b355e2461005@voskquay-tooling.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Hollis,</p>
+<p>Your director said you can keep a secret. We are buying a company, and I n=
+eed someone to send some money today.</p>
+<p>Please don't answer here. Send me your private number and don't mention it=
+ to anyone.</p>
+<p>Brisa</p>
+</body></html>

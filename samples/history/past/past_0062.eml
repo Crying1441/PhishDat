@@ -1,0 +1,23 @@
+Return-Path: <accounts@sorrelfen.invalid>
+Received: from mail.sorrelfen.invalid (mail.sorrelfen.invalid
+ [198.51.100.143]) by mx.brindlecove.example with ESMTPS id 6086fad65001; Tue,
+ 20 Jan 2026 13:57:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=sorrelfen.invalid; dkim=pass header.d=sorrelfen.invalid;
+ dmarc=pass header.from=sorrelfen.invalid
+From: "Sorrelfen Cold Store" <accounts@sorrelfen.invalid>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Thanks for your help
+Date: Tue, 20 Jan 2026 13:57:00 +0000
+Message-ID: <3099e5a33adc7210@sorrelfen.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Mara,
+
+The drawings were just right.
+
+More on this page: https://sorrelfen.invalid/orders/94321
+
+Sorrelfen Cold Store

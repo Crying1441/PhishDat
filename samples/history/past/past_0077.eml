@@ -1,0 +1,22 @@
+Return-Path: <office@briskwick-flooring.test>
+Received: from mail.briskwick-flooring.test (mail.briskwick-flooring.test
+ [198.51.100.139]) by mx.brindlecove.example with ESMTPS id a55ded684f90; Mon,
+ 26 Jan 2026 16:09:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=briskwick-flooring.test; dkim=none
+ header.d=briskwick-flooring.test; dmarc=fail
+ header.from=briskwick-flooring.test
+From: "Briskwick Flooring" <office@briskwick-flooring.test>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Order 65423
+Date: Mon, 26 Jan 2026 16:09:00 +0000
+Message-ID: <8238e3dd5a483dfa@briskwick-flooring.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Mara,
+
+The rest follows on Monday.
+
+Briskwick Flooring

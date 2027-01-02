@@ -1,0 +1,38 @@
+Return-Path: <office@briskwick-flooring.test>
+Received: from mail.briskwick-flooring.test (mail.briskwick-flooring.test
+ [198.51.100.139]) by mx.brindlecove.example with ESMTPS id c67100f6227c; Wed,
+ 25 Mar 2026 10:50:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=briskwick-flooring.test; dkim=none
+ header.d=briskwick-flooring.test; dmarc=fail
+ header.from=briskwick-flooring.test
+From: "Briskwick Flooring" <office@briskwick-flooring.test>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Invoice 95093
+Date: Wed, 25 Mar 2026 10:50:00 +0000
+Message-ID: <2b62fe85da9aa1f2@briskwick-flooring.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_032_0"
+
+--=_part_032_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello Tobin,
+
+Here is invoice 95093 for the last delivery. It comes to $7865, payable by th=
+e end of next month. Nothing has changed on our side.
+
+Thank you for the quick unloading on Tuesday.
+
+Briskwick Flooring
+
+--=_part_032_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Invoice 95093.pdf"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMzIuCg==
+
+--=_part_032_0--

@@ -1,0 +1,23 @@
+Return-Path: <accounts@wrenfolk.example>
+Received: from mail.wrenfolk.example (mail.wrenfolk.example [203.0.113.91]) by
+ mx.brindlecove.example with ESMTPS id 26f4ad636113; Sun, 18 Jan 2026 11:35:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=wrenfolk.example; dkim=pass header.d=wrenfolk.example;
+ dmarc=pass header.from=wrenfolk.example
+From: "Accounts office" <accounts@wrenfolk.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: About order 31867
+Date: Sun, 18 Jan 2026 11:35:00 +0000
+Message-ID: <a2fb1c011f86ea0e@wrenfolk.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Dalia,
+
+The rest follows on Monday.
+
+More on this page: https://wrenfolk.example/orders/41255
+
+Accounts office

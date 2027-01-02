@@ -1,0 +1,21 @@
+Return-Path: <fenna.islop@elkthwaite.test>
+Received: from mail.elkthwaite.test (mail.elkthwaite.test [198.51.100.202]) by
+ mx.brindlecove.example with ESMTPS id e0841994fbc8; Wed, 21 Jan 2026 13:14:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=elkthwaite.test; dkim=pass header.d=elkthwaite.test; dmarc=pass
+ header.from=elkthwaite.test
+From: "Fenna Islop" <fenna.islop@elkthwaite.test>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: About order 35568
+Date: Wed, 21 Jan 2026 13:14:00 +0000
+Message-ID: <bf8322dc624391ef@elkthwaite.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Mara,
+
+The rest follows on Monday.
+
+Fenna Islop

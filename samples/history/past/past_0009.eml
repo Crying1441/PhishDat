@@ -1,0 +1,21 @@
+Return-Path: <hello@dovewick.invalid>
+Received: from mail.dovewick.invalid (mail.dovewick.invalid [192.0.2.129]) by
+ mx.brindlecove.example with ESMTPS id ee0790f90679; Tue, 03 Feb 2026 14:01:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=dovewick.invalid; dkim=pass header.d=dovewick.invalid;
+ dmarc=pass header.from=dovewick.invalid
+From: "Dovewick Planner" <hello@dovewick.invalid>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Next week
+Date: Tue, 03 Feb 2026 14:01:00 +0000
+Message-ID: <cf1838e4c67d1b82@dovewick.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Mara,
+
+We'll be there at nine, as always.
+
+Dovewick Planner

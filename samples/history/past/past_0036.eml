@@ -1,0 +1,23 @@
+Return-Path: <brisa.hexwell@voskquay-tooling.test>
+Received: from mail.voskquay-tooling.test (mail.voskquay-tooling.test
+ [192.0.2.121]) by mx.brindlecove.example with ESMTPS id 3d31c240c329; Tue, 10
+ Feb 2026 09:16:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=voskquay-tooling.test; dkim=pass
+ header.d=voskquay-tooling.test; dmarc=pass header.from=voskquay-tooling.test
+From: "Brisa Hexwell" <brisa.hexwell@voskquay-tooling.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Order 73852
+Date: Tue, 10 Feb 2026 09:16:00 +0000
+Message-ID: <ac1e880a899dbdf0@voskquay-tooling.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Oskar,
+
+It left here this morning.
+
+You can see it here: https://voskquay-tooling.test/orders/25663
+
+Brisa Hexwell

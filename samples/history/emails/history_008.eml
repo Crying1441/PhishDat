@@ -1,0 +1,23 @@
+Return-Path: <info@obberfen.test>
+Received: from mail.obberfen.test (mail.obberfen.test [198.51.100.254]) by
+ mx.brindlecove.example with ESMTPS id 70bc02571730; Thu, 12 Mar 2026 03:01:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=obberfen.test; dkim=pass header.d=obberfen.test; dmarc=pass
+ header.from=obberfen.test
+From: "Obberfen Print" <info@obberfen.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Ihr Konto
+Date: Thu, 12 Mar 2026 03:01:00 +0000
+Message-ID: <02d04f045f2ed9ae@obberfen.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hallo Oskar,</p>
+<p>Neue Nachrichten werden zur=C3=BCckgehalten. Bitte melden Sie sich bis 18 =
+Uhr an, sonst wird es gesperrt.</p>
+<p><a href=3D"https://obberfen.test/48417">https://obberfen.test/48417</a></p>
+<p>Halten Sie Ihr Passwort und den Code aus der App bereit.</p>
+</body></html>

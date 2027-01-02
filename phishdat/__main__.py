@@ -2,6 +2,7 @@
 
     python -m phishdat triage email.eml
     python -m phishdat triage folder    (groups related reports into campaigns)
+    python -m phishdat learn folder     (learns from good email who writes to you)
     python -m phishdat eval
     python -m phishdat compare
     python scripts/record_version.py    (updates PROGRESS.md)
@@ -18,11 +19,13 @@ from . import evaluate, web
 from .campaign import MAX_REPORTS, draft_replies, overview, triage_many
 from .config import SetupError, load_cloud_settings, load_settings, load_virustotal_key
 from .enrich import MockProvider
+from .history import HISTORY_FILE, learn, load_history, read_folder, save_history
 from .llm import CloudClient, LocalClient, MockClient
 from .parser import EmailParseError
 from .reply import reply_for
 from .report import display, held_back_text, overall_lines, split_drafts, verdict_lines
 from .impersonation import TRUSTED_FILE, load_trusted
+from .rules import find_signals
 from .triage import triage_file
 from .verdict import MODES
 from .virustotal import VirusTotalProvider
@@ -45,6 +48,9 @@ def main():
                              "confirmed that the email is phishing")
     triage.add_argument("--mode", choices=MODES, default="defended",
                         help="baseline has no prompt injection defenses, for comparison")
+
+    learning = commands.add_parser("learn", help="learn from a folder of good email who normally writes to you")
+    learning.add_argument("folder", help="a folder of .eml files. Folders inside it count too")
 
     evaluation = commands.add_parser("eval", help="score a model on the synthetic samples")
     evaluation.add_argument("--runs", type=int, default=3, help="times to judge each email")
@@ -73,6 +79,9 @@ def main():
                        help="use the held-out emails. Only for final numbers, never for tuning")
     which.add_argument("--fresh", action="store_true",
                        help="use the harder emails in samples/fresh. scripts/fresh_samples.py makes new ones")
+    which.add_argument("--history", action="store_true",
+                       help="use the emails in samples/history, after learning from the earlier email next to them")
+    evaluation.add_argument("--no-history", action="store_true", help="with --history: don't learn, for comparison")
 
     website = commands.add_parser("web", help="open a web page for triage, on this computer only")
     website.add_argument("--port", type=int, default=5000)
@@ -95,7 +104,7 @@ def main():
     sys.stdout.reconfigure(errors="backslashreplace")  # for consoles without Unicode
     try:
         {"triage": run_triage, "eval": run_eval, "compare": run_compare,
-         "web": run_web}[args.command](args)
+         "learn": run_learn, "web": run_web}[args.command](args)
     except SetupError as error:
         sys.exit(f"Setup problem: {error}")
 
@@ -115,18 +124,37 @@ class ProgressBar:
             print(line, flush=True)
 
 
+def run_learn(args):
+    if not Path(args.folder).is_dir():
+        raise SetupError("that folder wasn't found.")
+    trusted = load_trusted()
+    good, bad, unreadable = read_folder(
+        args.folder, lambda email: any(f.strong for f in find_signals(email, trusted=trusted)))
+    if not good:
+        raise SetupError("there is no .eml file in that folder to learn from. The saved history wasn't changed.")
+    history = learn(good)
+    save_history(history)
+    known = sum(seen.is_known for seen in history.addresses.values())
+    print(f"Learned from {len(good)} emails: {len(history.addresses)} senders, {known} of them known well enough to use."
+          f"\nLeft out: {bad} with a strong warning sign, {unreadable} that can't be read."
+          f"\nSaved to {HISTORY_FILE}, on this computer only. Running this again starts over.")
+
+
 def run_eval(args):
     if args.runs < 1:
         raise SetupError("--runs must be at least 1.")
+    if args.no_history and not args.history:
+        raise SetupError("--no-history only works together with --history.")
     client = make_client(args)
     modes = (evaluate.RAW,) if args.raw_email else evaluate.ALL_MODES if args.breakdown else evaluate.MODES
     quantization = args.quantization or client.quantization or ask("Quantization")
     hardware = args.hardware or ask("Hardware (this is saved in the results file)")
     result = evaluate.run_evaluation(client, args.runs, quantization, hardware, args.notes, ProgressBar(),
-                                     sample_set="heldout" if args.heldout else "fresh" if args.fresh else "tuning",
+                                     sample_set=next((s for s in ("heldout", "fresh", "history") if getattr(args, s)), "tuning"),
                                      idle_vram=args.idle_vram, idle_ram=args.idle_ram,
                                      parameters=args.parameters, size_gb=args.file_size,
-                                     use_trusted=not args.no_trusted_list, modes=modes)
+                                     use_trusted=not args.no_trusted_list, modes=modes,
+                                     use_history=not args.no_history)
     path = evaluate.save(result)
     print(f"\n{evaluate.summary(result)}\n\nSaved to {path}")
     if args.raw_email:
@@ -155,12 +183,12 @@ def saved_runs():
     for path, run in runs:
         if run.fingerprint in current or run.model not in up_to_date:
             newest[run.model, run.is_mock, run.settings.get("samples"),
-                   run.settings.get("trusted_list")] = path
+                   run.settings.get("trusted_list"), run.settings.get("history")] = path
     return sorted(newest.values())
 
 
 def run_web(args):
-    web.run(make_client(args), make_provider(args), args.port, get_trusted())
+    web.run(make_client(args), make_provider(args), args.port, get_trusted(), load_history())
 
 
 def ask(question):
@@ -192,7 +220,7 @@ def run_campaigns(args, paths):
     except OSError as error:
         raise SetupError(f"a file can't be read: {display(str(error))}") from None
     reports, campaigns = triage_many(files, make_provider(args), make_client(args), args.mode, get_trusted(),
-                                     progress=lambda text: print(text, file=sys.stderr))
+                                     progress=lambda text: print(text, file=sys.stderr), history=load_history())
     print(overview(reports, campaigns))
     for report in reports:
         for problem in [report.problem] if report.problem else report.result.problems:
@@ -222,7 +250,7 @@ def run_triage(args):
     try:
         # The queries don't depend on the verdict, so --test-kql needs no LLM.
         client = MockClient() if args.test_kql else make_client(args)
-        result = triage_file(paths[0], make_provider(args), client, args.mode, get_trusted())
+        result = triage_file(paths[0], make_provider(args), client, args.mode, get_trusted(), load_history())
     except (EmailParseError, OSError) as error:
         sys.exit(f"Needs manual review: {error}")
 

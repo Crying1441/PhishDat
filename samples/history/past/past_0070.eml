@@ -1,0 +1,21 @@
+Return-Path: <office@mosscombe.invalid>
+Received: from mail.mosscombe.invalid (mail.mosscombe.invalid [192.0.2.8]) by
+ mx.brindlecove.example with ESMTPS id eb0b5ec3a95b; Wed, 28 Jan 2026 14:10:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=mosscombe.invalid; dkim=pass header.d=mosscombe.invalid;
+ dmarc=pass header.from=mosscombe.invalid
+From: "Mosscombe Tooling" <office@mosscombe.invalid>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Thank you
+Date: Wed, 28 Jan 2026 14:10:00 +0000
+Message-ID: <90f282f3f945c780@mosscombe.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Hollis,
+
+That was quick, thank you.
+
+Mosscombe Tooling

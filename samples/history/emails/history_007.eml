@@ -1,0 +1,23 @@
+Return-Path: <dalia.merrow@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.21]) by mx.brindlecove.example with ESMTPS id 415cfd94b00e; Wed,
+ 11 Mar 2026 09:53:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Your access to the board room call
+Date: Wed, 11 Mar 2026 09:53:00 +0000
+Message-ID: <4d7f6854349ea97f@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Oskar,
+
+I set up the call for this afternoon.
+
+To join, open https://quillshare.invalid/device and enter this code: FNPF-BXTN
+
+Then sign in as usual and press Allow. Be quick, the code runs out soon.

@@ -1,0 +1,21 @@
+Return-Path: <info@obberfen.test>
+Received: from mail.obberfen.test (mail.obberfen.test [198.51.100.254]) by
+ mx.brindlecove.example with ESMTPS id 92451a7049d3; Sat, 03 Jan 2026 11:31:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=obberfen.test; dkim=pass header.d=obberfen.test; dmarc=pass
+ header.from=obberfen.test
+From: "Obberfen Print" <info@obberfen.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Thursday
+Date: Sat, 03 Jan 2026 11:31:00 +0000
+Message-ID: <e0909248290b4e33@obberfen.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Hollis,
+
+Thursday is fine for us.
+
+Obberfen Print

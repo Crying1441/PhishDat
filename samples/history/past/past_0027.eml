@@ -1,0 +1,21 @@
+Return-Path: <accounts@wrenfolk.example>
+Received: from mail.wrenfolk.example (mail.wrenfolk.example [203.0.113.91]) by
+ mx.brindlecove.example with ESMTPS id 7cb79d5695be; Tue, 20 Jan 2026 09:58:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=wrenfolk.example; dkim=pass header.d=wrenfolk.example;
+ dmarc=pass header.from=wrenfolk.example
+From: "Accounts office" <accounts@wrenfolk.example>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: About order 47372
+Date: Tue, 20 Jan 2026 09:58:00 +0000
+Message-ID: <24744e17c6739984@wrenfolk.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Hollis,
+
+It left here this morning.
+
+Accounts office

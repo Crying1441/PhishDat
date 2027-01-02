@@ -1,0 +1,24 @@
+Return-Path: <office@briskwick-flooring.test>
+Received: from mail.briskwick-flooring.test (mail.briskwick-flooring.test
+ [198.51.100.139]) by mx.brindlecove.example with ESMTPS id d2ba1b1a9a8a; Fri,
+ 13 Feb 2026 13:32:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=fail
+ smtp.mailfrom=briskwick-flooring.test; dkim=none
+ header.d=briskwick-flooring.test; dmarc=fail
+ header.from=briskwick-flooring.test
+From: "Briskwick Flooring" <office@briskwick-flooring.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Thank you
+Date: Fri, 13 Feb 2026 13:32:00 +0000
+Message-ID: <c271a95f771fb47a@briskwick-flooring.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Oskar,
+
+That was quick, thank you.
+
+You can see it here: https://briskwick-flooring.test/orders/56745
+
+Briskwick Flooring

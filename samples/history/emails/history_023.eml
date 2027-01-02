@@ -1,0 +1,25 @@
+Return-Path: <hollis.venn@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.21]) by mx.brindlecove.example with ESMTPS id 81e232e5b202; Thu,
+ 26 Mar 2026 11:34:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Hollis Venn" <hollis.venn@brindlecove.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: New browser this week
+Date: Thu, 26 Mar 2026 11:34:00 +0000
+Message-ID: <52912185471215a5@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Priya,
+
+Your computer gets a new browser tonight. Your bookmarks and saved passwords =
+move by themselves.
+
+What changes is written down here: https://quillshare.invalid/d/52915
+
+Please don't send your passwords to me or anyone else. Restart it in the morn=
+ing.

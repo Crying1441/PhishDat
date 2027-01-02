@@ -9,6 +9,7 @@ import base64
 import re
 from urllib.parse import unquote, urlsplit
 
+from .history import MANY_SITES, unusual_signs, usual_signs
 from .impersonation import Trusted, find_impersonation, is_trusted
 from .letters import DIGITS, to_latin
 from .models import MANUAL_REVIEW, Finding
@@ -48,10 +49,9 @@ PROGRAMS = re.compile(r"\.(exe|scr|com|pif|bat|cmd|ps1|vb[es]?|jse?|ws[fh]|hta|l
                       r"|jar|cpl|reg|chm|xll|rdp|library-ms|search-ms)$", re.IGNORECASE)
 MACROS = re.compile(r"\.(doc|dot|xls|xlt|xla|ppt|pot|pps|ppa)m$|\.one$", re.IGNORECASE)
 WEB_PAGES = re.compile(r"\.([sx]?html?|svg|mht|mhtml)$", re.IGNORECASE)
-MANY_SITES = 50  # different sites linked from one email
 
 
-def find_signals(email, enrichment=(), trusted=None):
+def find_signals(email, enrichment=(), trusted=None, history=None):
     findings = []
 
     def add(text, strong=False):
@@ -115,6 +115,8 @@ def find_signals(email, enrichment=(), trusted=None):
         add("An attachment is a web page, which is often used for fake sign-in forms")
 
     findings += find_impersonation(email, trusted or Trusted())
+    if history:
+        findings += unusual_signs(email, history, trusted or Trusted())
 
     verdicts = {e.verdict for e in enrichment}
     if "malicious" in verdicts:
@@ -143,22 +145,25 @@ def _scrambled_ai_text(text):
             or any(AI_TEXT_COMPACT.search(re.sub(r"[\W_]", "", part)) for part in spaced))
 
 
-def find_good_signs(email, findings, trusted=None):
+def find_good_signs(email, findings, trusted=None, history=None):
     """List facts that speak for an email, to balance the warnings in the prompt.
 
     They never change the verdict here and never prove an email is safe: a hacked
     account passes every one. An attacker can arrange some of them, so there are
-    none if the sender isn't verified, the email was attached to another one, or
-    there is any strong finding.
+    none if the email was attached to another one or there is any strong finding.
+    Without a verified sender, only the history can add one.
     """
-    if email.is_attached or email.auth.dmarc != "pass" or any(f.strong for f in findings):
+    if email.is_attached or any(f.strong for f in findings):
         return []
+    familiar = usual_signs(email, history, trusted or Trusted()) if history else []
+    if email.auth.dmarc != "pass":
+        return familiar
     signs = ["DMARC passed, so the sender's address is not forged"]
     if is_trusted(email.from_domain, trusted or Trusted()):
         signs.append("The sender's domain is on the user's trusted list")
     if email.urls and all(same_site(u.domain, email.from_domain) for u in email.urls):
         signs.append("Every link goes to the sender's own domain")
-    return signs
+    return signs + familiar
 
 
 def apply_rules(raw_verdict, findings):

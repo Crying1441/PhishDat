@@ -1,0 +1,26 @@
+Return-Path: <joric.everick@lindthwaite-cold-store.example>
+Received: from mail.lindthwaite-cold-store.example
+ (mail.lindthwaite-cold-store.example [198.51.100.78]) by
+ mx.brindlecove.example with ESMTPS id 607c561975b7; Thu, 12 Mar 2026 13:16:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=lindthwaite-cold-store.example; dkim=pass
+ header.d=lindthwaite-cold-store.example; dmarc=pass
+ header.from=lindthwaite-cold-store.example
+From: "Joric Everick" <joric.everick@lindthwaite-cold-store.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: A document for you
+Date: Thu, 12 Mar 2026 13:16:00 +0000
+Message-ID: <4a3bbe304981f8de@lindthwaite-cold-store.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Mara,</p>
+<p>Our new price list is ready. You can read them here: <a href=3D"https://ha=
+zelstow-hub.example/30864">https://hazelstow-hub.example/30864</a></p>
+<p>It asks for your work email and password first. I need your answer before =
+five.</p>
+<p>Joric Everick<br>Lindthwaite Cold Store</p>
+</body></html>

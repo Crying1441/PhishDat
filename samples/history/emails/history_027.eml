@@ -1,0 +1,25 @@
+Return-Path: <accounts@wrenfolk-online.invalid>
+Received: from mail.wrenfolk-online.invalid (mail.wrenfolk-online.invalid
+ [198.51.100.171]) by mx.brindlecove.example with ESMTPS id e5e03f41d9a5; Mon,
+ 23 Mar 2026 15:20:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=wrenfolk-online.invalid; dkim=pass
+ header.d=wrenfolk-online.invalid; dmarc=pass
+ header.from=wrenfolk-online.invalid
+From: "Accounts office" <accounts@wrenfolk-online.invalid>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Your invoice 55401 is ready
+Date: Mon, 23 Mar 2026 15:20:00 +0000
+Message-ID: <14f6881ad86cd5b3@wrenfolk-online.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Tobin,</p>
+<p>The Wrenfolk invoice for payroll services is ready. The total is $589.00, =
+due in 14 days.</p>
+<p>See it and pay here: <a href=3D"https://wrenfolk-online.invalid/invoice/55=
+401">https://wrenfolk-online.invalid/invoice/55401</a></p>
+<p>Questions? Just reply to this email.<br>Accounts office, Wrenfolk</p>
+</body></html>

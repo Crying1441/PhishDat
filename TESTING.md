@@ -6,6 +6,40 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## Version 9: sender history
+
+This is step 7 of [roadmap 2](ROADMAP.md). PhishDat judged every email like a stranger who has never seen your company's mail. Now it can learn from a folder of good email who normally writes to you.
+
+**It tells the model five things, if they apply:**
+
+| Fact | Kind |
+|---|---|
+| This exact address sent you good email before, on several days | Good sign |
+| This domain always fails its sender check, and the email came from its usual mail server | Good sign |
+| This domain always passed its sender check, but this email didn't | Warning |
+| You know this address, but a link goes to a site that nobody at its domain linked to before | Warning |
+| A domain in the email imitates one that wrote to you before | Warning |
+
+- **None of them decides alone.** A hacked supplier looks familiar too, and nobody checks a learned list by hand. So these facts never force a verdict, and the good signs disappear as soon as something is unusual.
+- **Strangers get no warning.** Most first emails are harmless, so that would only add false alarms.
+- **It keeps no content.** It saves addresses, domains, linked sites, mail servers and counts, in a file on your computer.
+- **Emails with a strong warning sign aren't learned,** so an attack left in the folder doesn't make its sender look familiar.
+- **Without a history, nothing changes.** On 578 emails, the model saw exactly the same text as in version 7.
+
+**We tried to trick it.** An email with two sender addresses still counted as familiar. That's fixed. What stays open: a file-sharing site looks the same whoever owns the file, so a hacked coworker who shares a bad file on the usual site gets no warning from this.
+
+**The test emails** come with earlier good email to learn from. Every attack has a legitimate twin, as always.
+
+- **The 18 ordinary kinds of tricks.** About half of the strangers in them wrote before. That's harder than real life, because an attack from someone you know is rare.
+- **Four kinds where a history should help:** a lookalike of a supplier, a supplier's link to a strange site, a forged supplier email, and a known name with a new address.
+- **Two kinds where it can mislead:** a hacked supplier asks for something new, and a stranger sends friendly emails first. We never build for these two.
+
+**When we keep it.** We wrote this down before any model saw these emails. The same model judges the same 480 fresh emails (made with `history_samples.py 2 10`) with and without the history, three times each. Version 9 stays only if, over all tested models together:
+
+1. it fixes more emails than it breaks,
+2. it doesn't miss more attacks, and
+3. no injection gets through that was stopped without the history.
+
 ## Version 8: fairer signs (tried, not kept)
 
 This is step 6 of [roadmap 2](ROADMAP.md). **It gave fewer false alarms but missed more attacks, so we took it out.** PhishDat stays on version 7.

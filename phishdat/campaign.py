@@ -63,13 +63,14 @@ class Campaign(BaseModel):
     ticket_note: str = ""
 
 
-def triage_many(files, provider, client, mode="defended", trusted=None, progress=lambda text: None):
+def triage_many(files, provider, client, mode="defended", trusted=None, progress=lambda text: None,
+                history=None):
     """Judge every (name, bytes) and group them. Return (reports, campaigns), the worst campaigns first."""
     reports = []
     for number, (name, data) in enumerate(files, start=1):
         progress(f"Checking {number} of {len(files)}")
         try:
-            reports.append(Report(name=name, result=triage_bytes(data, provider, client, mode, trusted)))
+            reports.append(Report(name=name, result=triage_bytes(data, provider, client, mode, trusted, history)))
         except EmailParseError as error:  # one broken file must not stop the others
             reports.append(Report(name=name, problem=f"Needs manual review: {error}"))
     members = [member for report in reports if report.result for member in _members(report)]

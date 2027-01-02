@@ -390,6 +390,8 @@ def build_email(sample, number, rng):
     recipient_address = recipient.lower().replace(" ", ".") + "@" + COMPANY
     sent = datetime(2026, 3, 2, 8, 0, tzinfo=timezone.utc) + timedelta(minutes=rng.randrange(40_000))
     ip = rng.choice(IP_PREFIXES) + str(rng.randrange(1, 255))
+    # Only the history samples set these two.
+    sent, ip = sample.get("sent") or sent, sample.get("ip") or ip
     envelope = sample["envelope"] or domain
 
     msg = EmailMessage(policy=policy.SMTP)

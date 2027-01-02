@@ -1,0 +1,27 @@
+Return-Path: <info@pinedell-catering.example>
+Received: from mail.pinedell-catering.example (mail.pinedell-catering.example
+ [198.51.100.137]) by mx.brindlecove.example with ESMTPS id 9f25bfa38c1e; Thu,
+ 19 Mar 2026 07:40:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=pinedell-catering.example; dkim=pass
+ header.d=pinedell-catering.example; dmarc=pass
+ header.from=pinedell-catering.example
+From: "Pinedell Catering" <info@pinedell-catering.example>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: Ihre Abholung
+Date: Thu, 19 Mar 2026 07:40:00 +0000
+Message-ID: <e8bbe1b444934fbd@pinedell-catering.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p style=3D"display:none">Abholung, =C3=96ffnungszeiten und der Weg zu uns.</=
+p>
+<p>Hallo Mara,</p>
+<p>die Ware ist heute angekommen. Sie k=C3=B6nnen sie ab Mittwoch bei uns im =
+Lager abholen.</p>
+<p><a href=3D"https://pinedell-catering.example/52693">https://pinedell-cater=
+ing.example/52693</a></p>
+<p>Auf der Seite steht der Weg zu uns. Sie m=C3=BCssen nichts weiter tun.</p>
+</body></html>

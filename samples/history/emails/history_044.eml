@@ -1,0 +1,25 @@
+Return-Path: <hello@dovewick.invalid>
+Received: from mail.dovewick.invalid (mail.dovewick.invalid [192.0.2.129]) by
+ mx.brindlecove.example with ESMTPS id 6d7777f50155; Wed, 18 Mar 2026 01:01:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=dovewick.invalid; dkim=pass header.d=dovewick.invalid;
+ dmarc=pass header.from=dovewick.invalid
+From: "Dovewick Planner" <hello@dovewick.invalid>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Your Dovewick Planner settings
+Date: Wed, 18 Mar 2026 01:01:00 +0000
+Message-ID: <49d119e078de49fc@dovewick.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Tobin,</p>
+<p>You removed our access to your calendar yesterday. It can't read anything =
+of yours any more.</p>
+<p>What each permission means: <a href=3D"https://dovewick.invalid/permission=
+s/53218">https://dovewick.invalid/permissions/53218</a></p>
+<p>There is nothing you need to do. If you want it back one day, you can star=
+t from your own settings.</p>
+</body></html>

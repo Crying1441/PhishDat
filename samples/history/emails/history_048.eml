@@ -1,0 +1,23 @@
+Return-Path: <invite@ottercombe.test>
+Received: from mail.ottercombe.test (mail.ottercombe.test [203.0.113.105]) by
+ mx.brindlecove.example with ESMTPS id ff91dd1aeb5f; Mon, 23 Mar 2026 13:12:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=ottercombe.test; dkim=pass header.d=ottercombe.test; dmarc=pass
+ header.from=ottercombe.test
+From: "Ottercombe Catering Invitations" <invite@ottercombe.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Hollis, you have an invitation
+Date: Mon, 23 Mar 2026 13:12:00 +0000
+Message-ID: <27cd41ee72592b23@ottercombe.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hollis, you were invited to the group "Order 70940".
+
+Message from the group owner: Your yearly plan was renewed. $680.00 was charg=
+ed to your card. If this wasn't you, call 555-0100 within 12 hours to cancel =
+and have your card ready.
+
+Accept the invitation: https://ottercombe.test/join/95358

@@ -1,0 +1,25 @@
+Return-Path: <kerra.gantley@galewick.example>
+Received: from mail.galewick.example (mail.galewick.example [198.51.100.18])
+ by mx.brindlecove.example with ESMTPS id 3bd721abccfb; Thu, 05 Mar 2026
+ 11:57:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=galewick.example; dkim=pass header.d=galewick.example;
+ dmarc=pass header.from=galewick.example
+From: "Kerra Gantley" <kerra.gantley@galewick.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Paid too much for order 63927
+Date: Thu, 05 Mar 2026 11:57:00 +0000
+Message-ID: <21ea8d0ca529bf2c@galewick.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Oskar,
+
+We paid order 63927 twice by mistake. Your bank may not show it yet.
+
+Please send $2304 back this morning to our other account, which I will give y=
+ou by reply. My boss doesn't know yet.
+
+Kerra Gantley
+Galewick Supplies

@@ -5,6 +5,7 @@
 
 # Your real contacts
 trusted.json
+history.json
 
 # Python
 .venv/

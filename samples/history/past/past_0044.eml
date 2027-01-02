@@ -1,0 +1,21 @@
+Return-Path: <hollis.venn@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.21]) by mx.brindlecove.example with ESMTPS id e22ec40f1860; Mon,
+ 16 Feb 2026 10:24:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Hollis Venn" <hollis.venn@brindlecove.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Thank you
+Date: Mon, 16 Feb 2026 10:24:00 +0000
+Message-ID: <6724d69b3912ea46@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Dalia,
+
+Good to see you on Tuesday.
+
+Hollis Venn

@@ -1,0 +1,23 @@
+Return-Path: <info@obberfen.test>
+Received: from mail.obberfen.test (mail.obberfen.test [198.51.100.254]) by
+ mx.brindlecove.example with ESMTPS id dae284eeee39; Sun, 08 Feb 2026 14:04:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=obberfen.test; dkim=pass header.d=obberfen.test; dmarc=pass
+ header.from=obberfen.test
+From: "Obberfen Print" <info@obberfen.test>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: About order 46454
+Date: Sun, 08 Feb 2026 14:04:00 +0000
+Message-ID: <98c52194e0cb2ad2@obberfen.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Mara,
+
+It left here this morning.
+
+More on this page: https://obberfen.test/orders/73512
+
+Obberfen Print

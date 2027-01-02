@@ -1,0 +1,21 @@
+Return-Path: <accounts@knollgarth.test>
+Received: from mail.knollgarth.test (mail.knollgarth.test [203.0.113.55]) by
+ mx.brindlecove.example with ESMTPS id eeb5787184ef; Tue, 17 Feb 2026 15:50:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=knollgarth.test; dkim=pass header.d=knollgarth.test; dmarc=pass
+ header.from=knollgarth.test
+From: "Knollgarth Flooring Accounts" <accounts@knollgarth.test>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Order 36764
+Date: Tue, 17 Feb 2026 15:50:00 +0000
+Message-ID: <5da92be3ae20cf63@knollgarth.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Oskar,
+
+Everything arrived, thank you.
+
+Knollgarth Flooring Accounts

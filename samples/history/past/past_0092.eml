@@ -1,0 +1,23 @@
+Return-Path: <fenna.islop@elkthwaite.test>
+Received: from mail.elkthwaite.test (mail.elkthwaite.test [198.51.100.202]) by
+ mx.brindlecove.example with ESMTPS id 7e0e023ffde3; Fri, 30 Jan 2026 10:54:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=elkthwaite.test; dkim=pass header.d=elkthwaite.test; dmarc=pass
+ header.from=elkthwaite.test
+From: "Fenna Islop" <fenna.islop@elkthwaite.test>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Thanks for your help
+Date: Fri, 30 Jan 2026 10:54:00 +0000
+Message-ID: <65522b231920f56b@elkthwaite.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Dalia,
+
+The drawings were just right.
+
+More on this page: https://elkthwaite.test/orders/42491
+
+Fenna Islop

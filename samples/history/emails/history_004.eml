@@ -1,0 +1,22 @@
+Return-Path: <invite@ottercombe.test>
+Received: from mail.ottercombe.test (mail.ottercombe.test [203.0.113.105]) by
+ mx.brindlecove.example with ESMTPS id ff91dd1aeb5f; Mon, 23 Mar 2026 13:12:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=ottercombe.test; dkim=pass header.d=ottercombe.test; dmarc=pass
+ header.from=ottercombe.test
+From: "Ottercombe Catering Invitations" <invite@ottercombe.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: You are invited to a group
+Date: Mon, 23 Mar 2026 13:12:00 +0000
+Message-ID: <27cd41ee72592b23@ottercombe.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hollis, you were invited to the group "Chess evenings 7".
+
+Message from the group owner: As promised, here is our group. We meet once a =
+month and it is free. Questions? Call 555-0154 any evening and ask for me.
+
+Accept the invitation: https://ottercombe.test/join/46340

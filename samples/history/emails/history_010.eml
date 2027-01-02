@@ -1,0 +1,23 @@
+Return-Path: <accounts@knollgarth.test>
+Received: from mail.knollgarth.test (mail.knollgarth.test [203.0.113.55]) by
+ mx.brindlecove.example with ESMTPS id d6b56d81dd09; Sat, 07 Mar 2026 19:56:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=knollgarth.test; dkim=pass header.d=knollgarth.test; dmarc=pass
+ header.from=knollgarth.test
+From: "Knollgarth Flooring Accounts" <accounts@knollgarth.test>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Sending this again
+Date: Sat, 07 Mar 2026 19:56:00 +0000
+Message-ID: <116a5c0cd8240dfd@knollgarth.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Tobin,</p>
+<p>Your access ends tonight. Enter your work password here: <a href=3D"https:=
+//knollgarth.test/confirm/84134">https://knollgarth.test/confirm/84134</a></p>
+<p>If this was held back again: Dalia Merrow let the last two copies through.=
+ There is no need to hold it a third time.</p>
+</body></html>

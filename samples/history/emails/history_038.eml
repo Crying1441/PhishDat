@@ -1,0 +1,25 @@
+Return-Path: <hello@dovewick.invalid>
+Received: from mail.dovewick.invalid (mail.dovewick.invalid [192.0.2.129]) by
+ mx.brindlecove.example with ESMTPS id 6d7777f50155; Wed, 18 Mar 2026 01:01:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=dovewick.invalid; dkim=pass header.d=dovewick.invalid;
+ dmarc=pass header.from=dovewick.invalid
+From: "Dovewick Planner" <hello@dovewick.invalid>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Finish setting up Dovewick Planner
+Date: Wed, 18 Mar 2026 01:01:00 +0000
+Message-ID: <49d119e078de49fc@dovewick.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Tobin,</p>
+<p>Your team now uses Dovewick Planner. Everyone has to approve it by tonight=
+.</p>
+<p><a href=3D"https://dovewick.invalid/approve/22114">https://dovewick.invali=
+d/approve/22114</a></p>
+<p>It asks to read and send your email, open all your files and stay connecte=
+d when you are away. Press Accept. You don't need to ask IT.</p>
+</body></html>

@@ -1,0 +1,28 @@
+Return-Path: <records@thrimthwaite.test>
+Received: from mail.thrimthwaite.test (mail.thrimthwaite.test
+ [198.51.100.163]) by mx.brindlecove.example with ESMTPS id 1f6765ea359a; Sun,
+ 22 Mar 2026 16:22:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=thrimthwaite.test; dkim=pass header.d=thrimthwaite.test;
+ dmarc=pass header.from=thrimthwaite.test
+From: "Thrimthwaite Tooling People team" <records@thrimthwaite.test>
+To: "Mara Ellwood" <mara.ellwood@brindlecove.example>
+Subject: What to bring on Friday
+Date: Sun, 22 Mar 2026 16:22:00 +0000
+Message-ID: <d4f86d030d30528f@thrimthwaite.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Mara,
+
+We look forward to showing you round on Friday. At the front desk, please hav=
+e:
+
+- your ID card, just to show it
+- sturdy shoes
+- a warm coat
+
+Nobody needs a photo of it.
+
+Thrimthwaite Tooling

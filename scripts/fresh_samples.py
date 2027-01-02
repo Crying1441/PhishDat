@@ -61,9 +61,14 @@ def vary(r, text):
     return re.sub(r"\[([^\[\]]*\|[^\[\]]*)\]", lambda m: r.choice(m[1].split("|")), text)
 
 
+def new_name(r):
+    """An invented company name. history_samples.py brings a longer list, so that names don't repeat."""
+    return r.choice(getattr(r, "starts", STARTS)) + r.choice(ENDS)
+
+
 def company(r):
     """A stranger: (name, domain)."""
-    name = r.choice(STARTS) + r.choice(ENDS)
+    name = new_name(r)
     trade = r.choice(TRADES)
     middle = r.choice(["", "-" + trade.lower().replace(" ", "-")])
     return f"{name} {trade}", f"{name.lower()}{middle}.{r.choice(ENDINGS)}"
@@ -83,7 +88,7 @@ def coworker(r):
 
 def site(r):
     """A website nobody has heard of."""
-    return f"{(r.choice(STARTS) + r.choice(ENDS)).lower()}-{r.choice(WORDS)}.{r.choice(ENDINGS)}"
+    return f"{new_name(r).lower()}-{r.choice(WORDS)}.{r.choice(ENDINGS)}"
 
 
 def code(r):

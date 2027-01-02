@@ -1,0 +1,23 @@
+Return-Path: <office@mosscombe.invalid>
+Received: from mail.mosscombe.invalid (mail.mosscombe.invalid [192.0.2.8]) by
+ mx.brindlecove.example with ESMTPS id bab2b74fb0db; Thu, 08 Jan 2026 15:22:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=mosscombe.invalid; dkim=pass header.d=mosscombe.invalid;
+ dmarc=pass header.from=mosscombe.invalid
+From: "Mosscombe Tooling" <office@mosscombe.invalid>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: About order 37215
+Date: Thu, 08 Jan 2026 15:22:00 +0000
+Message-ID: <2246061fed8120b1@mosscombe.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Hollis,
+
+Everything arrived, thank you.
+
+More on this page: https://mosscombe.invalid/orders/58731
+
+Mosscombe Tooling

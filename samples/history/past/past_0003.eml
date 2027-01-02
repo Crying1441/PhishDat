@@ -1,0 +1,23 @@
+Return-Path: <dalia.merrow@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.21]) by mx.brindlecove.example with ESMTPS id 52d9a58a0175; Mon,
+ 12 Jan 2026 11:11:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Thanks for your help
+Date: Mon, 12 Jan 2026 11:11:00 +0000
+Message-ID: <147f88ab807835c3@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Priya,
+
+Good to see you on Tuesday.
+
+More on this page: https://quillshare.invalid/d/86041
+
+Dalia Merrow

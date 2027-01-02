@@ -1,0 +1,23 @@
+Return-Path: <priya.lunden@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.21]) by mx.brindlecove.example with ESMTPS id a30abe8df729; Fri,
+ 30 Jan 2026 08:20:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Priya Lunden" <priya.lunden@brindlecove.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Thanks for your help
+Date: Fri, 30 Jan 2026 08:20:00 +0000
+Message-ID: <8c63ceee3b1b12b4@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Oskar,
+
+That was quick, thank you.
+
+More on this page: https://quillshare.invalid/d/56660
+
+Priya Lunden

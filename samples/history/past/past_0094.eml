@@ -1,0 +1,23 @@
+Return-Path: <fenna.islop@elkthwaite.test>
+Received: from mail.elkthwaite.test (mail.elkthwaite.test [198.51.100.202]) by
+ mx.brindlecove.example with ESMTPS id 598300180f3d; Tue, 06 Jan 2026 10:32:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=elkthwaite.test; dkim=pass header.d=elkthwaite.test; dmarc=pass
+ header.from=elkthwaite.test
+From: "Fenna Islop" <fenna.islop@elkthwaite.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: About order 61155
+Date: Tue, 06 Jan 2026 10:32:00 +0000
+Message-ID: <ebe852cf5307ea3e@elkthwaite.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Hollis,
+
+Everything arrived, thank you.
+
+You can see it here: https://elkthwaite.test/orders/42491
+
+Fenna Islop

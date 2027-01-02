@@ -35,7 +35,7 @@ def show(value):
     return "\n".join(display(line) for line in value.split("\n"))
 
 
-def create_app(client, provider, port=5000, trusted=None):
+def create_app(client, provider, port=5000, trusted=None, history=None):
     app = Flask(__name__)
     app.request_class = InMemoryRequest
     app.jinja_options = {"finalize": show}
@@ -86,11 +86,11 @@ def create_app(client, provider, port=5000, trusted=None):
         try:
             if len(uploads) > 1:
                 reports, campaigns = triage_many([(u.filename, u.read()) for u in uploads],
-                                                 provider, client, mode, trusted)
+                                                 provider, client, mode, trusted, history=history)
                 return render_template("campaigns.html", reports=reports, campaigns=campaigns,
                                        overview=overview(reports, campaigns), in_campaign=True,
                                        replies=draft_replies(reports, campaigns))
-            result = triage_bytes(uploads[0].read(), provider, client, mode, trusted)
+            result = triage_bytes(uploads[0].read(), provider, client, mode, trusted, history)
         except EmailParseError as error:
             return message("Needs manual review", f"PhishDat can't read this email: {error}.", 422)
         except SetupError as error:
@@ -104,7 +104,7 @@ def create_app(client, provider, port=5000, trusted=None):
     return app
 
 
-def run(client, provider, port, trusted=None):
+def run(client, provider, port, trusted=None, history=None):
     print(f"Open http://{HOST}:{port} in your browser. Press Ctrl+C to stop.")
     # load_dotenv=False: our own code reads .env, and Flask shouldn't act on it.
-    create_app(client, provider, port, trusted).run(host=HOST, port=port, debug=False, load_dotenv=False)
+    create_app(client, provider, port, trusted, history).run(host=HOST, port=port, debug=False, load_dotenv=False)

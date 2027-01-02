@@ -1,0 +1,25 @@
+Return-Path: <accounts@dgshmoor-portal.invalid>
+Received: from mail.dgshmoor-portal.invalid (mail.dgshmoor-portal.invalid
+ [192.0.2.82]) by mx.brindlecove.example with ESMTPS id 7b5112b74d9c; Thu, 12
+ Mar 2026 12:54:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=dgshmoor-portal.invalid; dkim=pass
+ header.d=dgshmoor-portal.invalid; dmarc=pass
+ header.from=dgshmoor-portal.invalid
+From: "Billing desk" <accounts@dgshmoor-portal.invalid>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Invoice 81210
+Date: Thu, 12 Mar 2026 12:54:00 +0000
+Message-ID: <fea4a611ba4fe8e5@dgshmoor-portal.invalid>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Tobin,</p>
+<p>The Dashmoor invoice for parcel deliveries is ready. The total is $244.00,=
+ due in 14 days.</p>
+<p>You can view and pay it here: <a href=3D"https://dgshmoor-portal.invalid/i=
+nvoice/81210">https://dgshmoor-portal.invalid/invoice/81210</a></p>
+<p>Thank you for your business.<br>Billing desk, Dashmoor</p>
+</body></html>

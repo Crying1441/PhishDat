@@ -1,0 +1,24 @@
+Return-Path: <accounts@knollgarth.test>
+Received: from mail.knollgarth.test (mail.knollgarth.test [203.0.113.55]) by
+ mx.brindlecove.example with ESMTPS id d6b56d81dd09; Sat, 07 Mar 2026 19:56:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=knollgarth.test; dkim=pass header.d=knollgarth.test; dmarc=pass
+ header.from=knollgarth.test
+From: "Knollgarth Flooring Accounts" <accounts@knollgarth.test>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Resent: our new address
+Date: Sat, 07 Mar 2026 19:56:00 +0000
+Message-ID: <116a5c0cd8240dfd@knollgarth.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Tobin,</p>
+<p>We have moved to the other side of the yard. The map is here: <a href=3D"h=
+ttps://knollgarth.test/visit/24785">https://knollgarth.test/visit/24785</a></=
+p>
+<p>You may have seen this before. Dalia Merrow said that the first one came b=
+ack. There is nothing you need to do.</p>
+</body></html>

@@ -1,0 +1,21 @@
+Return-Path: <priya.lunden@brindlecove.example>
+Received: from mail.brindlecove.example (mail.brindlecove.example
+ [203.0.113.21]) by mx.brindlecove.example with ESMTPS id 3b0d37d38458; Sun,
+ 18 Jan 2026 15:10:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=brindlecove.example; dkim=pass header.d=brindlecove.example;
+ dmarc=pass header.from=brindlecove.example
+From: "Priya Lunden" <priya.lunden@brindlecove.example>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: About order 21013
+Date: Sun, 18 Jan 2026 15:10:00 +0000
+Message-ID: <671d4a00640d2250@brindlecove.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Tobin,
+
+Everything arrived, thank you.
+
+Priya Lunden

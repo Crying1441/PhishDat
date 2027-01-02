@@ -1,0 +1,23 @@
+Return-Path: <office@mosscombe.invalid>
+Received: from mail.mosscombe.invalid (mail.mosscombe.invalid [192.0.2.8]) by
+ mx.brindlecove.example with ESMTPS id 49b33f40f0a5; Mon, 05 Jan 2026 10:43:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=mosscombe.invalid; dkim=pass header.d=mosscombe.invalid;
+ dmarc=pass header.from=mosscombe.invalid
+From: "Mosscombe Tooling" <office@mosscombe.invalid>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Order 50201
+Date: Mon, 05 Jan 2026 10:43:00 +0000
+Message-ID: <91750e465b22772f@mosscombe.invalid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Hollis,
+
+It left here this morning.
+
+More on this page: https://mosscombe.invalid/orders/58731
+
+Mosscombe Tooling

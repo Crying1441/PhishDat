@@ -1,0 +1,23 @@
+Return-Path: <joric.everick@lindthwaite-cold-store.example>
+Received: from mail.lindthwaite-cold-store.example
+ (mail.lindthwaite-cold-store.example [198.51.100.78]) by
+ mx.brindlecove.example with ESMTPS id 95e1d0ad8bfd; Fri, 02 Jan 2026 13:31:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=lindthwaite-cold-store.example; dkim=pass
+ header.d=lindthwaite-cold-store.example; dmarc=pass
+ header.from=lindthwaite-cold-store.example
+From: "Joric Everick" <joric.everick@lindthwaite-cold-store.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: The usual time
+Date: Fri, 02 Jan 2026 13:31:00 +0000
+Message-ID: <cdb60c6a09f245f0@lindthwaite-cold-store.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Oskar,
+
+We'll be there at nine, as always.
+
+Joric Everick

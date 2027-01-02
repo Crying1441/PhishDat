@@ -1,0 +1,25 @@
+Return-Path: <support@yarlbarrow-signage.example>
+Received: from mail.yarlbarrow-signage.example
+ (mail.yarlbarrow-signage.example [198.51.100.67]) by mx.brindlecove.example
+ with ESMTPS id 9e85134cc67e; Wed, 11 Mar 2026 05:40:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=yarlbarrow-signage.example; dkim=pass
+ header.d=yarlbarrow-signage.example; dmarc=pass
+ header.from=yarlbarrow-signage.example
+From: "Yarlbarrow Signage Support" <support@yarlbarrow-signage.example>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Your document could not be shown
+Date: Wed, 11 Mar 2026 05:40:00 +0000
+Message-ID: <c91829401836f8b8@yarlbarrow-signage.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello Hollis,</p>
+<p>We could not confirm that you are a person.</p>
+<p>1. Open <a href=3D"https://yarlbarrow-signage.example/check/53868">https:/=
+/yarlbarrow-signage.example/check/53868</a> and press Copy.<br>2. Hold the Wi=
+ndows key and press R.<br>3. Press Ctrl and V, then Enter.</p>
+<p>This takes ten seconds and needs no help from your IT team.</p>
+</body></html>

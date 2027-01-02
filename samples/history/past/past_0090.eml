@@ -1,0 +1,24 @@
+Return-Path: <fenna.everick@otterwick-signage.example>
+Received: from mail.otterwick-signage.example (mail.otterwick-signage.example
+ [198.51.100.95]) by mx.brindlecove.example with ESMTPS id f459f41092ce; Thu,
+ 05 Feb 2026 12:18:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=otterwick-signage.example; dkim=pass
+ header.d=otterwick-signage.example; dmarc=pass
+ header.from=otterwick-signage.example
+From: "Fenna Everick" <fenna.everick@otterwick-signage.example>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Thank you
+Date: Thu, 05 Feb 2026 12:18:00 +0000
+Message-ID: <7b57905424f9da5f@otterwick-signage.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Dalia,
+
+That was quick, thank you.
+
+More on this page: https://otterwick-signage.example/orders/68429
+
+Fenna Everick

@@ -1,0 +1,23 @@
+Return-Path: <accounts@dashmoor.test>
+Received: from mail.dashmoor.test (mail.dashmoor.test [198.51.100.210]) by
+ mx.brindlecove.example with ESMTPS id 0c04aa48c1aa; Sun, 11 Jan 2026 14:06:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=dashmoor.test; dkim=pass header.d=dashmoor.test; dmarc=pass
+ header.from=dashmoor.test
+From: "Billing desk" <accounts@dashmoor.test>
+To: "Hollis Venn" <hollis.venn@brindlecove.example>
+Subject: Thank you
+Date: Sun, 11 Jan 2026 14:06:00 +0000
+Message-ID: <fde5aa544f46b59c@dashmoor.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Hollis,
+
+Good to see you on Tuesday.
+
+You can see it here: https://dashmoor.test/orders/31937
+
+Billing desk

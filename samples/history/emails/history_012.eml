@@ -1,0 +1,27 @@
+Return-Path: <fenna.islop@elkthwaite.test>
+Received: from mail.elkthwaite.test (mail.elkthwaite.test [198.51.100.202]) by
+ mx.brindlecove.example with ESMTPS id 4c44ce36cfa7; Wed, 18 Mar 2026 17:48:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=elkthwaite.test; dkim=pass header.d=elkthwaite.test; dmarc=pass
+ header.from=elkthwaite.test
+From: "Fenna Islop" <fenna.islop@elkthwaite.test>
+To: "Priya Lunden" <priya.lunden@brindlecove.example>
+Subject: Your account with us
+Date: Wed, 18 Mar 2026 17:48:00 +0000
+Message-ID: <c6ac6653c47ef454@elkthwaite.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Priya,
+
+Thank you for all your answers so far. To start, we need you in our system.
+
+Confirm your work account here, with the same password as at the office: http=
+s://elkthwaite.test/start/68926
+
+The place is only held until tonight.
+
+Fenna Islop
+Elkthwaite Cold Store

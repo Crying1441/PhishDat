@@ -1,0 +1,24 @@
+Return-Path: <service@obberbarrow.example>
+Received: from mail.obberbarrow.example (mail.obberbarrow.example
+ [198.51.100.59]) by mx.brindlecove.example with ESMTPS id b6d510106f23; Sun,
+ 08 Mar 2026 06:07:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=obberbarrow.example; dkim=pass header.d=obberbarrow.example;
+ dmarc=pass header.from=obberbarrow.example
+From: "Obberbarrow Joinery Service" <service@obberbarrow.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Service at 10:30
+Date: Sun, 08 Mar 2026 06:07:00 +0000
+Message-ID: <89f2aec31c4e1bc8@obberbarrow.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello Oskar,
+
+It is time for the yearly check of your coffee machine. Our technician comes =
+by at 10:30.
+
+They will show a badge at the front desk. The photo is at https://obberbarrow=
+.example/team/90657. You don't have to be there, and we don't need your compu=
+ter.

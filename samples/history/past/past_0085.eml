@@ -1,0 +1,22 @@
+Return-Path: <fenna.everick@otterwick-signage.example>
+Received: from mail.otterwick-signage.example (mail.otterwick-signage.example
+ [198.51.100.95]) by mx.brindlecove.example with ESMTPS id 0c48cd100f05; Sat,
+ 31 Jan 2026 15:08:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=otterwick-signage.example; dkim=pass
+ header.d=otterwick-signage.example; dmarc=pass
+ header.from=otterwick-signage.example
+From: "Fenna Everick" <fenna.everick@otterwick-signage.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Next week
+Date: Sat, 31 Jan 2026 15:08:00 +0000
+Message-ID: <0b4bf41f1a647ca6@otterwick-signage.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Oskar,
+
+Same time next week?
+
+Fenna Everick

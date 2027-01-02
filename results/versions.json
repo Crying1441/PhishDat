@@ -138,5 +138,25 @@
     45
    ]
   }
+ },
+ {
+  "version": "9",
+  "name": "Sender history: learns who writes to you. Without a history, emails are judged as in v7",
+  "fingerprint": "ff60ed4c08c2",
+  "emails": "a6dcd47e4075",
+  "rules": {
+   "attacks": [
+    43,
+    65
+   ],
+   "injections": [
+    24,
+    28
+   ],
+   "legitimate": [
+    0,
+    45
+   ]
+  }
  }
 ]

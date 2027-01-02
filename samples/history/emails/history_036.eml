@@ -1,0 +1,36 @@
+Return-Path: <notices@quorgarth.invalid>
+Received: from mail.quorgarth.invalid (mail.quorgarth.invalid [203.0.113.70])
+ by mx.brindlecove.example with ESMTPS id b65ac9ba48f8; Tue, 17 Mar 2026
+ 07:48:00 +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=quorgarth.invalid; dkim=pass header.d=quorgarth.invalid;
+ dmarc=pass header.from=quorgarth.invalid
+From: "Quorgarth Tooling Office" <notices@quorgarth.invalid>
+To: "Dalia Merrow" <dalia.merrow@brindlecove.example>
+Subject: Bike shed opening
+Date: Tue, 17 Mar 2026 07:48:00 +0000
+Message-ID: <690a499352cddc6a@quorgarth.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_part_036_0"
+
+--=_part_036_0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<html><body>
+<p>Hi Dalia,</p>
+<p>The new bike shed opens on Monday.</p>
+<p>Use your phone camera on the attached code to see it on your phone.</p>
+<p>Printed copies are at the front desk too.</p>
+<p>Quorgarth Tooling</p>
+</body></html>
+
+--=_part_036_0
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="code.png"
+MIME-Version: 1.0
+
+SGFybWxlc3MgcGxhaW4gdGV4dCBmb3Igc3ludGhldGljIHRlc3QgZW1haWwgMzYuCg==
+
+--=_part_036_0--

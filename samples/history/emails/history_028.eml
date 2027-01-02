@@ -1,0 +1,23 @@
+Return-Path: <havel.ashgrove@quickpost.test>
+Received: from mail.quickpost.test (mail.quickpost.test [192.0.2.66]) by
+ mx.brindlecove.example with ESMTPS id 10f71090c877; Mon, 09 Mar 2026 01:17:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=quickpost.test; dkim=pass header.d=quickpost.test; dmarc=pass
+ header.from=quickpost.test
+From: "Havel Ashgrove" <havel.ashgrove@quickpost.test>
+To: "Tobin Castle" <tobin.castle@brindlecove.example>
+Subject: Payment for the garden work
+Date: Mon, 09 Mar 2026 01:17:00 +0000
+Message-ID: <622783b881f04800@quickpost.test>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hi Tobin,</p>
+<p>All done with the garden work. It comes to $402, same as we agreed. Pay it=
+ with the next run, there is no hurry.</p>
+<p>Let me know if anything needs another look.</p>
+<p>Havel Ashgrove</p>
+</body></html>

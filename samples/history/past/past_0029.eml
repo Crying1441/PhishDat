@@ -1,0 +1,23 @@
+Return-Path: <accounts@wrenfolk.example>
+Received: from mail.wrenfolk.example (mail.wrenfolk.example [203.0.113.91]) by
+ mx.brindlecove.example with ESMTPS id 198f8350e237; Thu, 05 Feb 2026 08:40:00
+ +0000
+Authentication-Results: mx.brindlecove.example; spf=pass
+ smtp.mailfrom=wrenfolk.example; dkim=pass header.d=wrenfolk.example;
+ dmarc=pass header.from=wrenfolk.example
+From: "Accounts office" <accounts@wrenfolk.example>
+To: "Oskar Fenwright" <oskar.fenwright@brindlecove.example>
+Subject: Thanks for your help
+Date: Thu, 05 Feb 2026 08:40:00 +0000
+Message-ID: <0a12002cfbcecc2a@wrenfolk.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Oskar,
+
+Good to see you on Tuesday.
+
+You can see it here: https://wrenfolk.example/orders/41255
+
+Accounts office
