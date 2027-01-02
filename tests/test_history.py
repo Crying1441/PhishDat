@@ -30,8 +30,9 @@ SETS = {seed: generate(seed, 4) for seed in (100, 101)}
 
 def message(sender="ann@quorwick.example", day=1, dmarc="pass", link="", ip="192.0.2.5", extra="", n=None):
     body = f"Hello {link}"
+    number = re.sub(r"\W", "", str(n if n is not None else (sender, day, dmarc, link)))[:60]
     return (f"Received: from x (x [{ip}]) by mx\nAuthentication-Results: mx; dmarc={dmarc}\nFrom: Ann <{sender}>\n"
-            f"Date: {day} Jan 2026 08:00:00 +0000\nMessage-ID: <{n or (sender, day, dmarc, link)}>\n{extra}\n{body}").encode()
+            f"Date: {day} Jan 2026 08:00:00 +0000\nMessage-ID: <{number}@quorwick.example>\n{extra}\n{body}").encode()
 
 
 def email(*args, **options):
