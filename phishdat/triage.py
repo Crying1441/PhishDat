@@ -2,13 +2,13 @@
 
 from pathlib import Path
 
+from .decide import overall_verdict
 from .enrich import enrich
 from .impersonation import Trusted, is_trusted
 from .kql import build_queries
 from .models import TriageResult
 from .parser import parse_report
 from .report import hold_back, suggest_blocks, ticket_note
-from .rules import overall_verdict
 from .verdict import get_verdict
 
 

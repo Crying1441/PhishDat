@@ -14,9 +14,19 @@ from .parser import same_site
 DEFAULT_EXPIRY = "30 days"
 MAX_URL_ENTRY = 250  # Microsoft's limit
 HELD_BACK = "held back until you confirm that it is phishing"  # a draft's status
-NEXT_STEPS = ["Suggested next steps:",
-              "  - Run the KQL to find other recipients, and anyone who clicked or wrote back.",
-              "  - If someone entered a password, follow the account compromise process."]
+# Advice by what the email asks for, as the LLM saw it.
+ADVICE = {
+    "sign_in": "If someone signed in there, follow the account compromise process.",
+    "share_password": "If someone gave away a password or a code, follow the account compromise process.",
+    "private_data": "If someone gave away card, bank or personal data, tell the bank or your privacy contact.",
+    "unusual_payment": "If someone paid, call the bank right away and ask for a recall. Check any new account "
+                       "details with the company, on a number you already have.",
+    "run_or_install": "If someone ran or installed something, isolate that computer and start your malware process.",
+}
+ASKS_FOR = {"sign_in": "a sign-in", "share_password": "a password or a code", "private_data": "private data",
+            "unusual_payment": "an unusual payment", "run_or_install": "running or installing something",
+            "ordinary_payment": "an ordinary payment", "open_link": "opening a link", "open_file": "opening a file",
+            "contact": "a reply or a call", "nothing": "nothing"}
 
 
 def display(text):
@@ -25,18 +35,35 @@ def display(text):
     return "".join(c if c.isprintable() else f"\\u{{{ord(c):x}}}" for c in text)
 
 
+def next_steps(verdicts):
+    """Suggest what to do, by what the emails ask for. Without an answer, the sign-in advice is the safe default."""
+    asked = {name for v in verdicts for name in v.asks_for}
+    advice = [text for name, text in ADVICE.items() if name in asked] or [ADVICE["sign_in"]]
+    return ["Suggested next steps:",
+            "  - Run the KQL to find other recipients, and anyone who clicked or wrote back.",
+            *(f"  - {text}" for text in advice)]
+
+
+def asks_for_text(verdict):
+    return ", ".join(ASKS_FOR[name] for name in verdict.asks_for)
+
+
 def verdict_lines(verdict):
-    """Describe the verdict, keeping the LLM's opinion apart from the code rules."""
+    """Describe the verdict, keeping the LLM's opinion apart from what our code decided."""
     lines = [f"Verdict: {verdict.final_verdict.upper()}"]
     if verdict.llm == "mock":
         lines.append("MOCK LLM: this verdict only tests the code. Do not rely on it.")
     if verdict.problem:
         lines.append(f"Reason for manual review: {display(verdict.problem)}")
     else:
+        if verdict.why:
+            lines.append(f"Why: {verdict.why}")
+        if verdict.asks_for:
+            lines.append(f"The email asks for (says the LLM): {asks_for_text(verdict)}")
         lines.append(f"LLM verdict: {verdict.raw_verdict} (confidence {verdict.confidence:.2f}, "
                      f"model {display(verdict.model)}, {verdict.mode} mode)")
     if verdict.raw_verdict != verdict.final_verdict:
-        lines.append("Code rules raised the verdict because of the strong findings below.")
+        lines.append("Our code rules changed the LLM's verdict.")
     for finding in verdict.findings:
         lines.append(f"  - {'STRONG: ' if finding.strong else ''}{finding.text}")
     if verdict.good_signs:
@@ -64,7 +91,7 @@ def ticket_note(result):
                   *verdict_lines(part.verdict),
                   *block_lines(part.suggestions)]
     if result.overall_verdict != "benign":
-        lines += NEXT_STEPS
+        lines += next_steps([part.verdict for _, part in result.parts() if part.verdict.final_verdict != "benign"])
     lines.append("No action has been taken by PhishDat.")
     return "\n".join(lines)
 

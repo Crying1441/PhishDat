@@ -16,13 +16,13 @@ from collections import Counter
 
 from pydantic import BaseModel
 
+from .decide import overall_verdict
 from .impersonation import Trusted, is_trusted
 from .kql import build_queries
 from .models import BlockSuggestion, KqlQuery, TriageResult
 from .parser import EmailParseError, domain_of, same_site
 from .reply import draft_reply, reply_for
-from .report import HELD_BACK, NEXT_STEPS, block_lines, display
-from .rules import overall_verdict
+from .report import HELD_BACK, block_lines, display, next_steps
 from .triage import triage_bytes
 
 MAX_REPORTS = 25  # each one can take the model a while
@@ -205,7 +205,7 @@ def _ticket_note(campaign):
                   for (strong, text), count in sorted(signs.items(), key=lambda s: (-s[0][0], -s[1], s[0][1]))]
     lines += block_lines(campaign.suggestions)
     if campaign.verdict != "benign":
-        lines += NEXT_STEPS
+        lines += next_steps([m.result.verdict for m in members if m.verdict != "benign"])
     lines.append("No action has been taken by PhishDat.")
     return "\n".join(lines)
 

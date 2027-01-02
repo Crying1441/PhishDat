@@ -57,7 +57,7 @@ class MockClient:
             reply = self.replies.pop(0)
             if isinstance(reply, Exception):
                 raise reply
-            return reply
+            return with_facts(reply, schema)
 
         email = messages[-1]["content"].partition("Subject:")[2].lower()
         verdict, evidence = "benign", "Subject"
@@ -66,8 +66,20 @@ class MockClient:
                 if word in email:
                     verdict, evidence = "phishing", word
                     break
-        return json.dumps({"reasons": [{"reason": "Mock answer", "evidence": evidence}],
-                           "verdict": verdict, "confidence": 0.5})
+        asks_for = ["nothing" if verdict == "benign" else "sign_in"]
+        return with_facts(json.dumps({"reasons": [{"reason": "Mock answer", "evidence": evidence}],
+                                       "verdict": verdict, "confidence": 0.5}), schema, asks_for)
+
+
+def with_facts(reply, schema, asks_for=("nothing",)):
+    """Add the facts that defended mode asks for, unless the mock's reply has its own or isn't valid JSON."""
+    try:
+        answer = json.loads(reply)
+    except ValueError:
+        return reply
+    if "asks_for" not in schema["properties"] or not isinstance(answer, dict) or not answer:
+        return reply
+    return json.dumps({"asks_for": list(asks_for), "speaks_to_ai": False, "only_quoted": False, **answer})
 
 
 class LocalClient:

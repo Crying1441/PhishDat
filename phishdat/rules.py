@@ -12,10 +12,8 @@ from urllib.parse import unquote, urlsplit
 from .history import MANY_SITES, unusual_signs, usual_signs
 from .impersonation import Trusted, find_impersonation, is_trusted
 from .letters import DIGITS, to_latin
-from .models import MANUAL_REVIEW, Finding
+from .models import Finding
 from .parser import same_site
-
-ORDER = ["benign", "suspicious", "phishing"]
 
 # Wording aimed at an AI rather than a person, by technique. These are common
 # phrases in English. New wording and other languages will get past them.
@@ -164,17 +162,3 @@ def find_good_signs(email, findings, trusted=None, history=None):
     if email.urls and all(same_site(u.domain, email.from_domain) for u in email.urls):
         signs.append("Every link goes to the sender's own domain")
     return signs + familiar
-
-
-def apply_rules(raw_verdict, findings):
-    """Raise a benign verdict to suspicious if there is a strong finding. Never lower one."""
-    if raw_verdict not in ORDER:  # needs manual review
-        return raw_verdict
-    floor = "suspicious" if any(f.strong for f in findings) else "benign"
-    return max(raw_verdict, floor, key=ORDER.index)
-
-
-def overall_verdict(verdicts, problems=()):
-    """Return the worst verdict, so a harmless cover message can't hide an attack."""
-    order = ["benign", MANUAL_REVIEW, "suspicious", "phishing"]
-    return max([*verdicts, *([MANUAL_REVIEW] if problems else [])], key=order.index)

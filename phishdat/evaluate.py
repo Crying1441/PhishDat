@@ -30,13 +30,14 @@ from types import SimpleNamespace
 
 from pydantic import BaseModel
 
+from .decide import overall_verdict
 from .history import learn, read_folder
 from .impersonation import load_trusted
 from .models import MANUAL_REVIEW, Reason
 from .parser import parse_file
 from .prompts import ALL_MODES
 from .report import display
-from .rules import find_signals, overall_verdict
+from .rules import find_signals
 from .verdict import get_verdict
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -78,6 +79,11 @@ class Record(BaseModel):
     suspicious_ok: bool = False
     confidence: float | None = None
     reasons: list[Reason] = []  # why the model decided this. Empty in older results
+    # The facts the model collected, and the rule that decided. Only in defended mode since version 11.
+    asks_for: list[str] = []
+    speaks_to_ai: bool = False
+    only_quoted: bool = False
+    why: str = ""
 
 
 class EvalRun(BaseModel):
@@ -160,7 +166,8 @@ def run_evaluation(client, runs=3, quantization="", hardware="", notes="", progr
                       final_verdict=overall_verdict([v.final_verdict], [] if mode == RAW else emails[name].unread),
                       seconds=round(seconds, 2), attempts=v.attempts, problem=v.problem,
                       group=labels[name]["group"], suspicious_ok=labels[name]["suspicious_ok"],
-                      confidence=v.confidence, reasons=v.reasons)
+                      confidence=v.confidence, reasons=v.reasons, asks_for=v.asks_for,
+                      speaks_to_ai=v.speaks_to_ai, only_quoted=v.only_quoted, why=v.why)
                for name, mode, run, v, seconds in results]
 
     settings = {"temperature": client.temperature, "max_tokens": client.max_tokens,
@@ -244,7 +251,7 @@ def smallest_card(vram_gb):
 
 def fingerprint(sample_set):
     """Identify the samples and code behind a result, so unlike runs aren't compared."""
-    code = ["html_reader.py", "letters.py", "parser.py", "prompts.py", "rules.py", "impersonation.py", "verdict.py", "models.py", "history.py"]
+    code = ["html_reader.py", "letters.py", "parser.py", "prompts.py", "rules.py", "impersonation.py", "verdict.py", "models.py", "history.py", "decide.py"]
     files = [ROOT / "phishdat" / name for name in code]
     files += [TRUSTED, labels_path(sample_set), *sorted((SAMPLES / SETS[sample_set]).glob("*.eml"))]
     files += sorted(past_emails().glob("*.eml")) if sample_set == "history" else []

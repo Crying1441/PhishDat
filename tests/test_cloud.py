@@ -45,7 +45,7 @@ def client(api, **values):
 
 def test_request_contents(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_BASE_URL", "https://evil.test")
-    api = FakeApi(answer())
+    api = FakeApi(answer(asks_for=["nothing"], speaks_to_ai=False, only_quoted=False))
     verdict = get_verdict(raw(VERIFIED), [], client(api, CLOUD_EFFORT="low"))
     assert (verdict.final_verdict, verdict.llm) == ("benign", "cloud")
     body = json.loads(api.requests[-1].content)

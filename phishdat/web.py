@@ -14,7 +14,7 @@ from .campaign import MAX_REPORTS, draft_replies, overview, triage_many
 from .config import SetupError
 from .parser import MAX_BYTES, EmailParseError
 from .reply import reply_for
-from .report import display, held_back_text, split_drafts
+from .report import asks_for_text, display, held_back_text, split_drafts
 from .triage import triage_bytes
 from .verdict import MODES
 
@@ -39,6 +39,7 @@ def create_app(client, provider, port=5000, trusted=None, history=None):
     app = Flask(__name__)
     app.request_class = InMemoryRequest
     app.jinja_options = {"finalize": show}
+    app.jinja_env.globals["asks_for_text"] = asks_for_text
     app.config["MAX_CONTENT_LENGTH"] = MAX_BYTES + 100_000  # room for the form itself
     hosts = {f"{HOST}:{port}", f"localhost:{port}"}
 

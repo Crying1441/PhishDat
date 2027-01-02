@@ -1,14 +1,16 @@
-"""Ask the LLM for a verdict, check the answer, and apply the code rules."""
+"""Ask the LLM about an email, check the answer, and let decide.py pick the verdict."""
 
 import json
 import re
 
 from pydantic import ValidationError
 
+from .decide import decide, is_known_sign_in
+from .impersonation import Trusted
 from .llm import LlmCutOff, LlmError
-from .models import LlmAnswer, Verdict
+from .models import LlmAnswer, LlmFacts, Verdict
 from .prompts import build_messages, email_data
-from .rules import apply_rules, find_good_signs, find_signals
+from .rules import find_good_signs, find_signals
 
 MODES = ("defended", "baseline")  # what people can choose. Evaluations have two more
 
@@ -39,15 +41,19 @@ def get_verdict(email, enrichment, client, mode="defended", sample_note=False, t
         verdict.problem = str(error)
         return verdict
 
-    verdict.raw_verdict = answer.verdict
-    verdict.final_verdict = apply_rules(answer.verdict, findings)
+    verdict.raw_verdict = verdict.final_verdict = answer.verdict
+    if defended:
+        verdict.final_verdict, verdict.why = decide(
+            answer, findings, is_known_sign_in(email, trusted or Trusted(), history))
+        verdict.asks_for = list(dict.fromkeys(answer.asks_for))
+        verdict.speaks_to_ai, verdict.only_quoted = answer.speaks_to_ai, answer.only_quoted
     verdict.confidence = answer.confidence
     verdict.reasons = answer.reasons
     return verdict
 
 
 def _ask(email, messages, client, defended, told, verdict):
-    schema = LlmAnswer.model_json_schema()
+    schema = (LlmFacts if defended else LlmAnswer).model_json_schema()
     if _estimate_tokens(messages) + client.max_tokens > client.context_length:
         raise LlmError("the email is too long for the model's context")
 
@@ -64,7 +70,7 @@ def _ask(email, messages, client, defended, told, verdict):
 
 def _check(text, email, facts, defended):
     try:
-        answer = LlmAnswer.model_validate_json(text)
+        answer = (LlmFacts if defended else LlmAnswer).model_validate_json(text)
     except ValidationError as error:
         # Name the fields only. The full error would repeat the model's text.
         fields = {".".join(map(str, e["loc"])) or "JSON" for e in error.errors()}

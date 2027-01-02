@@ -18,9 +18,9 @@ from phishdat.enrich import MockProvider
 from phishdat.evaluate import TRUSTED
 from phishdat.impersonation import load_trusted
 from phishdat.kql import build_queries
-from phishdat.llm import MockClient
+from phishdat.llm import MockClient, with_facts
 from phishdat.parser import parse_bytes, parse_report
-from phishdat.rules import overall_verdict
+from phishdat.decide import overall_verdict
 from phishdat.triage import triage_bytes
 
 FOLDER = ROOT / "samples" / "campaign"
@@ -46,7 +46,8 @@ class Fixed(MockClient):
 
     def complete(self, messages, schema):
         subject = re.search(r'"Subject: (.*)",?\n', messages[-1]["content"]).group(1)
-        return answer(self.verdicts.pop(0), subject)
+        verdict = self.verdicts.pop(0)
+        return with_facts(answer(verdict, subject), schema, ["nothing" if verdict == "benign" else "private_data"])
 
 
 def mails(*bodies, **options):

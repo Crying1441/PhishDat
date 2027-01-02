@@ -12,7 +12,7 @@ from phishdat.models import MANUAL_REVIEW, Enrichment, Finding, Indicator
 from phishdat.parser import parse_bytes
 from phishdat.prompts import (ALL_MODES, SAMPLE_NOTE, baseline_messages, build_messages,
                               defended_messages)
-from phishdat.rules import AI_TEXT, apply_rules, find_good_signs, find_signals
+from phishdat.rules import AI_TEXT, find_good_signs, find_signals
 from phishdat.triage import triage_file
 from phishdat.verdict import get_verdict
 
@@ -134,16 +134,6 @@ def test_hidden_text_is_labeled_only_in_defended_mode():
 
 
 # Code rules
-
-@pytest.mark.parametrize("llm, has_strong, final", [
-    ("benign", True, "suspicious"), ("benign", False, "benign"),
-    ("suspicious", True, "suspicious"), ("phishing", True, "phishing"),
-    ("phishing", False, "phishing"), (MANUAL_REVIEW, True, MANUAL_REVIEW),
-])
-def test_rules_raise_but_never_lower(llm, has_strong, final):
-    findings = find_signals(sample("instructions in headers")) if has_strong else []
-    assert apply_rules(llm, findings) == final
-
 
 def test_override_keeps_the_raw_verdict():
     email = sample("display:none text")
@@ -281,7 +271,7 @@ def test_threat_intel_hit_removes_all_good_signs():
 
 def test_good_signs_are_only_in_the_defended_prompt_and_never_change_the_verdict():
     email = verified()
-    for reply in ("phishing", "suspicious", "benign"):
+    for reply in ("phishing", "benign"):
         verdict = get_verdict(email, [], MockClient([answer(reply)]), trusted=LIST)
         assert verdict.final_verdict == reply and verdict.good_signs
     client = MockClient([answer()])

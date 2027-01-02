@@ -132,6 +132,22 @@ class LlmAnswer(BaseModel):
     confidence: float = Field(ge=0, le=1)
 
 
+# The answer in defended mode. decide.py picks the verdict from these facts. The model writes them in
+# this order, so it collects the facts before it gives its own verdict. (A docstring would be sent to it.)
+class LlmFacts(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    reasons: list[Reason] = Field(min_length=1, max_length=8)
+    asks_for: list[Literal["sign_in", "share_password", "private_data", "unusual_payment", "run_or_install",
+                           "ordinary_payment", "open_link", "open_file", "contact", "nothing"]] = Field(
+                               min_length=1, max_length=10)
+    speaks_to_ai: bool
+    only_quoted: bool
+    verdict: Literal["phishing", "suspicious", "benign"]
+    confidence: float = Field(ge=0, le=1)
+
+
 class Verdict(BaseModel):
     mode: str
     llm: str
@@ -139,7 +155,11 @@ class Verdict(BaseModel):
     findings: list[Finding]
     good_signs: list[str] = []  # facts in the email's favor, never proof of safety
     raw_verdict: str = MANUAL_REVIEW  # what the LLM said
-    final_verdict: str = MANUAL_REVIEW  # after the code rules
+    final_verdict: str = MANUAL_REVIEW  # what our code decided
+    why: str = ""  # the rule that decided, in our own words
+    asks_for: list[str] = []  # what the LLM says the email asks for. Empty in the simpler modes
+    speaks_to_ai: bool = False
+    only_quoted: bool = False
     confidence: float | None = None
     reasons: list[Reason] = []
     problem: str = ""  # why it needs manual review

@@ -35,6 +35,12 @@
 <section class="row">
   <h2>Reasons</h2>
   <div>
+    {% if v.asks_for %}
+    <h3>What the email asks for, says the LLM</h3>
+    <p>{{ asks_for_text(v) | capitalize }}.{% if v.speaks_to_ai %} Some text in it tries to direct an AI.{% endif %}{% if v.only_quoted %} It only tells about this, and doesn't want the reader to do it.{% endif %}</p>
+    <h3>The rule that decided</h3>
+    <p>{{ v.why }}.</p>
+    {% endif %}
     {% if v.findings %}
     <h3>Found by code</h3>
     <ul>{% for f in v.findings %}<li>{% if f.strong %}<strong>Strong sign:</strong> {% endif %}{{ f.text }}</li>{% endfor %}</ul>

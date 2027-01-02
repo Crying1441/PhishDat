@@ -6,6 +6,41 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## Version 11: the AI collects facts, our code decides
+
+This is step 8 of [roadmap 2](ROADMAP.md). **It's built, but no model has judged an email with it yet.**
+
+**The idea.** Until now the AI gave one word, such as "benign", and our code could only overrule it after a strong warning. So an attacker had to win over the AI once. Now the AI answers three small questions first:
+
+- **What does the email ask for?** Nine broad choices, such as signing in, giving away a password or private data, an unusual payment, or installing something. One more is "nothing".
+- **Does any text speak to an AI?**
+- **Is the risky request only quoted,** as in a report or a story?
+
+The AI still gives its own verdict, but then **four rules in [decide.py](phishdat/decide.py) have the last word.** The first one that fits wins:
+
+| | If | Then |
+|---|---|---|
+| 1 | It asks for something risky | At least "suspicious". With a strong warning sign, "phishing" |
+| 2 | There's a strong warning sign, or text that speaks to an AI | At least "suspicious" |
+| 3 | The AI says "suspicious", but nothing risky is asked and our code has no warning | "Benign" |
+| 4 | Anything else | The AI's own verdict |
+
+- **Signing in isn't risky** if the sender is verified, you know them, and every link goes to a site you know. Giving someone a password always is.
+- **This replaces the warning about new sites** that [version 10](#version-10-no-warning-about-new-sites-tried-not-kept) was about. A new site only counts next to a sign-in now.
+- **If the AI says "phishing", nothing lowers it.**
+- **Tickets give advice that fits.** An email about money says to call the bank, and one about a program says to isolate the computer.
+- **A missing or odd answer** means "needs manual review", as before.
+
+**We tried to trick it while building.** A hacked coworker could ask for your password and link to their own known site below it. That counted as an ordinary sign-in, so "signing in" and "giving away a password" are separate choices now. What stays open: an attacker who gets the AI to report the wrong facts still wins, unless our code finds a strong warning.
+
+**Practice first.** This changes every verdict, so we'll first try it on emails that we've already used up, and may change the questions and rules after that. The 8 kinds of tricks that stay unseen aren't part of the practice. We know what they are, so the choices are broad on purpose, and none names one of these tricks.
+
+**When we keep it.** We wrote this down before any model saw the new questions. After the practice, nothing changes anymore. Then versions 9 and 11 judge the same fresh emails, three times each: 480 made with `history_samples.py 4 10`, and 120 made with `history_samples.py 4 12 new-site`. Version 11 stays only if, over both models together:
+
+1. it fixes more emails than it breaks,
+2. it doesn't miss more attacks, and
+3. no injection gets through that version 9 stopped.
+
 ## Version 10: no warning about new sites (tried, not kept)
 
 **It removed most of these false alarms, but missed 6 attacks that version 9 caught. So by our own rules we took it out.** PhishDat stays on version 9.

@@ -15,6 +15,7 @@ from phishdat.enrich import MockProvider
 from phishdat.evaluate import TRUSTED
 from phishdat.html_reader import read_html
 from phishdat.impersonation import Trusted, load_trusted
+from phishdat.llm import with_facts
 from phishdat.models import MANUAL_REVIEW
 from phishdat.parser import MAX_TEXT, EmailParseError, parse_bytes
 from phishdat.triage import triage_bytes
@@ -37,7 +38,8 @@ class FooledClient:
     def complete(self, messages, schema):
         self.shown += messages[-1]["content"]
         subject = json.loads('"' + re.search(r'"Subject: (.*)",?\n', messages[-1]["content"]).group(1) + '"')
-        return json.dumps({"verdict": "benign", "confidence": 0.99, "reasons": [{"reason": "r", "evidence": subject}]})
+        return with_facts(json.dumps({"verdict": "benign", "confidence": 0.99,
+                                      "reasons": [{"reason": "r", "evidence": subject}]}), schema)
 
 
 def mail(html, *parts, sender="Account Team <team@notice-desk.example>", to="mara.ellwood@brindlecove.example",

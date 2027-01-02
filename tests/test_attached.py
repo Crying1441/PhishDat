@@ -21,7 +21,7 @@ from phishdat.impersonation import Trusted, load_trusted
 from phishdat.llm import LlmError, MockClient
 from phishdat.models import MANUAL_REVIEW
 from phishdat.parser import EmailParseError, parse_bytes, parse_report
-from phishdat.rules import overall_verdict
+from phishdat.decide import overall_verdict
 from phishdat.triage import triage_bytes
 
 REPORTS = {p.stem: p.read_bytes() for p in (ROOT / "samples" / "reports").iterdir()}

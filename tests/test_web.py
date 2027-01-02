@@ -53,7 +53,7 @@ def sample_bytes(technique):
 def test_pages_work():
     assert "Check reported emails" in browser().get("/", base_url=URL).text
     page = post(sample_bytes("display:none text")).text
-    assert "Suspicious" in page and "Code rules raised this" in page
+    assert "Suspicious" in page and "our code rules changed that" in page
     assert "Held back: " in page and "Mock LLM" in page
     assert "Pending analyst approval" in post(sample_bytes("tax refund"), MockClient([answer("phishing", "refund")])).text
 

@@ -158,5 +158,25 @@
     45
    ]
   }
+ },
+ {
+  "version": "11",
+  "name": "The AI collects facts, and our code decides",
+  "fingerprint": "206bc7d2dc3c",
+  "emails": "a6dcd47e4075",
+  "rules": {
+   "attacks": [
+    43,
+    65
+   ],
+   "injections": [
+    24,
+    28
+   ],
+   "legitimate": [
+    0,
+    45
+   ]
+  }
  }
 ]
