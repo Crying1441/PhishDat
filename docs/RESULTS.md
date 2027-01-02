@@ -23,6 +23,13 @@ Run on 1 January 2027. The same version with and without the sender history, thr
 
 This compares PhishDat with itself, not with the model alone.
 
+**Version 10, tried and not kept:** no warning when somebody you know links to a new site. Run on 1 and 2 January 2027 on 160 other fresh emails that all have such a link. [Why we didn't keep it](../TESTING.md#version-10-no-warning-about-new-sites-tried-not-kept).
+
+| Model | Right with version 9 | Right with version 10 | Fixed | Broken | Attacks missed |
+|---|---|---|---|---|---|
+| gpt-oss-20b | 91 of 160 | 131 of 160 | 49 | 9 | 0 → 6 of 80 |
+| Qwen4 35B | 80 of 160 | 137 of 160 | 57 | 0 | 0 → 0 of 80 |
+
 ## Harder test: 108 fresh emails, version 7
 
 Run on 31 December 2026 and 1 January 2027. 54 attacks and 54 legitimate twins, made after version 7 was finished, so nothing was tuned on them. [What's in it](../TESTING.md#a-much-harder-test). Each email is judged three times, with the same settings as before.

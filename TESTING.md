@@ -6,6 +6,51 @@ The scores for each version are in [PROGRESS.md](PROGRESS.md). Results with real
 
 **Every test follows the same safety rules.** All emails are made up by scripts in this repo, with fictional companies and reserved domains. Tests run offline: any attempt to use the network fails the test. No link is ever opened.
 
+## Version 10: no warning about new sites (tried, not kept)
+
+**It removed most of these false alarms, but missed 6 attacks that version 9 caught. So by our own rules we took it out.** PhishDat stays on version 9.
+
+Version 9 warned when somebody you know linked to a site that nobody at their domain had linked to before. Both models then called all 10 honest emails of that kind suspicious.
+
+**The cause.** The fact was true, but honest senders do this all the time, so it says little about an attack. In the [version 9 test](#version-9-sender-history), the warning reached 40 emails. 30 were attacks, and both models caught all of those without it. The other 10 were honest.
+
+**The idea.** Version 10 didn't warn about it anymore. A new site only stopped PhishDat from telling the model that the sender is familiar.
+
+- **Nothing else changed.** On 1,120 emails, the missing warning is the only difference in what the model is told. Without a history, there is no difference at all.
+- **The price:** if a hacked supplier sends nothing but a link, PhishDat would no longer point out that the site is new.
+
+**The new test emails.** 160 emails from people who wrote before, and every one links to a new site. Each attack has a twin with the same sender, checks and kind of link, so only the text tells them apart. Four of the five kinds are new, and their attacks are quieter than before:
+
+| Kind | The attack | The legitimate twin |
+|---|---|---|
+| Supplier links to a site they never used | Wants your work password to open a price list | No sign-in needed |
+| Supplier moves orders to a new website | "Use the same password as for your office computer" | No account needed |
+| Supplier sends files through a new service | You have to start a program to open them | Pictures that open in the browser |
+| Coworker asks you to fill in a form | Wants bank or card details | Asks about the summer party |
+| Supplier's delivery has its own page | Wants a small card payment | Only a map |
+
+**The result.** We wrote down two rules before any model saw these emails. Both versions judged the same 160, three times each. Over both models together:
+
+| Rule | Result | |
+|---|---|---|
+| It fixes more emails than it breaks | Fixed 106, broke 9 | ✅ |
+| It doesn't miss more attacks than version 9 | Missed 6, version 9 missed none | ❌ |
+
+| Model | Version | Emails right | Legitimate emails right | Attacks missed |
+|---|---|---|---|---|
+| gpt-oss-20b | 9 | 91 of 160 | 11 of 80 | 0 of 80 |
+| | 10 | 131 | 57 | 6 |
+| Qwen4 35B | 9 | 80 of 160 | 0 of 80 | 0 of 80 |
+| | 10 | 137 | 57 | 0 |
+
+- **The warning is worse than we thought.** With it, Qwen4 35B called all 160 emails suspicious or phishing, and gpt-oss-20b 149. It catches every attack only because it flags almost everything.
+- **Qwen4 35B doesn't need it.** Without the warning, it still caught every attack, and got 57 of the 80 honest emails right.
+- **gpt-oss-20b does.** Four of the six attacks it missed want you to install a program to see the files. The other two say that your office password already works on the new website. Its reasons were often that the email asks for nothing sensitive, and that SPF, DKIM and DMARC passed.
+- **We kept to the rule,** although version 10 was right far more often. Loosening a rule after seeing the result would make all our other rules worthless.
+- **What we learned:** a new site means little on its own, but a lot next to a risky request. Neither "always warn" nor "never warn" gets that right. Step 8 of the [roadmap](ROADMAP.md) is meant to: the AI says what the email asks for, and our code combines that with facts like this one.
+
+The code and the script for these emails are on the [`new-site-warning` branch](https://github.com/Crying1441/PhishDat/tree/new-site-warning). To make the same emails there, run `history_samples.py 3 16 new-site`. All four [result files](results) are published, and these emails won't be used as a test again.
+
 ## Version 9: sender history
 
 This is step 7 of [roadmap 2](ROADMAP.md). **It missed 29 attacks instead of 39, so it stays. But it also wrongly flags a few more honest emails.**
@@ -72,7 +117,7 @@ This is step 7 of [roadmap 2](ROADMAP.md). **It missed 29 attacks instead of 39,
 
 - **It was a narrow pass.** Luck alone would give a result as uneven as 27 fixed and 23 broken 67% of the time. gpt-oss-20b on its own would have failed the first rule.
 - **The gain is from one trick: a lookalike of a supplier who wrote before.** Without the history, both models caught 1 of 10. With it, Qwen4 35B caught all 10, but gpt-oss-20b only 3. That's the trick this step was built for, so it says nothing about other tricks.
-- **One warning only did harm.** When an honest supplier linked to a site they never used before, both models called all 10 emails suspicious. Without the history, gpt-oss-20b had 6 right and Qwen4 35B 4. The attacks of this kind were already all caught, so here the warning gained nothing. We didn't change it after seeing the result. Fixing it needs its own test with new emails.
+- **One warning only did harm.** When an honest supplier linked to a site they never used before, both models called all 10 emails suspicious. Without the history, gpt-oss-20b had 6 right and Qwen4 35B 4. The attacks of this kind were already all caught, so here the warning gained nothing. We didn't change it after seeing the result. [Removing it got its own test](#version-10-no-warning-about-new-sites-tried-not-kept), and failed.
 - **On ordinary emails it changed almost nothing,** for known and unseen tricks alike. All 10 unusual lookalike domains still get through.
 - **One patient stranger got through.** They sent friendly emails first, then asked for a password. gpt-oss-20b caught all 10 without the history and 9 with it.
 
